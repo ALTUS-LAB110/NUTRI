@@ -1,13 +1,13 @@
-pro_html = '''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ingeniería Metabólica Pro — Sistema Práctico Sin Básculas</title>
+  <title>Ingeniería Metabólica Pro — Plataforma Clínica & Deportiva Sin Básculas</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
+      --bg: #0b1120;
+      --surface: #111827;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
@@ -17,8 +17,8 @@ pro_html = '''<!DOCTYPE html>
       --accent: #f59e0b;
       --danger: #dc2626;
       --border: #e2e8f0;
-      --radius: 16px;
-      --shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+      --shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,18 +30,18 @@ pro_html = '''<!DOCTYPE html>
       min-height: 100vh;
     }
 
-    /* HEADER */
+    /* TOPBAR */
     header {
-      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      background: linear-gradient(135deg, #090d16 0%, #0f3d3e 100%);
       color: #fff;
       padding: 0.95rem 1.5rem;
       position: sticky;
       top: 0;
-      z-index: 50;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      z-index: 60;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.22);
     }
     .topbar {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -49,55 +49,96 @@ pro_html = '''<!DOCTYPE html>
       gap: 1rem;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.8rem; }
     .brand-logo {
-      width: 42px; height: 42px; border-radius: 11px;
-      background: var(--primary); display: grid; place-items: center;
-      font-weight: 800; font-size: 1.1rem; color: #fff;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 1.15rem; color: #fff;
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
     }
-    .brand h1 { font-size: 1.12rem; font-weight: 800; }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
     .brand p { font-size: 0.78rem; color: #cbd5e1; }
     .top-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
 
     /* BUTTONS */
     .btn {
-      border: none; border-radius: 10px; padding: 0.58rem 0.95rem;
-      font-size: 0.86rem; font-weight: 600; cursor: pointer;
+      border: none; border-radius: 11px; padding: 0.6rem 1rem;
+      font-size: 0.86rem; font-weight: 700; cursor: pointer;
       transition: all 0.16s ease; display: inline-flex; align-items: center;
-      gap: 0.4rem; text-decoration: none;
+      gap: 0.42rem; text-decoration: none;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
-    .btn-outline { background: transparent; border: 1.5px solid rgba(255,255,255,0.32); color: #fff; }
-    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+    .btn-outline { background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.28); color: #fff; }
+    .btn-outline:hover { background: rgba(255,255,255,0.14); }
     .btn-light { background: #e2e8f0; color: #0f172a; }
     .btn-light:hover { background: #cbd5e1; }
     .btn-amber { background: var(--accent); color: #0f172a; }
-    .btn-amber:hover { filter: brightness(1.04); }
+    .btn-amber:hover { filter: brightness(1.05); }
     .btn-danger { background: #fee2e2; color: var(--danger); }
     .btn-danger:hover { background: #fecaca; }
-    .btn-sm { padding: 0.38rem 0.68rem; font-size: 0.78rem; }
+    .btn-sm { padding: 0.4rem 0.72rem; font-size: 0.79rem; }
 
     /* LAYOUT */
-    .container { max-width: 1180px; margin: 1.4rem auto; padding: 0 1rem 3.5rem; }
+    .container { max-width: 1200px; margin: 1.4rem auto; padding: 0 1rem 3.5rem; }
     .hidden { display: none !important; }
     .card {
-      background: var(--card); border-radius: var(--radius); padding: 1.45rem;
-      box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 1.2rem;
+      background: var(--card); border-radius: var(--radius); padding: 1.5rem;
+      box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 1.25rem;
     }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.2rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
 
     .pill {
       display: inline-block; background: var(--primary-light); color: var(--primary-dark);
-      font-size: 0.73rem; font-weight: 700; padding: 0.24rem 0.65rem;
-      border-radius: 999px; margin-bottom: 0.5rem; text-transform: uppercase;
+      font-size: 0.72rem; font-weight: 800; padding: 0.25rem 0.68rem;
+      border-radius: 999px; margin-bottom: 0.45rem; text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
-    /* HERO / LOGIN */
+    /* REAL PHOTO HERO & GALLERY */
+    .hero-banner {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 290px;
+      display: flex;
+      align-items: flex-end;
+      margin-bottom: 1.3rem;
+      box-shadow: var(--shadow);
+      background: #0f172a;
+    }
+    .hero-banner img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.45;
+    }
+    .hero-overlay {
+      position: relative; z-index: 2; padding: 2rem;
+      background: linear-gradient(to top, rgba(9,13,22,0.92) 15%, rgba(9,13,22,0.25) 100%);
+      width: 100%; color: #fff;
+    }
+
+    .photo-card {
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 16px rgba(15,23,42,0.06);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+    .photo-card-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+    /* HERO GRID */
     .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.4rem; align-items: start; }
     @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
 
@@ -116,21 +157,31 @@ pro_html = '''<!DOCTYPE html>
     }
     .tab-btn {
       background: transparent; border: none; padding: 0.55rem 0.95rem;
-      border-radius: 9px; font-weight: 700; font-size: 0.86rem; color: var(--muted);
-      cursor: pointer;
+      border-radius: 10px; font-weight: 700; font-size: 0.85rem; color: var(--muted);
+      cursor: pointer; transition: 0.15s;
     }
     .tab-btn.active { background: var(--primary); color: #fff; }
 
     /* PORTION CARDS */
     .portion-card {
-      border-radius: 14px; padding: 1.15rem; border: 1.5px solid var(--border);
+      border-radius: 15px; padding: 1.15rem; border: 1.5px solid var(--border);
       background: #fafafa; display: flex; flex-direction: column; justify-content: space-between;
     }
     .portion-card.protein { border-top: 5px solid #0d9488; }
     .portion-card.veggies { border-top: 5px solid #16a34a; }
     .portion-card.carbs { border-top: 5px solid #f59e0b; }
     .portion-card.fats { border-top: 5px solid #6366f1; }
-    .portion-big { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0.25rem 0; }
+    .portion-big { font-size: 1.55rem; font-weight: 900; color: #0f172a; margin: 0.25rem 0; }
+
+    /* MEAL BUILDER & CHECKLIST */
+    .meal-slot {
+      border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 1rem; background: #f8fafc;
+    }
+    .habit-item {
+      display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.8rem;
+      border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; cursor: pointer;
+    }
+    .habit-item input { width: 18px; height: 18px; accent-color: var(--primary); }
 
     /* TIMERS & REFRAMING */
     .timer-box {
@@ -138,8 +189,8 @@ pro_html = '''<!DOCTYPE html>
       border: 1.5px solid #99f6e4; border-radius: 14px; padding: 1.15rem;
     }
     .timer-display {
-      font-size: 2.1rem; font-weight: 900; font-variant-numeric: tabular-nums;
-      color: #0f766e; margin: 0.4rem 0;
+      font-size: 2.2rem; font-weight: 900; font-variant-numeric: tabular-nums;
+      color: #0f766e; margin: 0.35rem 0;
     }
     .reframe-box {
       background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 12px;
@@ -148,14 +199,14 @@ pro_html = '''<!DOCTYPE html>
 
     /* ALERTS & CITATIONS */
     .alert {
-      padding: 0.88rem 1rem; border-radius: 10px; font-size: 0.87rem;
+      padding: 0.9rem 1rem; border-radius: 11px; font-size: 0.87rem;
       margin-bottom: 0.9rem; border-left: 4px solid var(--primary);
       background: #f0fdfa; color: #115e59;
     }
     .alert-warn { background: #fffbeb; border-left-color: var(--accent); color: #92400e; }
     .alert-danger { background: #fef2f2; border-left-color: var(--danger); color: #991b1b; }
     .cite-tag {
-      display: inline-block; font-size: 0.73rem; font-weight: 700; color: #0f766e;
+      display: inline-block; font-size: 0.72rem; font-weight: 700; color: #0f766e;
       background: #ccfbf1; padding: 0.14rem 0.5rem; border-radius: 6px; margin-top: 0.4rem;
     }
 
@@ -186,14 +237,15 @@ pro_html = '''<!DOCTYPE html>
     /* SELECTIVE PRINT & PDF */
     .print-only-banner { display: none; }
     @media print {
-      body { background: #fff !important; font-size: 10.5pt; color: #000 !important; }
+      body { background: #fff !important; font-size: 10pt; color: #000 !important; }
       header, .no-print, .tabs, #loginView, #adminView { display: none !important; }
       #appView { display: block !important; }
       .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
-      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; margin-bottom: 0.75rem !important; padding: 0.95rem !important; page-break-inside: avoid; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; margin-bottom: 0.7rem !important; padding: 0.9rem !important; page-break-inside: avoid; }
       .tab-panel { display: block !important; }
-      .print-only-banner { display: block !important; border-bottom: 2px solid #0d9488; padding-bottom: 0.5rem; margin-bottom: 0.9rem; }
+      .print-only-banner { display: block !important; border-bottom: 2px solid #0d9488; padding-bottom: 0.45rem; margin-bottom: 0.85rem; }
       .print-omit { display: none !important; }
+      .photo-card img { height: 110px !important; }
     }
   </style>
 </head>
@@ -205,7 +257,7 @@ pro_html = '''<!DOCTYPE html>
       <div class="brand-logo">IM</div>
       <div>
         <h1 id="headerBrandTitle">Ingeniería Metabólica Pro</h1>
-        <p>Guía práctica sin básculas · Flexibilidad metabólica · Control de saciedad</p>
+        <p>Nutrición sin básculas · Flexibilidad metabólica · Readaptación y rendimiento</p>
       </div>
     </div>
     <div class="top-actions">
@@ -220,43 +272,82 @@ pro_html = '''<!DOCTYPE html>
   <div id="globalAnnouncement" class="alert alert-warn hidden no-print"></div>
 
   <!-- ======================================================= -->
-  <!-- 1. LOGIN & EXTERNAL ACCESS FUNNEL                       -->
+  <!-- 1. LOGIN & LIFESTYLE HERO                               -->
   <!-- ======================================================= -->
   <section id="loginView">
-    <div class="hero-grid">
-      <div class="card">
-        <span class="pill">Fisiología Aplicada · Cero Básculas</span>
-        <h2 style="font-size:1.7rem; line-height:1.2; font-weight:800; margin-bottom:0.7rem;">
-          Regula tu alimentación con tus manos, tu reloj y la demanda real de tu entrenamiento.
+    <!-- Real Lifestyle Photo Banner -->
+    <div class="hero-banner">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=80" alt="Plato saludable equilibrado con proteína, vegetales y grasas naturales" />
+      <div class="hero-overlay">
+        <span class="pill" style="background:#14b8a6; color:#fff;">Fisiología Aplicada · Estilo de Vida Real</span>
+        <h2 style="font-size:1.85rem; line-height:1.18; font-weight:800; max-width:780px; margin-bottom:0.45rem;">
+          Deja la báscula de cocina. Domina tu composición corporal, energía y flexibilidad metabólica con comida real.
         </h2>
-        <p style="color:var(--muted); margin-bottom:1rem; font-size:0.95rem;">
-          Dejar de pesar cada gramo reduce la fatiga de decisión y sostiene la adherencia real. Esta plataforma adapta tus porciones diarias, hidratación, temporizadores y guiones prácticos a tu perfil y sesión del día.
+        <p style="color:#e2e8f0; max-width:720px; font-size:0.95rem;">
+          Sistema individualizado según tu programa de entrenamiento, hidratación pre-ingesta, señales reales de saciedad y evidencia científica verificada.
         </p>
+      </div>
+    </div>
 
+    <div class="hero-grid">
+      <!-- Left: Real Lifestyle Cards -->
+      <div>
         <div class="grid-2">
-          <div style="background:#f8fafc; padding:0.9rem; border-radius:11px; border:1px solid #e2e8f0;">
-            <strong>🖐️ Porciones con tus Manos</strong>
-            <p style="font-size:0.83rem; color:var(--muted); margin-top:0.2rem;">Palma, puño, mano ahuecada y pulgar ajustados a tu complexión, edad y entrenamiento.</p>
+          <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80" alt="Comida saludable con vegetales y proteína" />
+            <div class="photo-card-body">
+              <div>
+                <strong>🖐️ Porciones Calibradas a tus Manos</strong>
+                <p style="font-size:0.83rem; color:var(--muted); margin-top:0.25rem;">
+                  Palmas, puños, manos ahuecadas y pulgares adaptados a tu complexión, edad y carga de entrenamiento.
+                </p>
+              </div>
+            </div>
           </div>
-          <div style="background:#f8fafc; padding:0.9rem; border-radius:11px; border:1px solid #e2e8f0;">
-            <strong>⏱️ Temporizadores y Recordatorios</strong>
-            <p style="font-size:0.83rem; color:var(--muted); margin-top:0.2rem;">Cuenta regresiva de 15–20 min para pre-carga hídrica y seguimiento de ventana alimentaria.</p>
+
+          <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80" alt="Entrenamiento de fuerza y acondicionamiento" />
+            <div class="photo-card-body">
+              <div>
+                <strong>⚡ Sincronizado con tu Entrenamiento</strong>
+                <p style="font-size:0.83rem; color:var(--muted); margin-top:0.25rem;">
+                  Ajuste automático entre días de fuerza/combate/alta intensidad y días de recuperación.
+                </p>
+              </div>
+            </div>
           </div>
-          <div style="background:#f8fafc; padding:0.9rem; border-radius:11px; border:1px solid #e2e8f0;">
-            <strong>🧠 Reencuadre y Hábitos Diarios</strong>
-            <p style="font-size:0.83rem; color:var(--muted); margin-top:0.2rem;">Guiones prácticos para manejar antojos, hambre vs. sed y días de ajuste sin culpa.</p>
+
+          <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=800&q=80" alt="Hidratación con agua natural" />
+            <div class="photo-card-body">
+              <div>
+                <strong>💧 Hidratación y Temporizador Pre-Comida</strong>
+                <p style="font-size:0.83rem; color:var(--muted); margin-top:0.25rem;">
+                  Cuenta regresiva de 15–20 min para pre-carga hídrica y evitar confundir sed con apetito.
+                </p>
+              </div>
+            </div>
           </div>
-          <div style="background:#f8fafc; padding:0.9rem; border-radius:11px; border:1px solid #e2e8f0;">
-            <strong>🖨️ Impresión / PDF a la Medida</strong>
-            <p style="font-size:0.83rem; color:var(--muted); margin-top:0.2rem;">Elige exactamente qué secciones imprimir o guardar en PDF: solo lo que te sirve.</p>
+
+          <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="Bowl saludable y hábitos sostenibles" />
+            <div class="photo-card-body">
+              <div>
+                <strong>🖨️ Constructor de Platos y PDF a la Medida</strong>
+                <p style="font-size:0.83rem; color:var(--muted); margin-top:0.25rem;">
+                  Arma tus comidas del día, genera tu lista de súper y descarga en PDF solo lo que necesitas.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
+      <!-- Right: Login Card -->
       <div class="card">
-        <h3 style="font-size:1.18rem; margin-bottom:0.3rem;">Acceso de Clientes y Alumnos</h3>
+        <h3 style="font-size:1.22rem; margin-bottom:0.3rem;">Acceso de Clientes y Alumnos</h3>
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
-          Entra con tu <strong>correo electrónico registrado</strong> o tu <strong>código de acceso</strong>.
+          Ingresa con tu <strong>correo electrónico autorizado</strong> o con tu <strong>código personal</strong>.
         </p>
 
         <form onsubmit="handleLogin(event)">
@@ -264,8 +355,8 @@ pro_html = '''<!DOCTYPE html>
             <label for="loginIdentifier">Correo electrónico o Código de acceso</label>
             <input type="text" id="loginIdentifier" placeholder="correo@ejemplo.com o IM-XXXXXX" required />
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:0.72rem;">
-            Acceder a mi Plataforma
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:0.75rem;">
+            Entrar a mi Plataforma
           </button>
         </form>
 
@@ -274,7 +365,7 @@ pro_html = '''<!DOCTYPE html>
         <hr style="border:none; border-top:1px solid #e2e8f0; margin:1.2rem 0;" />
 
         <div style="text-align:center;">
-          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.55rem;">¿Eres persona externa y quieres contratar acceso?</p>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.55rem;">¿Eres persona externa y deseas contratar acceso?</p>
           <button type="button" class="btn btn-amber" style="width:100%; justify-content:center;" onclick="togglePlansBox()">
             Ver Planes y Datos de Transferencia
           </button>
@@ -286,14 +377,14 @@ pro_html = '''<!DOCTYPE html>
     <div id="externalPlansBox" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
         <div>
-          <span class="pill">Planes de Acceso</span>
-          <h3>Elige tu Modalidad</h3>
+          <span class="pill">Planes Disponibles</span>
+          <h3>Elige tu Modalidad de Acceso</h3>
         </div>
         <button class="btn btn-light btn-sm" onclick="togglePlansBox()">Cerrar</button>
       </div>
       <div class="grid-3" id="plansContainer"></div>
       <div id="paymentDetailsCard" style="margin-top:1.15rem; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:1.1rem;">
-        <h4 style="margin-bottom:0.45rem;">Instrucciones de Pago por Transferencia</h4>
+        <h4 style="margin-bottom:0.45rem;">Datos para Transferencia Directa</h4>
         <div id="paymentInfoDisplay" style="font-size:0.88rem; color:#334155;"></div>
       </div>
     </div>
@@ -312,35 +403,38 @@ pro_html = '''<!DOCTYPE html>
     <div class="card no-print">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
         <div>
-          <span class="pill" style="margin-bottom:0.2rem;">Sesión Individualizada</span>
-          <h2 id="welcomeUserTitle" style="font-size:1.18rem;">Hola</h2>
+          <span class="pill" style="margin-bottom:0.2rem;">Perfil Individualizado</span>
+          <h2 id="welcomeUserTitle" style="font-size:1.2rem;">Hola</h2>
           <p id="welcomeUserMeta" style="font-size:0.82rem; color:var(--muted);"></p>
         </div>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="exportSelectivePDF()">📄 Imprimir / Guardar PDF Seleccionado</button>
+          <button class="btn btn-primary" onclick="exportSelectivePDF()">🖨️ Imprimir / Guardar PDF Seleccionado</button>
         </div>
       </div>
 
       <!-- Selective Print Checkboxes -->
       <div style="margin-top:0.9rem; padding-top:0.8rem; border-top:1px dashed #cbd5e1;">
         <p style="font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.45rem;">
-          Selecciona SOLO lo que deseas incluir en tu impresión / PDF:
+          Marca SOLO las secciones que quieres imprimir o guardar en PDF:
         </p>
         <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:0.82rem;">
           <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
             <input type="checkbox" id="chkPrintPlan" checked style="width:auto;" /> Plan de Porciones e Hidratación
           </label>
           <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
-            <input type="checkbox" id="chkPrintVisual" checked style="width:auto;" /> Guías Visuales y Platos
+            <input type="checkbox" id="chkPrintMeals" checked style="width:auto;" /> Constructor de Comidas y Lista de Súper
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
+            <input type="checkbox" id="chkPrintVisual" style="width:auto;" /> Guías Visuales de Manos y Platos
           </label>
           <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
             <input type="checkbox" id="chkPrintReframe" style="width:auto;" /> Guiones de Reencuadre y Tips
           </label>
           <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
-            <input type="checkbox" id="chkPrintProgress" style="width:auto;" /> Señales y Bitácora de Progreso
+            <input type="checkbox" id="chkPrintProgress" style="width:auto;" /> Hábitos Diarios y Bitácora
           </label>
           <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
-            <input type="checkbox" id="chkPrintScience" style="width:auto;" /> Evidencia Científica y Referencias
+            <input type="checkbox" id="chkPrintScience" style="width:auto;" /> Evidencia Científica
           </label>
         </div>
       </div>
@@ -349,18 +443,19 @@ pro_html = '''<!DOCTYPE html>
     <!-- Main Navigation Tabs -->
     <div class="tabs no-print">
       <button class="tab-btn active" onclick="switchMainTab('pPlan', this)">1. Plan del Día y Temporizadores</button>
-      <button class="tab-btn" onclick="switchMainTab('pVisual', this)">2. Guías Visuales y Platos</button>
-      <button class="tab-btn" onclick="switchMainTab('pReframe', this)">3. Reencuadre Mental y Tips</button>
-      <button class="tab-btn" onclick="switchMainTab('pProgress', this)">4. Progreso Real (Sin Báscula)</button>
-      <button class="tab-btn" onclick="switchMainTab('pScience', this)">5. Ciencia y Referencias</button>
+      <button class="tab-btn" onclick="switchMainTab('pMeals', this)">2. Arma tus Comidas y Lista de Súper</button>
+      <button class="tab-btn" onclick="switchMainTab('pVisual', this)">3. Guías Visuales (Fotos y Manos)</button>
+      <button class="tab-btn" onclick="switchMainTab('pReframe', this)">4. Reencuadre Mental y Tips</button>
+      <button class="tab-btn" onclick="switchMainTab('pProgress', this)">5. Hábitos y Progreso Real</button>
+      <button class="tab-btn" onclick="switchMainTab('pScience', this)">6. Ciencia Auditada</button>
     </div>
 
     <!-- PANEL 1: INDIVIDUALIZED PLAN + TIMERS -->
     <div id="pPlan" class="tab-panel">
       <div id="blockPlanConfig" class="card">
-        <h3 style="margin-bottom:0.25rem;">Tus Datos y Contexto de Hoy</h3>
+        <h3 style="margin-bottom:0.25rem;">Tus Datos y Contexto Fisiológico de Hoy</h3>
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
-          Personaliza tus variables para ajustar porciones, hidratación y ventana alimentaria al instante.
+          Personaliza tus variables para recalcular porciones, hidratación y ventana alimentaria al instante.
         </p>
 
         <div class="grid-4">
@@ -436,11 +531,11 @@ pro_html = '''<!DOCTYPE html>
         <div id="hydrationSummaryAlert" class="alert" style="margin-top:1.1rem;"></div>
       </div>
 
-      <!-- Interactive Timers (No-print interactive tool) -->
+      <!-- Interactive Timers -->
       <div class="card no-print">
-        <h3 style="margin-bottom:0.25rem;">Temporizadores Prácticos de Hidratación y Ventana</h3>
+        <h3 style="margin-bottom:0.25rem;">Temporizadores de Hidratación y Ventana Horaria</h3>
         <p style="font-size:0.84rem; color:var(--muted); margin-bottom:1rem;">
-          Usa el temporizador de <strong>pre-carga hídrica (20 min)</strong> antes de comer para evitar confundir sed con hambre, y revisa tu ventana horaria.
+          Inicia la cuenta regresiva antes de comer para beber 450–500 ml de agua y frenar la confusión entre sed y hambre.
         </p>
 
         <div class="grid-2">
@@ -449,7 +544,7 @@ pro_html = '''<!DOCTYPE html>
             <h4>Temporizador Antes de Comer</h4>
             <div class="timer-display" id="waterTimerDisplay">20:00</div>
             <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0.7rem;">
-              Toma tu agua al iniciar y espera la señal para comenzar tu plato con fibra y proteína.
+              Toma tu agua al arrancar y espera la señal para iniciar tu plato con vegetales y proteína.
             </p>
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
               <button class="btn btn-primary btn-sm" onclick="startWaterTimer(20*60)">Iniciar 20 min</button>
@@ -461,7 +556,7 @@ pro_html = '''<!DOCTYPE html>
 
           <div class="timer-box">
             <span class="pill" style="margin-bottom:0.2rem;">Ritmo y Reposo Digestivo</span>
-            <h4>Estado de tu Ventana del Día</h4>
+            <h4>Ventana Alimentaria del Día</h4>
             <div id="windowLiveStatus" style="font-size:1.05rem; font-weight:800; color:#0f172a; margin:0.5rem 0;"></div>
             <p id="windowLiveDetail" style="font-size:0.84rem; color:#334155;"></p>
             <div style="margin-top:0.7rem;">
@@ -473,108 +568,128 @@ pro_html = '''<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- PANEL 2: VISUAL GUIDES & PLATES -->
+    <!-- PANEL 2: INTERACTIVE MEAL BUILDER & SHOPPING LIST -->
+    <div id="pMeals" class="tab-panel hidden">
+      <div id="blockMealBuilder" class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem;">
+          <div>
+            <h3>Constructor Práctico de Comidas del Día y Lista de Súper</h3>
+            <p style="font-size:0.85rem; color:var(--muted);">
+              Elige alimentos reales para cada comida respetando tus porciones de mano y genera tu lista de compras lista para imprimir.
+            </p>
+          </div>
+          <button class="btn btn-amber btn-sm no-print" onclick="autoSuggestMeals()">✨ Sugerir Combinación Rápida</button>
+        </div>
+
+        <div id="mealSlotsContainer" class="grid-3" style="margin-bottom:1.25rem;"></div>
+
+        <div style="background:#f0fdfa; border:1.5px solid #99f6e4; border-radius:14px; padding:1.1rem;">
+          <h4 style="color:#0f766e; margin-bottom:0.4rem;">🛒 Lista de Compras Generada (Alimentos Reales)</h4>
+          <p id="shoppingListOutput" style="font-size:0.88rem; color:#1e293b;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: VISUAL GUIDES WITH REAL LIFESTYLE PHOTOS -->
     <div id="pVisual" class="tab-panel hidden">
       <div id="blockVisualGuides" class="card">
-        <h3>Guía Visual de Manos y Platos Prácticos (Sin Báscula)</h3>
+        <h3>Guía Visual de Alimentos Reales y Porciones Sin Báscula</h3>
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
-          Ilustraciones esquemáticas de referencia y ejemplos de armado real en plato. Si deseas agregar fotos propias de tus platos en GitHub, puedes colocarlas en una carpeta <code>img/</code> de tu repositorio.
+          Referencia fotográfica y práctica para armar platos saciantes sin pesar gramos.
         </p>
 
         <div class="grid-4" style="margin-bottom:1.25rem;">
-          <!-- SVG 1: PALM -->
-          <div class="portion-card protein">
-            <svg viewBox="0 0 120 110" width="90" height="82" style="margin:0 auto 0.4rem;">
-              <rect x="34" y="34" width="52" height="54" rx="14" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>
-              <rect x="36" y="12" width="10" height="26" rx="5" fill="#99f6e4" stroke="#0d9488" stroke-width="2.5"/>
-              <rect x="49" y="8" width="10" height="30" rx="5" fill="#99f6e4" stroke="#0d9488" stroke-width="2.5"/>
-              <rect x="62" y="10" width="10" height="28" rx="5" fill="#99f6e4" stroke="#0d9488" stroke-width="2.5"/>
-              <rect x="75" y="16" width="10" height="22" rx="5" fill="#99f6e4" stroke="#0d9488" stroke-width="2.5"/>
-              <rect x="18" y="48" width="18" height="10" rx="5" fill="#99f6e4" stroke="#0d9488" stroke-width="2.5"/>
-            </svg>
-            <strong>1 Palma = Proteína</strong>
-            <p style="font-size:0.82rem; color:#334155; margin-top:0.25rem;">
-              Pechuga de pollo/pavo, pescado, res magra, 3–4 huevos o requesón/yogur griego natural.
-            </p>
+          <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=80" alt="Proteína magra a la plancha" />
+            <div class="photo-card-body">
+              <div>
+                <span class="pill" style="margin-bottom:0.25rem;">🖐️ 1 Palma</span>
+                <h4>Proteína Magra</h4>
+                <p style="font-size:0.82rem; color:var(--muted); margin-top:0.25rem;">
+                  Pechuga de pollo/pavo, pescado, res magra, 3–4 huevos o yogur griego natural sin azúcar.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <!-- SVG 2: FIST -->
-          <div class="portion-card veggies">
-            <svg viewBox="0 0 120 110" width="90" height="82" style="margin:0 auto 0.4rem;">
-              <rect x="26" y="32" width="66" height="52" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
-              <path d="M36 52 H84 M36 66 H80" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>
-              <rect x="32" y="76" width="52" height="14" rx="7" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.5"/>
-            </svg>
-            <strong>1 Puño = Vegetales Fibrosos</strong>
-            <p style="font-size:0.82rem; color:#334155; margin-top:0.25rem;">
-              Brócoli, calabacita, nopales, espinaca, chayote, pepino o ensalada variada con fibra intacta.
-            </p>
+          <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80" alt="Vegetales frescos y fibrosos" />
+            <div class="photo-card-body">
+              <div>
+                <span class="pill" style="background:#dcfce7; color:#166534; margin-bottom:0.25rem;">✊ 1 Puño</span>
+                <h4>Vegetales Fibrosos</h4>
+                <p style="font-size:0.82rem; color:var(--muted); margin-top:0.25rem;">
+                  Brócoli, espinaca, calabacita, nopales, chayote, pepino y hojas verdes intactas.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <!-- SVG 3: CUPPED HANDS -->
-          <div class="portion-card carbs">
-            <svg viewBox="0 0 120 110" width="90" height="82" style="margin:0 auto 0.4rem;">
-              <path d="M20 52 Q60 92 100 52 L92 44 Q60 74 28 44 Z" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
-              <circle cx="48" cy="46" r="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
-              <circle cx="64" cy="44" r="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
-              <circle cx="56" cy="54" r="6" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
-            </svg>
-            <strong>1 Mano Ahuecada = Carbohidratos</strong>
-            <p style="font-size:0.82rem; color:#334155; margin-top:0.25rem;">
-              Arroz, papa, camote, avena, frijoles/lentejas o 2 tortillas de maíz por cada mano ahuecada.
-            </p>
+          <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=700&q=80" alt="Carbohidratos integrales y granos" />
+            <div class="photo-card-body">
+              <div>
+                <span class="pill" style="background:#fef3c7; color:#92400e; margin-bottom:0.25rem;">🤲 1 Mano Ahuecada</span>
+                <h4>Carbohidratos Densos</h4>
+                <p style="font-size:0.82rem; color:var(--muted); margin-top:0.25rem;">
+                  Arroz, papa, camote, avena, legumbres cocidas o 2 tortillas de maíz por porción.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <!-- SVG 4: THUMB -->
-          <div class="portion-card fats">
-            <svg viewBox="0 0 120 110" width="90" height="82" style="margin:0 auto 0.4rem;">
-              <path d="M44 86 V42 Q44 20 60 20 Q72 20 72 34 V52 H86 Q96 52 96 62 V78 Q96 88 84 88 Z" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3"/>
-            </svg>
-            <strong>1 Pulgar = Grasas Saludables</strong>
-            <p style="font-size:0.82rem; color:#334155; margin-top:0.25rem;">
-              1 cda de aceite de oliva/aguacate, 1/3 de aguacate o un puñito corto de frutos secos/semillas.
-            </p>
+          <div class="photo-card">
+            <img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=700&q=80" alt="Aguacate y grasas saludables" />
+            <div class="photo-card-body">
+              <div>
+                <span class="pill" style="background:#e0e7ff; color:#3730a3; margin-bottom:0.25rem;">👍 1 Pulgar</span>
+                <h4>Grasas Saludables</h4>
+                <p style="font-size:0.82rem; color:var(--muted); margin-top:0.25rem;">
+                  1 cda de aceite de oliva/aguacate, 1/3 de aguacate o un puñito corto de nueces/almendras.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="grid-3">
           <div style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0;">
-            <strong>🍽️ Plato Post-Entrenamiento (Fuerza / Combate)</strong>
+            <strong>🍽️ Plato Post-Entrenamiento</strong>
             <p style="font-size:0.83rem; color:#334155; margin-top:0.3rem;">
-              Empieza con vegetales fibrosos y tu palma(s) de proteína magra, suma tus manos ahuecadas de arroz, papa o tortillas para reponer glucógeno, y modera grasas añadidas si ya consumiste suficiente energía en el día.
+              Inicia con vegetales fibrosos y tu palma(s) de proteína, añade tus manos ahuecadas de arroz, papa o tortillas para glucógeno y modera grasas añadidas.
             </p>
           </div>
           <div style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0;">
             <strong>🥗 Plato en Día de Descanso / Déficit</strong>
             <p style="font-size:0.83rem; color:#334155; margin-top:0.3rem;">
-              Maximiza volumen gástrico con 1.5–2 puños de vegetales fibrosos + 1 vaso de agua previo, asegura tu palma de proteína para saciedad y masa magra, y ajusta carbohidratos a una porción moderada.
+              Prioriza volumen gástrico (1.5–2 puños de vegetales + vaso de agua previo), asegura proteína suficiente y ajusta carbohidratos sin llevarlos a cero extremo.
             </p>
           </div>
           <div style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0;">
             <strong>⚠️ Errores Visuales Frecuentes</strong>
             <p style="font-size:0.83rem; color:#334155; margin-top:0.3rem;">
-              "Chorro libre" de aceite al sartén (equivale a 2–3 pulgares sin notarlo), confundir aderezos cremosos o salsas con vegetales, o comer directo de bolsas grandes sin servir en plato.
+              Servir aceite "a ojo" directo de la botella (2–3 pulgares ocultos), confundir salsas cremosas con vegetales o picar directo del empaque.
             </p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- PANEL 3: BEHAVIORAL REFRAMING ("PNL" PRÁCTICO) & TIPS -->
+    <!-- PANEL 4: BEHAVIORAL REFRAMING & TIPS -->
     <div id="pReframe" class="tab-panel hidden">
       <div id="blockReframeTips" class="card">
         <h3>Guiones de Reencuadre Conductual y Tips Prácticos</h3>
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
-          Herramientas prácticas de lenguaje y atención para sostener tu adherencia. <em>Nota de rigor:</em> los guiones de reencuadre y anclaje conductual ayudan como apoyo mental y de hábitos, pero no sustituyen estrategias nutricionales ni intervención psicológica clínica cuando exista un trastorno de la conducta alimentaria.
+          Frases de anclaje y reencuadre para mantener calma y adherencia. <em>Nota:</em> funcionan como apoyo práctico de hábitos; no sustituyen atención clínica en trastornos de la conducta alimentaria.
         </p>
 
         <div class="form-group">
-          <label for="reframeSituation">Elige el momento o situación que estás viviendo ahora:</label>
+          <label for="reframeSituation">Selecciona la situación que estás enfrentando:</label>
           <select id="reframeSituation" onchange="renderReframeScript()">
-            <option value="craving">Tengo antojo o ganas de picar algo fuera de hora</option>
-            <option value="allornothing">Siento que "ya me pasé" en una comida y quiero tirar la toalla</option>
-            <option value="scale">Me frustra no ver cambios rápidos en la báscula</option>
-            <option value="eatingout">Como fuera de casa / fiesta / comida familiar</option>
+            <option value="craving">Tengo antojo o ganas de picar fuera de horario</option>
+            <option value="allornothing">Siento que "ya me pasé" en una comida y quiero abandonar el día</option>
+            <option value="scale">Me desespera no ver cambios inmediatos en la báscula</option>
+            <option value="eatingout">Tengo comida fuera de casa / reunión / viaje</option>
           </select>
         </div>
 
@@ -582,91 +697,111 @@ pro_html = '''<!DOCTYPE html>
 
         <div class="grid-3" style="margin-top:1.15rem;">
           <div style="background:#f8fafc; padding:0.95rem; border-radius:11px; border:1px solid #e2e8f0;">
-            <strong>Tip 1: La Regla de los 10 Minutos de Sed</strong>
+            <strong>Tip 1: Regla de los 10 Minutos de Agua</strong>
             <p style="font-size:0.83rem; color:#334155; margin-top:0.25rem;">
-              Antes de responder a un antojo repentino, toma 350–500 ml de agua y espera 10 minutos. Muchas señales de deshidratación leve o fatiga se interpretan como hambre.
+              Toma 350–500 ml de agua antes de ceder a un impulso repentino; muchas señales de sed leve o cansancio se disfrazan de hambre.
             </p>
           </div>
           <div style="background:#f8fafc; padding:0.95rem; border-radius:11px; border:1px solid #e2e8f0;">
-            <strong>Tip 2: Sirve en Plato, Nunca en Empaque</strong>
+            <strong>Tip 2: Orden del Plato</strong>
             <p style="font-size:0.83rem; color:#334155; margin-top:0.25rem;">
-              Ver tus porciones en el plato activa señales visuales y de volumen antes de empezar; comer de bolsas o recipientes grandes apaga el freno natural.
+              Come primero vegetales fibrosos y proteína, y deja los carbohidratos densos para la segunda mitad del plato.
             </p>
           </div>
           <div style="background:#f8fafc; padding:0.95rem; border-radius:11px; border:1px solid #e2e8f0;">
-            <strong>Tip 3: Cierre Nocturno Limpio</strong>
+            <strong>Tip 3: Cierre de Cocina</strong>
             <p style="font-size:0.83rem; color:#334155; margin-top:0.25rem;">
-              Cepillar los dientes o preparar agua/infusión sin azúcar tras tu última comida marca un cierre claro del día alimentario.
+              Tras tu última comida, lava tus dientes o prepara una infusión sin azúcar como señal clara de cierre.
             </p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- PANEL 4: PROGRESS WITHOUT CHARTS OR SCALES -->
+    <!-- PANEL 5: HABITS & REAL PROGRESS WITHOUT CHARTS -->
     <div id="pProgress" class="tab-panel hidden">
       <div id="blockProgressJournal" class="card">
-        <h3>Progreso Real Sin Gráficos ni Báscula de Cocina</h3>
+        <h3>Checklist Diario y Progreso Real (Sin Gráficos ni Báscula)</h3>
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
-          El progreso sostenible se nota en tu energía, control del apetito, facilidad para decidir qué comer y ajuste de ropa/capacidad física.
+          Marca tus hábitos cumplidos hoy y registra cómo responde tu cuerpo en energía, saciedad, ropa y rendimiento.
         </p>
 
+        <!-- Daily Habit Checklist -->
+        <div class="grid-2" style="margin-bottom:1.25rem;">
+          <label class="habit-item">
+            <input type="checkbox" id="habWater" onchange="saveTodayHabits()" />
+            <span><strong>Pre-carga hídrica:</strong> Tomé agua 15–20 min antes de mis comidas principales.</span>
+          </label>
+          <label class="habit-item">
+            <input type="checkbox" id="habProtein" onchange="saveTodayHabits()" />
+            <span><strong>Proteína y fibra primero:</strong> Respeté mis palmas de proteína y puños de vegetales.</span>
+          </label>
+          <label class="habit-item">
+            <input type="checkbox" id="habCarbs" onchange="saveTodayHabits()" />
+            <span><strong>Carbohidratos según entrenamiento:</strong> Ajusté mis manos ahuecadas a la sesión de hoy.</span>
+          </label>
+          <label class="habit-item">
+            <input type="checkbox" id="habWindow" onchange="saveTodayHabits()" />
+            <span><strong>Cierre limpio:</strong> Evité picoteo nocturno ultraprocesado fuera de ventana.</span>
+          </label>
+        </div>
+
         <form onsubmit="saveCheckinEntry(event)" style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:1.1rem;">
-          <h4 style="margin-bottom:0.75rem;">Registrar Check-In / Bitácora del Día</h4>
+          <h4 style="margin-bottom:0.75rem;">Registrar Bitácora de Sensaciones y Avance</h4>
           <div class="grid-3">
             <div class="form-group">
-              <label>Adherencia a Porciones y Pre-Carga Hídrica</label>
+              <label>Adherencia General de Hoy</label>
               <select id="chkAdherence">
-                <option value="Alta (Casi todo el día)">Alta (Casi todo el día)</option>
-                <option value="Media (Con 1 ajuste)">Media (Con 1 ajuste)</option>
-                <option value="Baja (Día complicado)">Baja (Día complicado)</option>
+                <option value="Alta (4/4 hábitos)">Alta (4/4 hábitos)</option>
+                <option value="Media (2–3 hábitos)">Media (2–3 hábitos)</option>
+                <option value="En ajuste (1 hábito)">En ajuste (1 hábito)</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Energía y Saciedad Percibida</label>
+              <label>Energía y Control del Apetito</label>
               <select id="chkEnergy">
-                <option value="Estable y sin picos de hambre">Estable y sin picos de hambre</option>
+                <option value="Estable y con buena saciedad">Estable y con buena saciedad</option>
                 <option value="Buena con antojo leve">Buena con antojo leve</option>
-                <option value="Pesadez o hambre frecuente">Pesadez o hambre frecuente</option>
+                <option value="Cansancio o hambre frecuente">Cansancio o hambre frecuente</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Señal Física / Ajuste de Ropa o Rendimiento</label>
-              <input type="text" id="chkBodyCue" placeholder="Ej. Cintura más cómoda, mejor aguante en sesión" />
+              <label>Señal Física / Ropa / Entrenamiento</label>
+              <input type="text" id="chkBodyCue" placeholder="Ej. Mejor ajuste de pantalón, más fuerza en sesión" />
             </div>
           </div>
           <div class="form-group">
-            <label>Nota Práctica de Reflexión (Qué funcionó o qué ajustar mañana)</label>
-            <input type="text" id="chkNote" placeholder="Ej. Tomar agua antes de comer frenó el hambre de la tarde" />
+            <label>Aprendizaje o Ajuste para Mañana</label>
+            <input type="text" id="chkNote" placeholder="Ej. Preparar proteína desde la noche anterior facilitó todo" />
           </div>
-          <button type="submit" class="btn btn-primary btn-sm">Guardar Check-In</button>
+          <button type="submit" class="btn btn-primary btn-sm">Guardar en Bitácora</button>
         </form>
 
         <div id="checkinList" style="display:grid; gap:0.7rem;"></div>
       </div>
     </div>
 
-    <!-- PANEL 5: SCIENTIFIC EVIDENCE & REFERENCES -->
+    <!-- PANEL 6: SCIENTIFIC EVIDENCE -->
     <div id="pScience" class="tab-panel hidden">
       <div id="blockScienceEvidence" class="card">
         <h3>Sustento Científico Auditado y Alcance Real</h3>
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
-          Presentamos la evidencia real y sus matices: dónde hay consenso sólido y dónde la evidencia es condicional o requiere contexto individual.
+          Evidencia revisada por pares con contexto honesto, evitando exageraciones o promesas absolutas.
         </p>
 
         <div class="grid-2" style="margin-bottom:1.15rem;">
           <div style="border:1px solid #e2e8f0; border-radius:12px; padding:1rem;">
-            <strong>Apalancamiento Proteico y Umbral Anabólico</strong>
+            <strong>Apalancamiento Proteico y Resistencia Anabólica</strong>
             <p style="font-size:0.84rem; color:#334155; margin-top:0.3rem;">
-              Asegurar proteína suficiente por comida favorece la saciedad y contrarresta la resistencia anabólica asociada a la edad (especialmente a partir de los 40 años).
+              Priorizar proteína por comida potencia la saciedad y supera el umbral de leucina necesario para estimular síntesis proteica, especialmente a partir de los 40 años.
             </p>
             <span class="cite-tag">Simpson & Raubenheimer, 2005 · Phillips, 2014</span>
           </div>
 
           <div style="border:1px solid #e2e8f0; border-radius:12px; padding:1rem;">
-            <strong>Flexibilidad Metabólica y Demanda de Sustratos</strong>
+            <strong>Flexibilidad Metabólica y Demanda Energética</strong>
             <p style="font-size:0.84rem; color:#334155; margin-top:0.3rem;">
-              Alternar entre días de mayor demanda glucogénica y días de menor carga entrena la adaptación de sustratos sin necesidad de llevar los carbohidratos a cero absoluto.
+              Modular carbohidratos según carga de entrenamiento entrena la transición de sustratos sin requerir eliminación absoluta ni cetosis forzada.
             </p>
             <span class="cite-tag">Goodpaster & Sparks, 2017 · Aragon & Schoenfeld, 2013</span>
           </div>
@@ -674,7 +809,7 @@ pro_html = '''<!DOCTYPE html>
           <div style="border:1px solid #e2e8f0; border-radius:12px; padding:1rem;">
             <strong>Ultraprocesados, Saciedad y Adherencia</strong>
             <p style="font-size:0.84rem; color:#334155; margin-top:0.3rem;">
-              Los alimentos ultraprocesados favorecen la sobreingesta espontánea en ensayos controlados <em>ad libitum</em>; reducir la fatiga de decisión mejora la adherencia a largo plazo.
+              Las dietas ultraprocesadas inducen sobreingesta espontánea en estudios controlados; simplificar porciones reduce fatiga de decisión y sostiene resultados.
             </p>
             <span class="cite-tag">Hall et al., 2019 · Helms et al., 2014</span>
           </div>
@@ -682,7 +817,7 @@ pro_html = '''<!DOCTYPE html>
           <div style="border:1px solid #e2e8f0; border-radius:12px; padding:1rem;">
             <strong>Ventanas de Alimentación y Efecto Térmico</strong>
             <p style="font-size:0.84rem; color:#334155; margin-top:0.3rem;">
-              El beneficio de acotar horarios suele venir de reducir el picoteo nocturno y sostener el déficit calórico total, no de un "efecto mágico" aisladamente; la proteína tiene mayor efecto térmico (~20–30% de su energía).
+              Acotar horarios ayuda principalmente al evitar ingesta nocturna innecesaria y sostener el balance energético; la proteína presenta el mayor efecto térmico (~20–30% de su energía).
             </p>
             <span class="cite-tag">Templeman et al., 2020 · Aragon et al., 2017</span>
           </div>
@@ -710,9 +845,9 @@ pro_html = '''<!DOCTYPE html>
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
         <div>
-          <span class="pill" style="background:#fef3c7; color:#92400e;">Administración</span>
-          <h2>Panel Maestro</h2>
-          <p style="font-size:0.84rem; color:var(--muted);">Autoriza correos/códigos, configura planes y datos bancarios, y respalda tu base de datos.</p>
+          <span class="pill" style="background:#fef3c7; color:#92400e;">Control Total</span>
+          <h2>Panel Maestro de Administración</h2>
+          <p style="font-size:0.84rem; color:var(--muted);">Gestiona accesos por correo o código, planes, datos bancarios y respaldo JSON.</p>
         </div>
         <button class="btn btn-light" onclick="closeAdminPanel()">Cerrar Panel</button>
       </div>
@@ -723,10 +858,9 @@ pro_html = '''<!DOCTYPE html>
         <button class="tab-btn" onclick="switchAdminTab('tabAdmBackup', this)">Clave y Respaldo JSON</button>
       </div>
 
-      <!-- ADMIN USERS -->
       <div id="tabAdmUsers" class="adm-panel">
         <form onsubmit="addUserAccess(event)" style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:1.1rem;">
-          <h4 style="margin-bottom:0.7rem;">Nuevo Acceso de Cliente / Alumno</h4>
+          <h4 style="margin-bottom:0.7rem;">Autorizar Cliente / Alumno</h4>
           <div class="grid-4">
             <div class="form-group">
               <label>Nombre</label>
@@ -755,7 +889,7 @@ pro_html = '''<!DOCTYPE html>
 
           <div class="grid-3">
             <div class="form-group">
-              <label>Objetivo Inicial</label>
+              <label>Objetivo Asignado</label>
               <select id="admUGoal">
                 <option value="deficit">Readaptación / Déficit</option>
                 <option value="flex" selected>Flexibilidad Metabólica</option>
@@ -763,7 +897,7 @@ pro_html = '''<!DOCTYPE html>
               </select>
             </div>
             <div class="form-group">
-              <label>Entrenamiento Inicial</label>
+              <label>Programa de Entrenamiento</label>
               <select id="admUTrain">
                 <option value="strength" selected>Fuerza / Hipertrofia</option>
                 <option value="metabolic">Metabólico / Boxeo / MMA / CrossFit</option>
@@ -795,7 +929,6 @@ pro_html = '''<!DOCTYPE html>
         </div>
       </div>
 
-      <!-- ADMIN BILLING -->
       <div id="tabAdmBilling" class="adm-panel hidden">
         <form onsubmit="saveBillingConfig(event)">
           <div class="grid-2">
@@ -848,7 +981,6 @@ pro_html = '''<!DOCTYPE html>
         </form>
       </div>
 
-      <!-- ADMIN BACKUP -->
       <div id="tabAdmBackup" class="adm-panel hidden">
         <div class="grid-2">
           <div style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0;">
@@ -865,7 +997,7 @@ pro_html = '''<!DOCTYPE html>
           <div style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0;">
             <h4>Respaldo JSON para GitHub Pages</h4>
             <p style="font-size:0.82rem; color:var(--muted); margin:0.3rem 0 0.7rem;">
-              Descarga o importa un JSON con tus clientes, planes y configuración.
+              Exporta o importa tu base de datos de clientes y precios.
             </p>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
               <button type="button" class="btn btn-amber btn-sm" onclick="exportJSON()">⬇️ Exportar JSON</button>
@@ -882,7 +1014,7 @@ pro_html = '''<!DOCTYPE html>
 </main>
 
 <script>
-  const DB_KEY = "ing_metabolica_pro_v2";
+  const DB_KEY = "ing_metabolica_ultra_v3";
 
   const INITIAL_DB = {
     adminPass: "ADMIN-2026",
@@ -908,17 +1040,25 @@ pro_html = '''<!DOCTYPE html>
         active: true,
         goal: "flex",
         training: "strength",
+        habits: { water: false, protein: false, carbs: false, window: false },
         checkins: [
           {
             date: new Date().toISOString().split("T")[0],
-            adherence: "Alta (Casi todo el día)",
-            energy: "Estable y sin picos de hambre",
-            bodyCue: "Buena sensación en entrenamiento",
-            note: "La pre-carga de agua antes de comer ayudó a no comer de más."
+            adherence: "Alta (4/4 hábitos)",
+            energy: "Estable y con buena saciedad",
+            bodyCue: "Mejor ajuste de cintura y buen rendimiento",
+            note: "Tomar 500 ml de agua antes de comer redujo la ansiedad por repetir plato."
           }
         ]
       }
     ]
+  };
+
+  const FOOD_BANK = {
+    proteins: ["Pechuga de pollo a la plancha", "Filete de pescado / salmón", "3–4 Huevos enteros / claras", "Carne magra de res", "Atún drenado", "Yogur griego natural / requesón"],
+    veggies: ["Brócoli y coliflor al vapor", "Ensalada verde + pepino + espinaca", "Nopales asados con pico de gallo", "Calabacita y chayote salteados", "Ejotes y pimientos"],
+    carbs: ["Arroz cocido", "Papa o camote al horno", "2 Tortillas de maíz por porción", "Avena cocida", "Frijoles o lentejas cocidas", "1 Fruta entera mediana"],
+    fats: ["1/3 de Aguacate", "1 cda de Aceite de oliva extra virgen", "Nueces / almendras naturales", "Semillas de chía / linaza"]
   };
 
   let db = loadDB();
@@ -926,6 +1066,7 @@ pro_html = '''<!DOCTYPE html>
   let waterInterval = null;
   let waterSecondsLeft = 20 * 60;
   let remindersEnabled = false;
+  let selectedMeals = [];
 
   function loadDB() {
     try {
@@ -965,37 +1106,37 @@ pro_html = '''<!DOCTYPE html>
         <div>
           <strong>Pase 30 Días</strong>
           <div class="plan-price">$${s.p30} <span>MXN / 1 mes</span></div>
-          <p style="font-size:0.83rem; color:var(--muted);">Ideal para arrancar con porciones visuales, hidratación y temporizadores sin báscula.</p>
+          <p style="font-size:0.83rem; color:var(--muted);">Acceso completo a porciones visuales, temporizadores, constructor de comidas y PDF.</p>
         </div>
-        <button class="btn btn-light" style="margin-top:0.9rem; justify-content:center;" onclick="alert('Plan 30 Días ($${s.p30} MXN) seleccionado. Realiza tu transferencia con los datos de abajo.')">Elegir 30 Días</button>
+        <button class="btn btn-light" style="margin-top:0.9rem; justify-content:center;" onclick="alert('Plan 30 Días ($${s.p30} MXN) seleccionado.')">Elegir 30 Días</button>
       </div>
       <div class="plan-card featured">
         <span class="plan-badge">Más Elegido</span>
         <div>
           <strong>Programa 90 Días</strong>
           <div class="plan-price">$${s.p90} <span>MXN / 3 meses</span></div>
-          <p style="font-size:0.83rem; color:var(--muted);">Tiempo ideal para consolidar flexibilidad metabólica, adherencia y señales reales de saciedad.</p>
+          <p style="font-size:0.83rem; color:var(--muted);">Tiempo ideal para consolidar flexibilidad metabólica, hábitos diarios y control de saciedad.</p>
         </div>
-        <button class="btn btn-primary" style="margin-top:0.9rem; justify-content:center;" onclick="alert('Programa 90 Días ($${s.p90} MXN) seleccionado. Realiza tu transferencia con los datos de abajo.')">Elegir 90 Días</button>
+        <button class="btn btn-primary" style="margin-top:0.9rem; justify-content:center;" onclick="alert('Programa 90 Días ($${s.p90} MXN) seleccionado.')">Elegir 90 Días</button>
       </div>
       <div class="plan-card">
         <div>
           <strong>Acceso Ilimitado</strong>
           <div class="plan-price">$${s.pUnlim} <span>MXN / pago único</span></div>
-          <p style="font-size:0.83rem; color:var(--muted);">Acceso permanente sin vencimientos a tu calculadora personalizada, guiones, bitácora y PDF.</p>
+          <p style="font-size:0.83rem; color:var(--muted);">Acceso vitalicio sin renovaciones a todas las herramientas, actualizaciones y bitácora.</p>
         </div>
-        <button class="btn btn-amber" style="margin-top:0.9rem; justify-content:center;" onclick="alert('Acceso Ilimitado ($${s.pUnlim} MXN) seleccionado. Realiza tu transferencia con los datos de abajo.')">Elegir Ilimitado</button>
+        <button class="btn btn-amber" style="margin-top:0.9rem; justify-content:center;" onclick="alert('Acceso Ilimitado ($${s.pUnlim} MXN) seleccionado.')">Elegir Ilimitado</button>
       </div>
     `;
 
     const pay = document.getElementById("paymentInfoDisplay");
     if (!s.account && !s.bank) {
-      pay.innerHTML = `<p style="color:var(--muted);">Datos bancarios pendientes de configurar en el Panel Maestro.</p>`;
+      pay.innerHTML = `<p style="color:var(--muted);">Datos bancarios pendientes de configurar.</p>`;
     } else {
       pay.innerHTML = `
         <p><strong>Banco:</strong> ${s.bank || "—"}</p>
-        <p><strong>CLABE / Cuenta:</strong> <code style="background:#e2e8f0; padding:0.15rem 0.45rem; border-radius:6px; font-weight:700;">${s.account}</code>
-           <button type="button" class="btn btn-light btn-sm" style="margin-left:0.4rem;" onclick="navigator.clipboard.writeText('${s.account}'); alert('CLABE/Cuenta copiada.')">Copiar</button>
+        <p><strong>CLABE Interbancaria:</strong> <code style="background:#e2e8f0; padding:0.15rem 0.45rem; border-radius:6px; font-weight:700;">${s.account}</code>
+           <button type="button" class="btn btn-light btn-sm" style="margin-left:0.4rem;" onclick="navigator.clipboard.writeText('${s.account}'); alert('CLABE copiada.')">Copiar</button>
         </p>
         ${s.beneficiary ? `<p><strong>Beneficiario:</strong> ${s.beneficiary}</p>` : ""}
         ${s.contact ? `<p style="margin-top:0.35rem;"><strong>Enviar comprobante a:</strong> ${s.contact}</p>` : ""}
@@ -1020,7 +1161,7 @@ pro_html = '''<!DOCTYPE html>
     );
 
     if (!user) {
-      fb.textContent = "Correo o código no encontrado. Revisa tus datos o consulta los planes de acceso.";
+      fb.textContent = "Correo o código no encontrado. Revisa tus datos o consulta los planes disponibles.";
       fb.classList.remove("hidden");
       return;
     }
@@ -1055,6 +1196,13 @@ pro_html = '''<!DOCTYPE html>
     document.getElementById("cfgName").value = activeUser.name;
     if (activeUser.goal) document.getElementById("cfgGoal").value = activeUser.goal;
     if (activeUser.training) document.getElementById("cfgTraining").value = activeUser.training;
+
+    if (activeUser.habits) {
+      document.getElementById("habWater").checked = !!activeUser.habits.water;
+      document.getElementById("habProtein").checked = !!activeUser.habits.protein;
+      document.getElementById("habCarbs").checked = !!activeUser.habits.carbs;
+      document.getElementById("habWindow").checked = !!activeUser.habits.window;
+    }
 
     updatePersonalizedPlan();
     renderReframeScript();
@@ -1159,17 +1307,90 @@ pro_html = '''<!DOCTYPE html>
 
     document.getElementById("hydrationSummaryAlert").innerHTML = `
       <strong>💧 Hidratación y Estrategia del Día para ${name}:</strong><br/>
-      • <strong>Agua diaria orientativa:</strong> ~<strong>${waterL} Litros</strong> · <strong>Pre-carga:</strong> 450–500 ml unos 15–20 min antes de comer para no confundir sed con apetito.<br/>
+      • <strong>Agua diaria orientativa:</strong> ~<strong>${waterL} Litros</strong> · <strong>Pre-carga:</strong> 450–500 ml unos 15–20 min antes de comer para evitar confundir sed con apetito.<br/>
       • <strong>Ventana sugerida:</strong> ${firstMeal} a ${endTime} (evitando picoteo nocturno ultraprocesado).
     `;
 
     document.getElementById("windowLiveStatus").textContent = `Ventana activa estimada: ${firstMeal} – ${endTime}`;
     document.getElementById("windowLiveDetail").textContent =
-      `Si inicias a las ${firstMeal}, procura concentrar tus comidas dentro de ${winHrs} horas y dejar el resto del tiempo como reposo digestivo e hidratación.`;
+      `Si inicias a las ${firstMeal}, concentra tus ${meals} comidas dentro de ${winHrs} horas y mantén hidratación sin calorías el resto del día.`;
 
     document.getElementById("printDocTitle").textContent = `Plan Individualizado de ${name} — ${db.settings.brand || "Ingeniería Metabólica Pro"}`;
     document.getElementById("printDocMeta").textContent =
       `Objetivo: ${document.getElementById("cfgGoal").selectedOptions[0].text} · Sesión: ${document.getElementById("cfgTraining").selectedOptions[0].text} · Ventana: ${firstMeal}–${endTime}`;
+
+    buildMealSlots(meals, { palms, fists, carbHands, thumbs });
+  }
+
+  // MEAL BUILDER & SHOPPING LIST
+  function buildMealSlots(mealsCount, portions) {
+    const container = document.getElementById("mealSlotsContainer");
+    if (selectedMeals.length !== mealsCount) {
+      selectedMeals = Array.from({ length: mealsCount }, (_, i) => ({
+        p: FOOD_BANK.proteins[i % FOOD_BANK.proteins.length],
+        v: FOOD_BANK.veggies[i % FOOD_BANK.veggies.length],
+        c: FOOD_BANK.carbs[i % FOOD_BANK.carbs.length],
+        f: FOOD_BANK.fats[i % FOOD_BANK.fats.length]
+      }));
+    }
+
+    container.innerHTML = selectedMeals.map((m, idx) => `
+      <div class="meal-slot">
+        <span class="pill" style="margin-bottom:0.35rem;">Comida Principal #${idx + 1}</span>
+        <div class="form-group">
+          <label>🖐️ Proteína (${portions.palms} palma/s)</label>
+          <select onchange="updateMealChoice(${idx}, 'p', this.value)">
+            ${FOOD_BANK.proteins.map(x => `<option value="${x}" ${x === m.p ? "selected" : ""}>${x}</option>`).join("")}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>✊ Vegetales (${portions.fists} puño/s)</label>
+          <select onchange="updateMealChoice(${idx}, 'v', this.value)">
+            ${FOOD_BANK.veggies.map(x => `<option value="${x}" ${x === m.v ? "selected" : ""}>${x}</option>`).join("")}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🤲 Carbohidratos (${portions.carbHands} mano/s)</label>
+          <select onchange="updateMealChoice(${idx}, 'c', this.value)">
+            ${FOOD_BANK.carbs.map(x => `<option value="${x}" ${x === m.c ? "selected" : ""}>${x}</option>`).join("")}
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>👍 Grasas (${portions.thumbs} pulgar/es)</label>
+          <select onchange="updateMealChoice(${idx}, 'f', this.value)">
+            ${FOOD_BANK.fats.map(x => `<option value="${x}" ${x === m.f ? "selected" : ""}>${x}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+    `).join("");
+
+    updateShoppingList();
+  }
+
+  function updateMealChoice(idx, key, val) {
+    selectedMeals[idx][key] = val;
+    updateShoppingList();
+  }
+
+  function autoSuggestMeals() {
+    selectedMeals = selectedMeals.map(() => ({
+      p: FOOD_BANK.proteins[Math.floor(Math.random() * FOOD_BANK.proteins.length)],
+      v: FOOD_BANK.veggies[Math.floor(Math.random() * FOOD_BANK.veggies.length)],
+      c: FOOD_BANK.carbs[Math.floor(Math.random() * FOOD_BANK.carbs.length)],
+      f: FOOD_BANK.fats[Math.floor(Math.random() * FOOD_BANK.fats.length)]
+    }));
+    updatePersonalizedPlan();
+  }
+
+  function updateShoppingList() {
+    const items = new Set();
+    selectedMeals.forEach(m => {
+      items.add(m.p);
+      items.add(m.v);
+      items.add(m.c);
+      items.add(m.f);
+    });
+    document.getElementById("shoppingListOutput").textContent = Array.from(items).join(" · ");
   }
 
   // TIMERS
@@ -1188,16 +1409,13 @@ pro_html = '''<!DOCTYPE html>
       document.getElementById("waterTimerDisplay").textContent = formatSec(Math.max(0, waterSecondsLeft));
       if (waterSecondsLeft <= 0) {
         pauseWaterTimer();
-        notifyUser("¡Pre-carga hídrica completada! Ya puedes iniciar tu comida.");
+        notifyUser("¡Pre-carga hídrica completada! Ya puedes iniciar tu plato con fibra y proteína.");
       }
     }, 1000);
   }
 
   function pauseWaterTimer() {
-    if (waterInterval) {
-      clearInterval(waterInterval);
-      waterInterval = null;
-    }
+    if (waterInterval) { clearInterval(waterInterval); waterInterval = null; }
   }
 
   function resetWaterTimer(seconds) {
@@ -1209,9 +1427,7 @@ pro_html = '''<!DOCTYPE html>
   function enableBrowserReminders() {
     remindersEnabled = true;
     document.getElementById("reminderStatusText").textContent = "Avisos activos mientras esta pestaña esté abierta.";
-    if ("Notification" in window && Notification.permission === "default") {
-      Notification.requestPermission();
-    }
+    if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
   }
 
   function notifyUser(msg) {
@@ -1224,30 +1440,43 @@ pro_html = '''<!DOCTYPE html>
   // REFRAMING SCRIPTS
   function renderReframeScript() {
     const key = document.getElementById("reframeSituation").value;
-    const box = document.getElementById("reframeOutput");
     const scripts = {
       craving: {
         title: "Pausa antes del impulso",
-        text: "“Esto es una señal momentánea; primero tomo mi vaso de agua y respiro 3 veces. Si tras 10 minutos sigue el hambre real, elijo una opción con proteína y fibra en lugar de arrasar con lo primero que encuentre.”"
+        text: "“Esto es una señal momentánea; primero tomo mi vaso de agua y respiro 3 veces. Si tras 10 minutos sigue el hambre real, elijo una opción con proteína y fibra.”"
       },
       allornothing: {
-        title: "Romper la mentalidad de todo o nada",
-        text: "“Una comida fuera de plan no arruina mi proceso ni borra lo que ya construí. La siguiente comida es una nueva oportunidad limpia para volver a mis porciones de mano.”"
+        title: "Romper el todo o nada",
+        text: "“Una comida fuera de plan no borra mi trabajo. En la siguiente comida vuelvo con calma a mis porciones de mano.”"
       },
       scale: {
-        title: "Mirar más allá del peso diario",
-        text: "“El peso de un día refleja agua, digestión y glucógeno. Evalúo mi progreso por mi energía, control de saciedad, rendimiento y cómo me queda la ropa a lo largo de las semanas.”"
+        title: "Más allá de la báscula",
+        text: "“El peso diario fluctúa por agua, glucógeno y digestión. Evalúo mi progreso por mi energía, control del apetito, ropa y rendimiento.”"
       },
       eatingout: {
-        title: "Flexibilidad en eventos sociales",
-        text: "“Disfruto el momento sin culpa: priorizo proteína y vegetales en el plato, moderó los extras muy densos y retomo mi rutina normal en la siguiente comida.”"
+        title: "Flexibilidad social sin culpa",
+        text: "“Priorizo proteína y vegetales en el plato, disfruto la compañía y retomo mi estructura habitual en la siguiente comida.”"
       }
     };
     const item = scripts[key];
-    box.innerHTML = `<strong>${item.title}:</strong><p style="font-size:0.88rem; color:#1e293b; margin-top:0.3rem;">${item.text}</p>`;
+    document.getElementById("reframeOutput").innerHTML =
+      `<strong>${item.title}:</strong><p style="font-size:0.88rem; color:#1e293b; margin-top:0.3rem;">${item.text}</p>`;
   }
 
-  // PROGRESS CHECKINS
+  // HABITS & CHECKINS
+  function saveTodayHabits() {
+    if (!activeUser) return;
+    activeUser.habits = {
+      water: document.getElementById("habWater").checked,
+      protein: document.getElementById("habProtein").checked,
+      carbs: document.getElementById("habCarbs").checked,
+      window: document.getElementById("habWindow").checked
+    };
+    const idx = db.users.findIndex(u => u.id === activeUser.id);
+    if (idx >= 0) db.users[idx] = activeUser;
+    saveDB();
+  }
+
   function saveCheckinEntry(e) {
     e.preventDefault();
     if (!activeUser) return;
@@ -1257,7 +1486,7 @@ pro_html = '''<!DOCTYPE html>
       date: new Date().toISOString().split("T")[0],
       adherence: document.getElementById("chkAdherence").value,
       energy: document.getElementById("chkEnergy").value,
-      bodyCue: document.getElementById("chkBodyCue").value.trim() || "Sin registro físico adicional",
+      bodyCue: document.getElementById("chkBodyCue").value.trim() || "Sin nota física adicional",
       note: document.getElementById("chkNote").value.trim() || "—"
     });
 
@@ -1273,7 +1502,7 @@ pro_html = '''<!DOCTYPE html>
     const list = document.getElementById("checkinList");
     const entries = (activeUser && Array.isArray(activeUser.checkins)) ? activeUser.checkins : [];
     if (!entries.length) {
-      list.innerHTML = `<p style="font-size:0.84rem; color:var(--muted);">Aún no hay registros guardados. Agrega tu primer check-in arriba.</p>`;
+      list.innerHTML = `<p style="font-size:0.84rem; color:var(--muted);">Aún no hay registros guardados.</p>`;
       return;
     }
     list.innerHTML = entries.map(c => `
@@ -1290,10 +1519,11 @@ pro_html = '''<!DOCTYPE html>
     `).join("");
   }
 
-  // SELECTIVE PRINT / PDF
+  // SELECTIVE PDF
   function exportSelectivePDF() {
     const map = [
       { chk: "chkPrintPlan", targets: ["blockPlanConfig", "blockPlanOutput"] },
+      { chk: "chkPrintMeals", targets: ["blockMealBuilder"] },
       { chk: "chkPrintVisual", targets: ["blockVisualGuides"] },
       { chk: "chkPrintReframe", targets: ["blockReframeTips"] },
       { chk: "chkPrintProgress", targets: ["blockProgressJournal"] },
@@ -1318,7 +1548,7 @@ pro_html = '''<!DOCTYPE html>
     btn.classList.add("active");
   }
 
-  // MASTER ADMIN
+  // ADMIN
   function openAdminGate() {
     const pass = prompt("Ingresa la Llave Maestra:");
     if (pass === null) return;
@@ -1327,9 +1557,7 @@ pro_html = '''<!DOCTYPE html>
       document.getElementById("appView").classList.add("hidden");
       document.getElementById("adminView").classList.remove("hidden");
       loadAdminForms();
-    } else {
-      alert("Llave Maestra incorrecta.");
-    }
+    } else alert("Llave Maestra incorrecta.");
   }
 
   function closeAdminPanel() {
@@ -1386,7 +1614,9 @@ pro_html = '''<!DOCTYPE html>
     db.users.unshift({
       id: "u-" + Date.now(),
       name, email, code, plan, expiresAt,
-      active: true, goal, training, checkins: []
+      active: true, goal, training,
+      habits: { water: false, protein: false, carbs: false, window: false },
+      checkins: []
     });
 
     saveDB();
@@ -1492,9 +1722,3 @@ pro_html = '''<!DOCTYPE html>
 </script>
 </body>
 </html>
-'''
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(pro_html)
-
-print("index.html Pro generado.")
