@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ingeniería Metabólica Pro — Plataforma Clínica & Deportiva Sin Básculas</title>
+  <title>ALTUS LAB — Ingeniería Metabólica Pro</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -60,6 +60,17 @@
     .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
     .brand p { font-size: 0.78rem; color: #cbd5e1; }
     .top-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+
+    /* SYNC BADGE */
+    .sync-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: #e2e8f0;
+    }
+    .sync-pill.online { background: #065f46; color: #a7f3d0; }
 
     /* BUTTONS */
     .btn {
@@ -256,11 +267,12 @@
     <div class="brand">
       <div class="brand-logo">IM</div>
       <div>
-        <h1 id="headerBrandTitle">Ingeniería Metabólica Pro</h1>
+        <h1 id="headerBrandTitle">ALTUS LAB-Ingeniería Metabólica Pro</h1>
         <p>Nutrición sin básculas · Flexibilidad metabólica · Readaptación y rendimiento</p>
       </div>
     </div>
     <div class="top-actions">
+      <span id="cloudStatusBadge" class="sync-pill">Modo Local</span>
       <span id="userStatusChip" class="pill hidden" style="margin:0;"></span>
       <button class="btn btn-outline btn-sm" onclick="openAdminGate()">Panel Maestro</button>
       <button id="btnLogout" class="btn btn-light btn-sm hidden" onclick="logoutUser()">Salir</button>
@@ -275,7 +287,6 @@
   <!-- 1. LOGIN & LIFESTYLE HERO                               -->
   <!-- ======================================================= -->
   <section id="loginView">
-    <!-- Real Lifestyle Photo Banner -->
     <div class="hero-banner">
       <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=80" alt="Plato saludable equilibrado con proteína, vegetales y grasas naturales" />
       <div class="hero-overlay">
@@ -290,7 +301,6 @@
     </div>
 
     <div class="hero-grid">
-      <!-- Left: Real Lifestyle Cards -->
       <div>
         <div class="grid-2">
           <div class="photo-card">
@@ -343,7 +353,7 @@
         </div>
       </div>
 
-      <!-- Right: Login Card -->
+      <!-- Login Card -->
       <div class="card">
         <h3 style="font-size:1.22rem; margin-bottom:0.3rem;">Acceso de Clientes y Alumnos</h3>
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
@@ -355,7 +365,7 @@
             <label for="loginIdentifier">Correo electrónico o Código de acceso</label>
             <input type="text" id="loginIdentifier" placeholder="correo@ejemplo.com o IM-XXXXXX" required />
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:0.75rem;">
+          <button type="submit" id="btnLoginSubmit" class="btn btn-primary" style="width:100%; justify-content:center; padding:0.75rem;">
             Entrar a mi Plataforma
           </button>
         </form>
@@ -395,11 +405,10 @@
   <!-- ======================================================= -->
   <section id="appView" class="hidden">
     <div class="print-only-banner">
-      <h2 id="printDocTitle">Guía Individualizada — Ingeniería Metabólica Pro</h2>
+      <h2 id="printDocTitle">Guía Individualizada — ALTUS LAB-Ingeniería Metabólica Pro</h2>
       <p id="printDocMeta" style="font-size:0.86rem; color:#334155;"></p>
     </div>
 
-    <!-- Client Header & Selective Print Bar -->
     <div class="card no-print">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
         <div>
@@ -412,7 +421,6 @@
         </div>
       </div>
 
-      <!-- Selective Print Checkboxes -->
       <div style="margin-top:0.9rem; padding-top:0.8rem; border-top:1px dashed #cbd5e1;">
         <p style="font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.45rem;">
           Marca SOLO las secciones que quieres imprimir o guardar en PDF:
@@ -440,7 +448,6 @@
       </div>
     </div>
 
-    <!-- Main Navigation Tabs -->
     <div class="tabs no-print">
       <button class="tab-btn active" onclick="switchMainTab('pPlan', this)">1. Plan del Día y Temporizadores</button>
       <button class="tab-btn" onclick="switchMainTab('pMeals', this)">2. Arma tus Comidas y Lista de Súper</button>
@@ -450,7 +457,7 @@
       <button class="tab-btn" onclick="switchMainTab('pScience', this)">6. Ciencia Auditada</button>
     </div>
 
-    <!-- PANEL 1: INDIVIDUALIZED PLAN + TIMERS -->
+    <!-- PANEL 1 -->
     <div id="pPlan" class="tab-panel">
       <div id="blockPlanConfig" class="card">
         <h3 style="margin-bottom:0.25rem;">Tus Datos y Contexto Fisiológico de Hoy</h3>
@@ -531,7 +538,6 @@
         <div id="hydrationSummaryAlert" class="alert" style="margin-top:1.1rem;"></div>
       </div>
 
-      <!-- Interactive Timers -->
       <div class="card no-print">
         <h3 style="margin-bottom:0.25rem;">Temporizadores de Hidratación y Ventana Horaria</h3>
         <p style="font-size:0.84rem; color:var(--muted); margin-bottom:1rem;">
@@ -568,7 +574,7 @@
       </div>
     </div>
 
-    <!-- PANEL 2: INTERACTIVE MEAL BUILDER & SHOPPING LIST -->
+    <!-- PANEL 2 -->
     <div id="pMeals" class="tab-panel hidden">
       <div id="blockMealBuilder" class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem;">
@@ -590,7 +596,7 @@
       </div>
     </div>
 
-    <!-- PANEL 3: VISUAL GUIDES WITH REAL LIFESTYLE PHOTOS -->
+    <!-- PANEL 3 -->
     <div id="pVisual" class="tab-panel hidden">
       <div id="blockVisualGuides" class="card">
         <h3>Guía Visual de Alimentos Reales y Porciones Sin Báscula</h3>
@@ -675,7 +681,7 @@
       </div>
     </div>
 
-    <!-- PANEL 4: BEHAVIORAL REFRAMING & TIPS -->
+    <!-- PANEL 4 -->
     <div id="pReframe" class="tab-panel hidden">
       <div id="blockReframeTips" class="card">
         <h3>Guiones de Reencuadre Conductual y Tips Prácticos</h3>
@@ -718,7 +724,7 @@
       </div>
     </div>
 
-    <!-- PANEL 5: HABITS & REAL PROGRESS WITHOUT CHARTS -->
+    <!-- PANEL 5 -->
     <div id="pProgress" class="tab-panel hidden">
       <div id="blockProgressJournal" class="card">
         <h3>Checklist Diario y Progreso Real (Sin Gráficos ni Báscula)</h3>
@@ -726,7 +732,6 @@
           Marca tus hábitos cumplidos hoy y registra cómo responde tu cuerpo en energía, saciedad, ropa y rendimiento.
         </p>
 
-        <!-- Daily Habit Checklist -->
         <div class="grid-2" style="margin-bottom:1.25rem;">
           <label class="habit-item">
             <input type="checkbox" id="habWater" onchange="saveTodayHabits()" />
@@ -781,7 +786,7 @@
       </div>
     </div>
 
-    <!-- PANEL 6: SCIENTIFIC EVIDENCE -->
+    <!-- PANEL 6 -->
     <div id="pScience" class="tab-panel hidden">
       <div id="blockScienceEvidence" class="card">
         <h3>Sustento Científico Auditado y Alcance Real</h3>
@@ -845,9 +850,9 @@
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
         <div>
-          <span class="pill" style="background:#fef3c7; color:#92400e;">Control Total</span>
+          <span class="pill" style="background:#fef3c7; color:#92400e;">Control Total · Nube y Local</span>
           <h2>Panel Maestro de Administración</h2>
-          <p style="font-size:0.84rem; color:var(--muted);">Gestiona accesos por correo o código, planes, datos bancarios y respaldo JSON.</p>
+          <p style="font-size:0.84rem; color:var(--muted);">Gestiona accesos por correo o código, planes, datos bancarios y sincronización con Google Sheets.</p>
         </div>
         <button class="btn btn-light" onclick="closeAdminPanel()">Cerrar Panel</button>
       </div>
@@ -855,7 +860,7 @@
       <div class="tabs">
         <button class="tab-btn active" onclick="switchAdminTab('tabAdmUsers', this)">Usuarios y Códigos</button>
         <button class="tab-btn" onclick="switchAdminTab('tabAdmBilling', this)">Cuenta Bancaria y Planes</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabAdmBackup', this)">Clave y Respaldo JSON</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabAdmCloud', this)">Sincronización Nube (Google Sheets)</button>
       </div>
 
       <div id="tabAdmUsers" class="adm-panel">
@@ -906,7 +911,7 @@
               </select>
             </div>
             <div class="form-group" style="display:flex; align-items:flex-end;">
-              <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">+ Agregar Acceso</button>
+              <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">+ Agregar y Sincronizar</button>
             </div>
           </div>
         </form>
@@ -977,29 +982,38 @@
               </div>
             </div>
           </div>
-          <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+          <button type="submit" class="btn btn-primary">Guardar y Sincronizar</button>
         </form>
       </div>
 
-      <div id="tabAdmBackup" class="adm-panel hidden">
+      <div id="tabAdmCloud" class="adm-panel hidden">
         <div class="grid-2">
+          <div style="background:#f0fdfa; padding:1rem; border-radius:12px; border:1.5px solid #99f6e4;">
+            <h4>🌐 URL de Google Apps Script (Sincronización Real)</h4>
+            <p style="font-size:0.82rem; color:#115e59; margin:0.3rem 0 0.7rem;">
+              Pega aquí la URL de tu Web App de Google Sheets para que cualquier cliente que des de alta desde tu PC o celular entre al instante desde cualquier dispositivo.
+            </p>
+            <div class="form-group">
+              <label>URL del Script (/exec)</label>
+              <input type="url" id="cloudScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveCloudEndpoint()">Conectar y Sincronizar</button>
+              <button type="button" class="btn btn-light btn-sm" onclick="pullFromCloud(true)">🔄 Traer Datos de la Nube</button>
+            </div>
+          </div>
+
           <div style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0;">
-            <h4>Cambiar Llave Maestra</h4>
+            <h4>Llave Maestra y Respaldo JSON</h4>
             <p style="font-size:0.82rem; color:var(--muted); margin:0.3rem 0 0.7rem;">
-              Clave inicial por defecto: <code>ADMIN-2026</code>.
+              Clave inicial: <code>ADMIN-2026</code>.
             </p>
             <div class="form-group">
               <label>Nueva Clave Maestra</label>
               <input type="password" id="newMasterPass" />
             </div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="changeMasterPass()">Actualizar Clave</button>
-          </div>
-          <div style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0;">
-            <h4>Respaldo JSON para GitHub Pages</h4>
-            <p style="font-size:0.82rem; color:var(--muted); margin:0.3rem 0 0.7rem;">
-              Exporta o importa tu base de datos de clientes y precios.
-            </p>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="changeMasterPass()">Actualizar Clave</button>
               <button type="button" class="btn btn-amber btn-sm" onclick="exportJSON()">⬇️ Exportar JSON</button>
               <label class="btn btn-light btn-sm" style="margin:0; cursor:pointer;">
                 ⬆️ Importar JSON
@@ -1014,12 +1028,18 @@
 </main>
 
 <script>
-  const DB_KEY = "ing_metabolica_ultra_v3";
+  // =========================================================================
+  // PEGA AQUÍ TU URL DE GOOGLE APPS SCRIPT CUANDO LA GENERES (OPCIONAL)
+  // =========================================================================
+  const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbzlMfzY_3IjpPh0SQp5ucoQ1HAWWcHWZVKREbmGFvv2ZJgxTau9LkgxM5zbPEZKEpFo/exec";
+
+  const DB_KEY = "ing_metabolica_cloud_v4";
+  const CLOUD_URL_KEY = "ing_metabolica_cloud_endpoint";
 
   const INITIAL_DB = {
     adminPass: "ADMIN-2026",
     settings: {
-      brand: "Ingeniería Metabólica Pro",
+      brand: "ALTUS LAB-Ingeniería Metabólica Pro",
       bank: "Banorte",
       account: "072180013595403086",
       beneficiary: "Raúl Prado Pérez",
@@ -1027,9 +1047,35 @@
       p30: 299,
       p90: 599,
       pUnlim: 1199,
-      ann: ""
+      ann: "Enfoque práctico sin báscula: prioriza comida real, hidratación constante y señales de saciedad. Ante síntomas clínicos, cambios de medicación o condiciones médicas particulares, consulta siempre a tu médico."
     },
     users: [
+      {
+        id: "u-raul",
+        name: "Raul",
+        email: "mrkite200@gmail.com",
+        code: "IM-YY6HG7",
+        plan: "90",
+        expiresAt: "2027-02-28",
+        active: true,
+        goal: "flex",
+        training: "strength",
+        habits: { water: false, protein: false, carbs: false, window: false },
+        checkins: []
+      },
+      {
+        id: "u-fabiola",
+        name: "Fabiola Guadarrama",
+        email: "leslizoe12@gmail.com",
+        code: "IM-N69JW7",
+        plan: "unlimited",
+        expiresAt: null,
+        active: true,
+        goal: "flex",
+        training: "strength",
+        habits: { water: false, protein: false, carbs: false, window: false },
+        checkins: []
+      },
       {
         id: "demo-user",
         name: "Cliente Demo",
@@ -1068,6 +1114,10 @@
   let remindersEnabled = false;
   let selectedMeals = [];
 
+  function getCloudUrl() {
+    return localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_URL;
+  }
+
   function loadDB() {
     try {
       const raw = localStorage.getItem(DB_KEY);
@@ -1081,14 +1131,57 @@
     }
   }
 
-  function saveDB() {
+  async function saveDB(syncCloud = true) {
     localStorage.setItem(DB_KEY, JSON.stringify(db));
     syncHeaderAndPlans();
+    const url = getCloudUrl();
+    if (syncCloud && url) {
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save", payload: db })
+        });
+      } catch (err) {
+        console.warn("No se pudo sincronizar con la nube:", err);
+      }
+    }
+  }
+
+  async function pullFromCloud(notify = false) {
+    const url = getCloudUrl();
+    const badge = document.getElementById("cloudStatusBadge");
+    if (!url) {
+      badge.textContent = "Base Integrada + Local";
+      badge.classList.remove("online");
+      return;
+    }
+    try {
+      badge.textContent = "Sincronizando...";
+      const res = await fetch(url + "?t=" + Date.now());
+      const remote = await res.json();
+      if (remote && remote.settings && Array.isArray(remote.users)) {
+        db = remote;
+        localStorage.setItem(DB_KEY, JSON.stringify(db));
+        syncHeaderAndPlans();
+        if (!document.getElementById("adminView").classList.contains("hidden")) {
+          loadAdminForms();
+        }
+        badge.textContent = "Nube Conectada";
+        badge.classList.add("online");
+        if (notify) alert("Datos sincronizados desde Google Sheets.");
+      }
+    } catch (err) {
+      badge.textContent = "Error Nube (Usando Local)";
+      badge.classList.remove("online");
+      if (notify) alert("No se pudo leer la URL de Google Sheets. Verifica que esté publicada como 'Cualquier persona'.");
+    }
   }
 
   function syncHeaderAndPlans() {
     const s = db.settings;
-    document.getElementById("headerBrandTitle").textContent = s.brand || "Ingeniería Metabólica Pro";
+    document.getElementById("headerBrandTitle").textContent = s.brand || "ALTUS LAB-Ingeniería Metabólica Pro";
     const ann = document.getElementById("globalAnnouncement");
     if (s.ann && s.ann.trim() !== "") {
       ann.textContent = "📢 " + s.ann;
@@ -1149,11 +1242,18 @@
   }
 
   // LOGIN
-  function handleLogin(e) {
+  async function handleLogin(e) {
     e.preventDefault();
+    const btn = document.getElementById("btnLoginSubmit");
     const q = document.getElementById("loginIdentifier").value.trim().toLowerCase();
     const fb = document.getElementById("loginFeedback");
     fb.classList.add("hidden");
+
+    btn.disabled = true;
+    btn.textContent = "Verificando acceso...";
+    await pullFromCloud(false);
+    btn.disabled = false;
+    btn.textContent = "Entrar a mi Plataforma";
 
     const user = db.users.find(u =>
       (u.email && u.email.trim().toLowerCase() === q) ||
@@ -1315,14 +1415,13 @@
     document.getElementById("windowLiveDetail").textContent =
       `Si inicias a las ${firstMeal}, concentra tus ${meals} comidas dentro de ${winHrs} horas y mantén hidratación sin calorías el resto del día.`;
 
-    document.getElementById("printDocTitle").textContent = `Plan Individualizado de ${name} — ${db.settings.brand || "Ingeniería Metabólica Pro"}`;
+    document.getElementById("printDocTitle").textContent = `Plan Individualizado de ${name} — ${db.settings.brand || "ALTUS LAB-Ingeniería Metabólica Pro"}`;
     document.getElementById("printDocMeta").textContent =
       `Objetivo: ${document.getElementById("cfgGoal").selectedOptions[0].text} · Sesión: ${document.getElementById("cfgTraining").selectedOptions[0].text} · Ventana: ${firstMeal}–${endTime}`;
 
     buildMealSlots(meals, { palms, fists, carbHands, thumbs });
   }
 
-  // MEAL BUILDER & SHOPPING LIST
   function buildMealSlots(mealsCount, portions) {
     const container = document.getElementById("mealSlotsContainer");
     if (selectedMeals.length !== mealsCount) {
@@ -1433,7 +1532,7 @@
   function notifyUser(msg) {
     alert(msg);
     if (remindersEnabled && "Notification" in window && Notification.permission === "granted") {
-      new Notification(db.settings.brand || "Ingeniería Metabólica Pro", { body: msg });
+      new Notification(db.settings.brand || "ALTUS LAB-Ingeniería Metabólica Pro", { body: msg });
     }
   }
 
@@ -1474,7 +1573,7 @@
     };
     const idx = db.users.findIndex(u => u.id === activeUser.id);
     if (idx >= 0) db.users[idx] = activeUser;
-    saveDB();
+    saveDB(true);
   }
 
   function saveCheckinEntry(e) {
@@ -1492,7 +1591,7 @@
 
     const idx = db.users.findIndex(u => u.id === activeUser.id);
     if (idx >= 0) db.users[idx] = activeUser;
-    saveDB();
+    saveDB(true);
     renderCheckins();
     document.getElementById("chkBodyCue").value = "";
     document.getElementById("chkNote").value = "";
@@ -1519,7 +1618,6 @@
     `).join("");
   }
 
-  // SELECTIVE PDF
   function exportSelectivePDF() {
     const map = [
       { chk: "chkPrintPlan", targets: ["blockPlanConfig", "blockPlanOutput"] },
@@ -1582,10 +1680,23 @@
     document.getElementById("setP30").value = s.p30;
     document.getElementById("setP90").value = s.p90;
     document.getElementById("setPUnlim").value = s.pUnlim;
-    document.getElementById("setBrand").value = s.brand || "Ingeniería Metabólica Pro";
+    document.getElementById("setBrand").value = s.brand || "ALTUS LAB-Ingeniería Metabólica Pro";
     document.getElementById("setAnn").value = s.ann || "";
+    document.getElementById("cloudScriptUrlInput").value = getCloudUrl();
     genCode();
     renderAdmUsers();
+  }
+
+  function saveCloudEndpoint() {
+    const val = document.getElementById("cloudScriptUrlInput").value.trim();
+    localStorage.setItem(CLOUD_URL_KEY, val);
+    if (val) {
+      saveDB(true);
+      alert("URL de Google Sheets guardada y datos actuales enviados a la nube.");
+    } else {
+      alert("URL borrada. Usando modo local.");
+    }
+    pullFromCloud(false);
   }
 
   function genCode() {
@@ -1595,7 +1706,7 @@
     document.getElementById("admUCode").value = c;
   }
 
-  function addUserAccess(e) {
+  async function addUserAccess(e) {
     e.preventDefault();
     const name = document.getElementById("admUName").value.trim();
     const email = document.getElementById("admUEmail").value.trim().toLowerCase();
@@ -1619,7 +1730,7 @@
       checkins: []
     });
 
-    saveDB();
+    await saveDB(true);
     renderAdmUsers();
     e.target.reset();
     genCode();
@@ -1652,19 +1763,19 @@
     }).join("");
   }
 
-  function toggleUser(id) {
+  async function toggleUser(id) {
     const u = db.users.find(x => x.id === id);
-    if (u) { u.active = !u.active; saveDB(); renderAdmUsers(); }
+    if (u) { u.active = !u.active; await saveDB(true); renderAdmUsers(); }
   }
 
-  function removeUser(id) {
+  async function removeUser(id) {
     if (!confirm("¿Eliminar este acceso?")) return;
     db.users = db.users.filter(x => x.id !== id);
-    saveDB();
+    await saveDB(true);
     renderAdmUsers();
   }
 
-  function saveBillingConfig(e) {
+  async function saveBillingConfig(e) {
     e.preventDefault();
     db.settings = {
       bank: document.getElementById("setBank").value.trim(),
@@ -1674,18 +1785,18 @@
       p30: Number(document.getElementById("setP30").value) || 299,
       p90: Number(document.getElementById("setP90").value) || 599,
       pUnlim: Number(document.getElementById("setPUnlim").value) || 1199,
-      brand: document.getElementById("setBrand").value.trim() || "Ingeniería Metabólica Pro",
+      brand: document.getElementById("setBrand").value.trim() || "ALTUS LAB-Ingeniería Metabólica Pro",
       ann: document.getElementById("setAnn").value.trim()
     };
-    saveDB();
+    await saveDB(true);
     alert("Configuración guardada.");
   }
 
-  function changeMasterPass() {
+  async function changeMasterPass() {
     const np = document.getElementById("newMasterPass").value.trim();
     if (np.length < 4) { alert("Usa al menos 4 caracteres."); return; }
     db.adminPass = np;
-    saveDB();
+    await saveDB(true);
     document.getElementById("newMasterPass").value = "";
     alert("Llave Maestra actualizada.");
   }
@@ -1695,7 +1806,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "respaldo-ingenieria-metabolica-pro.json";
+    a.download = "respaldo-altus-lab-nutri.json";
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -1704,12 +1815,12 @@
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = evt => {
+    reader.onload = async evt => {
       try {
         const data = JSON.parse(evt.target.result);
         if (data.settings && Array.isArray(data.users)) {
           db = data;
-          saveDB();
+          await saveDB(true);
           loadAdminForms();
           alert("Respaldo importado con éxito.");
         } else alert("JSON inválido.");
@@ -1718,7 +1829,9 @@
     reader.readAsText(file);
   }
 
+  // Init
   syncHeaderAndPlans();
+  pullFromCloud(false);
 </script>
 </body>
 </html>
