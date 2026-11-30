@@ -1028,9 +1028,6 @@
 </main>
 
 <script>
-  // =========================================================================
-  // PEGA AQUÍ TU URL DE GOOGLE APPS SCRIPT CUANDO LA GENERES (OPCIONAL)
-  // =========================================================================
   const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbzlMfzY_3IjpPh0SQp5ucoQ1HAWWcHWZVKREbmGFvv2ZJgxTau9LkgxM5zbPEZKEpFo/exec";
 
   const DB_KEY = "ing_metabolica_cloud_v4";
@@ -1060,6 +1057,8 @@
         active: true,
         goal: "flex",
         training: "strength",
+        lockedDeviceId: null,
+        deviceBoundAt: null,
         habits: { water: false, protein: false, carbs: false, window: false },
         checkins: []
       },
@@ -1073,6 +1072,8 @@
         active: true,
         goal: "flex",
         training: "strength",
+        lockedDeviceId: null,
+        deviceBoundAt: null,
         habits: { water: false, protein: false, carbs: false, window: false },
         checkins: []
       },
@@ -1086,6 +1087,8 @@
         active: true,
         goal: "flex",
         training: "strength",
+        lockedDeviceId: null,
+        deviceBoundAt: null,
         habits: { water: false, protein: false, carbs: false, window: false },
         checkins: [
           {
@@ -1113,6 +1116,48 @@
   let waterSecondsLeft = 20 * 60;
   let remindersEnabled = false;
   let selectedMeals = [];
+
+  // =========================================================================
+  // CANDADO DE UN SOLO DISPOSITIVO (CON LIBERACIÓN DESDE PANEL MAESTRO)
+  // =========================================================================
+  const DEVICE_ID_KEY = "ing_metabolica_single_device_id";
+
+  function getOrCreateDeviceId() {
+    let devId = localStorage.getItem(DEVICE_ID_KEY);
+    if (!devId) {
+      devId = "dev-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+      localStorage.setItem(DEVICE_ID_KEY, devId);
+    }
+    return devId;
+  }
+
+  async function bindSingleDevice(user) {
+    const devId = getOrCreateDeviceId();
+    if (!user.lockedDeviceId) {
+      user.lockedDeviceId = devId;
+      user.deviceBoundAt = new Date().toISOString().split("T")[0];
+      const idx = db.users.findIndex(x => x.id === user.id);
+      if (idx >= 0) {
+        db.users[idx] = user;
+        await saveDB(true);
+      }
+      return { allowed: true, firstTime: true };
+    }
+    if (user.lockedDeviceId === devId) {
+      return { allowed: true, firstTime: false };
+    }
+    return { allowed: false, firstTime: false };
+  }
+
+  async function resetUserDevice(id) {
+    const u = db.users.find(x => x.id === id);
+    if (!u) return;
+    u.lockedDeviceId = null;
+    u.deviceBoundAt = null;
+    await saveDB(true);
+    renderAdmUsers();
+    alert(`Dispositivo liberado para ${u.name}. Podrá vincularse en su próximo ingreso.`);
+  }
 
   function getCloudUrl() {
     return localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_CLOUD_URL;
@@ -1277,6 +1322,13 @@
         fb.classList.remove("hidden");
         return;
       }
+    }
+
+    const deviceCheck = await bindSingleDevice(user);
+    if (!deviceCheck.allowed) {
+      fb.textContent = "Este correo o código ya está vinculado a otro dispositivo. Solicita a tu entrenador que libere tu acceso para cambiar de equipo.";
+      fb.classList.remove("hidden");
+      return;
     }
 
     activeUser = user;
@@ -1726,6 +1778,8 @@
       id: "u-" + Date.now(),
       name, email, code, plan, expiresAt,
       active: true, goal, training,
+      lockedDeviceId: null,
+      deviceBoundAt: null,
       habits: { water: false, protein: false, carbs: false, window: false },
       checkins: []
     });
@@ -1746,16 +1800,20 @@
         : exp
         ? `<span class="status-badge status-expired">Vencido</span>`
         : `<span class="status-badge status-active">Activo</span>`;
+      const devTag = u.lockedDeviceId
+        ? `<br/><span style="font-size:0.72rem; color:#475569;">🔒 Vinculado (${u.deviceBoundAt || "activo"})</span>`
+        : `<br/><span style="font-size:0.72rem; color:#0f766e;">🔓 Sin vincular</span>`;
       return `
         <tr>
-          <td><strong>${u.name}</strong></td>
+          <td><strong>${u.name}</strong>${devTag}</td>
           <td>${u.email || "—"}</td>
           <td><code>${u.code}</code></td>
           <td>${u.plan === "unlimited" ? "Ilimitado" : u.plan + " días"}</td>
           <td>${u.expiresAt || "Sin vencimiento"}</td>
           <td>${status}</td>
-          <td style="display:flex; gap:0.3rem;">
+          <td style="display:flex; gap:0.3rem; flex-wrap:wrap;">
             <button class="btn btn-light btn-sm" onclick="toggleUser('${u.id}')">${u.active ? "Pausar" : "Activar"}</button>
+            <button class="btn btn-light btn-sm" onclick="resetUserDevice('${u.id}')">Liberar Disp.</button>
             <button class="btn btn-danger btn-sm" onclick="removeUser('${u.id}')">Borrar</button>
           </td>
         </tr>
@@ -1835,3 +1893,4 @@
 </script>
 </body>
 </html>
+```[cite: 15, 24, 28]
