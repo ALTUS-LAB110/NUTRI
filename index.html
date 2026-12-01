@@ -444,6 +444,9 @@
           <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
             <input type="checkbox" id="chkPrintScience" style="width:auto;" /> Evidencia Científica
           </label>
+          <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
+            <input type="checkbox" id="chkPrintBalance" checked style="width:auto;" /> Mi Revisión de Ayer y Avance
+          </label>
         </div>
       </div>
     </div>
@@ -455,6 +458,7 @@
       <button class="tab-btn" onclick="switchMainTab('pReframe', this)">4. Reencuadre Mental y Tips</button>
       <button class="tab-btn" onclick="switchMainTab('pProgress', this)">5. Hábitos y Progreso Real</button>
       <button class="tab-btn" onclick="switchMainTab('pScience', this)">6. Ciencia Auditada</button>
+      <button class="tab-btn" onclick="switchMainTab('pBalance', this)">7. ¿Cómo me fue ayer? y mi Tarjeta</button>
     </div>
 
     <!-- PANEL 1 -->
@@ -841,6 +845,121 @@
         </ol>
       </div>
     </div>
+    <!-- PANEL 7: ¿CÓMO ME FUE AYER?, GRÁFICOS DE AVANCE Y TARJETA PARA REDES -->
+    <div id="pBalance" class="tab-panel hidden">
+      <div id="blockYesterdayAudit" class="card">
+        <span class="pill">Ajuste Rápido del Día</span>
+        <h3 style="margin-bottom:0.25rem;">¿Cómo comiste y entrenaste ayer?</h3>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:1rem;">
+          Cuéntame en 15 segundos qué hiciste ayer para darte el ajuste exacto de hoy, actualizar tus gráficos de avance y armar tu tarjeta para compartir.
+        </p>
+
+        <form onsubmit="runYesterdayAudit(event)">
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="yTrain">¿Qué entrenaste ayer?</label>
+              <select id="yTrain">
+                <option value="strength">Pesas / Fuerza</option>
+                <option value="metabolic">Boxeo / MMA / CrossFit / Intenso</option>
+                <option value="aerobic">Caminata / Cardio suave / Movilidad</option>
+                <option value="rest">Descansé (no entrené)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="yProtein">¿Cumpliste tus palmas de proteína?</label>
+              <select id="yProtein">
+                <option value="full">Sí, completas en mis comidas</option>
+                <option value="low">Me faltó proteína ayer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="yCarbs">¿Cómo estuvieron tus harinas / carbohidratos?</label>
+              <select id="yCarbs">
+                <option value="aligned">Bien medidos con mis manos</option>
+                <option value="low">Comí muy pocos o casi nada</option>
+                <option value="high">Se me pasó la mano (pan, tortilla, arroz de más)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="yWater">¿Tomaste suficiente agua antes de comer?</label>
+              <select id="yWater">
+                <option value="yes">Sí, cumplí con mi agua</option>
+                <option value="no">Tomé poca agua</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="yJunk">¿Hubo antojos pesados, refresco o comida chatarra?</label>
+              <select id="yJunk">
+                <option value="no">No, todo comida real</option>
+                <option value="little">Un antojo pequeño</option>
+                <option value="yes">Sí, cené o piqué pesado</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="yEnergy">¿Cómo amaneciste hoy de energía y hambre?</label>
+              <select id="yEnergy">
+                <option value="great">Con buena energía y sin ansiedad</option>
+                <option value="tired">Algo cansado o con hambre temprano</option>
+                <option value="heavy">Pesado o inflamado</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Ver mi Diagnóstico y Actualizar Avance</button>
+        </form>
+
+        <div id="yesterdayResultBox" class="alert hidden" style="margin-top:1.1rem;"></div>
+      </div>
+
+      <!-- Visual Progress Charts -->
+      <div id="blockProgressCharts" class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+          <div>
+            <span class="pill" style="margin-bottom:0.2rem;">Tu Evolución Visible</span>
+            <h3>Gráficos de Consistencia y Energía</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Así se ve tu constancia en los últimos registros sin depender de pesar comida.</p>
+          </div>
+          <span id="streakBadge" class="pill" style="font-size:0.82rem; background:#fef3c7; color:#92400e;">Racha: 1 día activo</span>
+        </div>
+
+        <div class="grid-2">
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:1rem;">
+            <strong style="font-size:0.9rem;">📊 Cumplimiento por Hábito Clave (%)</strong>
+            <canvas id="habitsBarCanvas" width="460" height="230" style="width:100%; height:auto; margin-top:0.6rem;"></canvas>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:1rem;">
+            <strong style="font-size:0.9rem;">📈 Puntaje Diario de Balance y Energía (Últimos 7 días)</strong>
+            <canvas id="scoreLineCanvas" width="460" height="230" style="width:100%; height:auto; margin-top:0.6rem;"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Share Card Generator -->
+      <div class="card no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <span class="pill" style="margin-bottom:0.2rem;">Comparte tu Logro</span>
+            <h3>Tu Tarjeta de Avance para Redes Sociales</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Descarga tu resumen visual listo para subir a tus historias de Instagram o WhatsApp (sin mostrar tu peso).</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-amber" onclick="downloadShareCard()">📲 Descargar Imagen para Historias (.PNG)</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; background:#0f172a; padding:1.25rem; border-radius:16px;">
+          <canvas id="socialCardCanvas" width="540" height="680" style="max-width:340px; width:100%; height:auto; border-radius:14px; box-shadow:0 12px 30px rgba(0,0,0,0.45);"></canvas>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ======================================================= -->
@@ -1028,6 +1147,9 @@
 </main>
 
 <script>
+  // =========================================================================
+  // PEGA AQUÍ TU URL DE GOOGLE APPS SCRIPT CUANDO LA GENERES (OPCIONAL)
+  // =========================================================================
   const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbzlMfzY_3IjpPh0SQp5ucoQ1HAWWcHWZVKREbmGFvv2ZJgxTau9LkgxM5zbPEZKEpFo/exec";
 
   const DB_KEY = "ing_metabolica_cloud_v4";
@@ -1057,8 +1179,6 @@
         active: true,
         goal: "flex",
         training: "strength",
-        lockedDeviceId: null,
-        deviceBoundAt: null,
         habits: { water: false, protein: false, carbs: false, window: false },
         checkins: []
       },
@@ -1072,8 +1192,6 @@
         active: true,
         goal: "flex",
         training: "strength",
-        lockedDeviceId: null,
-        deviceBoundAt: null,
         habits: { water: false, protein: false, carbs: false, window: false },
         checkins: []
       },
@@ -1087,8 +1205,6 @@
         active: true,
         goal: "flex",
         training: "strength",
-        lockedDeviceId: null,
-        deviceBoundAt: null,
         habits: { water: false, protein: false, carbs: false, window: false },
         checkins: [
           {
@@ -1359,6 +1475,8 @@
     updatePersonalizedPlan();
     renderReframeScript();
     renderCheckins();
+    renderProgressCharts();
+    renderSocialShareCard();
   }
 
   function logoutUser() {
@@ -1677,7 +1795,8 @@
       { chk: "chkPrintVisual", targets: ["blockVisualGuides"] },
       { chk: "chkPrintReframe", targets: ["blockReframeTips"] },
       { chk: "chkPrintProgress", targets: ["blockProgressJournal"] },
-      { chk: "chkPrintScience", targets: ["blockScienceEvidence"] }
+      { chk: "chkPrintScience", targets: ["blockScienceEvidence"] },
+      { chk: "chkPrintBalance", targets: ["blockYesterdayAudit", "blockProgressCharts"] }
     ];
 
     map.forEach(item => {
@@ -1778,8 +1897,6 @@
       id: "u-" + Date.now(),
       name, email, code, plan, expiresAt,
       active: true, goal, training,
-      lockedDeviceId: null,
-      deviceBoundAt: null,
       habits: { water: false, protein: false, carbs: false, window: false },
       checkins: []
     });
@@ -1887,10 +2004,355 @@
     reader.readAsText(file);
   }
 
+  // =========================================================================
+  // MÓDULO 7: AUDITORÍA DE AYER, GRÁFICOS DE AVANCE Y TARJETA PARA REDES
+  // =========================================================================
+  async function runYesterdayAudit(e) {
+    e.preventDefault();
+    if (!activeUser) return;
+
+    const yTrain = document.getElementById("yTrain").value;
+    const yProtein = document.getElementById("yProtein").value;
+    const yCarbs = document.getElementById("yCarbs").value;
+    const yWater = document.getElementById("yWater").value;
+    const yJunk = document.getElementById("yJunk").value;
+    const yEnergy = document.getElementById("yEnergy").value;
+
+    let score = 40;
+    const tips = [];
+
+    if (yProtein === "full") {
+      score += 20;
+    } else {
+      tips.push("Ayer te quedaste corto de proteína: hoy asegura tus palmas completas en cada comida para proteger tu músculo y quitar el hambre.");
+    }
+
+    if (yWater === "yes") {
+      score += 15;
+    } else {
+      tips.push("Te faltó agua ayer: hoy empieza con 1 vaso grande 15–20 min antes de comer para evitar confundir sed con antojo.");
+    }
+
+    if (yJunk === "no") {
+      score += 15;
+    } else if (yJunk === "little") {
+      score += 7;
+      tips.push("Hubo un antojo leve ayer: hoy prioriza vegetales fibrosos y proteína al iniciar el plato para mantenerte satisfecho.");
+    } else {
+      tips.push("Ayer hubo comida pesada o chatarra: no hagas ayunos extremos ni castigos hoy; simplemente vuelve a tus porciones de mano y toma suficiente agua.");
+    }
+
+    if ((yTrain === "strength" || yTrain === "metabolic") && yCarbs === "low") {
+      tips.push("Ayer entrenaste fuerte y comiste muy pocas harinas/carbohidratos: si hoy entrenas igual, asegura tus manos ahuecadas completas alrededor de tu sesión para recuperar energía.");
+    } else if (yTrain === "rest" && yCarbs === "high") {
+      tips.push("Ayer descansaste y se te pasó un poco la mano con las harinas: hoy modera ligeramente los carbohidratos y sube tus puños de vegetales.");
+    } else if (yCarbs === "aligned") {
+      score += 10;
+    }
+
+    if (yEnergy === "great") {
+      score = Math.min(100, score + 5);
+    } else if (yEnergy === "tired") {
+      tips.push("Amaneciste con poca energía: revisa tu hidratación de hoy y no recortes de más tus porciones en la comida posterior al entrenamiento.");
+    } else if (yEnergy === "heavy") {
+      tips.push("Si amaneciste pesado o inflamado, prioriza agua natural, vegetales fibrosos y comida casera ligera hoy.");
+    }
+
+    if (tips.length === 0) {
+      tips.push("¡Excelente equilibrio ayer! Alineaste muy bien tu comida con tu entrenamiento. Hoy mantén exactamente el mismo ritmo.");
+    }
+
+    if (!Array.isArray(activeUser.dailyAudits)) activeUser.dailyAudits = [];
+    const todayStr = new Date().toISOString().split("T")[0];
+    const entry = {
+      date: todayStr,
+      score: Math.min(100, Math.max(20, score)),
+      proteinOk: yProtein === "full",
+      waterOk: yWater === "yes",
+      carbsOk: yCarbs === "aligned",
+      cleanOk: yJunk === "no",
+      energyLabel: document.getElementById("yEnergy").selectedOptions[0].text,
+      trainLabel: document.getElementById("yTrain").selectedOptions[0].text
+    };
+
+    const existingIdx = activeUser.dailyAudits.findIndex(x => x.date === todayStr);
+    if (existingIdx >= 0) activeUser.dailyAudits[existingIdx] = entry;
+    else activeUser.dailyAudits.unshift(entry);
+
+    activeUser.dailyAudits = activeUser.dailyAudits.slice(0, 14);
+
+    const uIdx = db.users.findIndex(u => u.id === activeUser.id);
+    if (uIdx >= 0) db.users[uIdx] = activeUser;
+    await saveDB(true);
+
+    const box = document.getElementById("yesterdayResultBox");
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <strong>🎯 Tu Balance de Ayer: ${entry.score} / 100 puntos</strong><br/>
+      <ul style="margin-top:0.45rem; padding-left:1.15rem; display:grid; gap:0.3rem;">
+        ${tips.map(t => `<li>${t}</li>`).join("")}
+      </ul>
+    `;
+
+    renderProgressCharts();
+    renderSocialShareCard();
+  }
+
+  function getAuditHistory() {
+    if (activeUser && Array.isArray(activeUser.dailyAudits) && activeUser.dailyAudits.length > 0) {
+      return activeUser.dailyAudits;
+    }
+    return [
+      { date: "Hoy", score: 85, proteinOk: true, waterOk: true, carbsOk: true, cleanOk: true, energyLabel: "Buena energía", trainLabel: "Fuerza" }
+    ];
+  }
+
+  function renderProgressCharts() {
+    const history = getAuditHistory();
+    document.getElementById("streakBadge").textContent = `Registros activos: ${history.length} ${history.length === 1 ? "día" : "días"}`;
+
+    // 1. Habits Bar Chart
+    const barCanvas = document.getElementById("habitsBarCanvas");
+    if (barCanvas) {
+      const ctx = barCanvas.getContext("2d");
+      const w = barCanvas.width;
+      const h = barCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const total = history.length;
+      const pctProtein = Math.round((history.filter(x => x.proteinOk).length / total) * 100);
+      const pctWater = Math.round((history.filter(x => x.waterOk).length / total) * 100);
+      const pctCarbs = Math.round((history.filter(x => x.carbsOk).length / total) * 100);
+      const pctClean = Math.round((history.filter(x => x.cleanOk).length / total) * 100);
+
+      const items = [
+        { label: "Proteína", val: pctProtein, color: "#0d9488" },
+        { label: "Hidratación", val: pctWater, color: "#0284c7" },
+        { label: "Porciones", val: pctCarbs, color: "#f59e0b" },
+        { label: "Comida Real", val: pctClean, color: "#16a34a" }
+      ];
+
+      const barW = 68;
+      const gap = 34;
+      const startX = 42;
+      const baseLine = h - 36;
+      const maxH = h - 72;
+
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(24, baseLine);
+      ctx.lineTo(w - 20, baseLine);
+      ctx.stroke();
+
+      items.forEach((it, i) => {
+        const x = startX + i * (barW + gap);
+        const bh = Math.max(8, (it.val / 100) * maxH);
+        const y = baseLine - bh;
+
+        ctx.fillStyle = it.color;
+        ctx.beginPath();
+        ctx.roundRect(x, y, barW, bh, 8);
+        ctx.fill();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 13px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(it.val + "%", x + barW / 2, y - 7);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = "600 12px sans-serif";
+        ctx.fillText(it.label, x + barW / 2, baseLine + 18);
+      });
+    }
+
+    // 2. Score Line Chart (Last 7 entries)
+    const lineCanvas = document.getElementById("scoreLineCanvas");
+    if (lineCanvas) {
+      const ctx = lineCanvas.getContext("2d");
+      const w = lineCanvas.width;
+      const h = lineCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const recent = history.slice(0, 7).reverse();
+      const padL = 38, padR = 26, padT = 28, padB = 36;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      [0, 50, 100].forEach(v => {
+        const y = padT + plotH - (v / 100) * plotH;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+        ctx.fillStyle = "#64748b";
+        ctx.font = "11px sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(v, padL - 6, y + 4);
+      });
+
+      const pts = recent.map((item, idx) => {
+        const x = recent.length === 1
+          ? padL + plotW / 2
+          : padL + (idx / (recent.length - 1)) * plotW;
+        const y = padT + plotH - (item.score / 100) * plotH;
+        return { x, y, score: item.score, label: item.date.slice(5) || item.date };
+      });
+
+      if (pts.length > 1) {
+        ctx.strokeStyle = "#0d9488";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.stroke();
+      }
+
+      pts.forEach(p => {
+        ctx.fillStyle = "#0f766e";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 12px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(p.score, p.x, p.y - 11);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = "11px sans-serif";
+        ctx.fillText(p.label, p.x, h - 14);
+      });
+    }
+  }
+
+  function renderSocialShareCard() {
+    const canvas = document.getElementById("socialCardCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+
+    const history = getAuditHistory();
+    const latest = history[0];
+    const clientName = document.getElementById("cfgName").value.trim() || (activeUser ? activeUser.name : "Atleta");
+    const goalText = document.getElementById("cfgGoal").selectedOptions[0].text;
+    const trainText = document.getElementById("cfgTraining").selectedOptions[0].text;
+
+    // Background gradient
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, "#090d16");
+    grad.addColorStop(0.55, "#0f3d3e");
+    grad.addColorStop(1, "#0d9488");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle decorative circles
+    ctx.fillStyle = "rgba(255,255,255,0.05)";
+    ctx.beginPath();
+    ctx.arc(w - 60, 90, 140, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Brand Header
+    ctx.fillStyle = "#5eead4";
+    ctx.font = "bold 16px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("ALTUS LAB · INGENIERÍA METABÓLICA", 38, 56);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 32px sans-serif";
+    ctx.fillText("REPORTE DE AVANCE", 38, 98);
+
+    // Client Card Box
+    ctx.fillStyle = "rgba(255,255,255,0.1)";
+    ctx.beginPath();
+    ctx.roundRect(36, 125, w - 72, 110, 18);
+    ctx.fill();
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "600 14px sans-serif";
+    ctx.fillText("PERFIL ACTIVO", 58, 156);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 24px sans-serif";
+    ctx.fillText(clientName, 58, 188);
+
+    ctx.fillStyle = "#99f6e4";
+    ctx.font = "600 14px sans-serif";
+    ctx.fillText(`${goalText} · ${trainText}`, 58, 215);
+
+    // Score Circle
+    const cx = w / 2;
+    const cy = 355;
+    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.lineWidth = 16;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 86, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 16;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 86, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * (latest.score / 100)));
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 44px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`${latest.score}%`, cx, cy + 12);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "bold 13px sans-serif";
+    ctx.fillText("BALANCE METABÓLICO", cx, cy + 36);
+
+    // Pillars summary
+    const boxes = [
+      { title: "SISTEMA", val: "Sin Básculas" },
+      { title: "CONSTANCIA", val: `${history.length} ${history.length === 1 ? "Día" : "Días"}` },
+      { title: "ENERGÍA", val: latest.proteinOk && latest.waterOk ? "Óptima" : "En Ajuste" }
+    ];
+
+    boxes.forEach((b, i) => {
+      const bx = 36 + i * 160;
+      ctx.fillStyle = "rgba(15, 23, 42, 0.55)";
+      ctx.beginPath();
+      ctx.roundRect(bx, 478, 148, 86, 14);
+      ctx.fill();
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "bold 11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(b.title, bx + 74, 506);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 17px sans-serif";
+      ctx.fillText(b.val, bx + 74, 538);
+    });
+
+    // Footer
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "600 14px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("“Comida real, hidratación inteligente y entrenamiento constante.”", w / 2, 615);
+
+    ctx.fillStyle = "#5eead4";
+    ctx.font = "bold 13px sans-serif";
+    ctx.fillText("altus-lab110.github.io/NUTRI", w / 2, 645);
+  }
+
+  function downloadShareCard() {
+    renderSocialShareCard();
+    const canvas = document.getElementById("socialCardCanvas");
+    const link = document.createElement("a");
+    link.download = "mi-avance-altus-lab.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+
   // Init
   syncHeaderAndPlans();
   pullFromCloud(false);
 </script>
 </body>
 </html>
-```[cite: 15, 24, 28]
