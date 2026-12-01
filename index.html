@@ -677,37 +677,78 @@
       </div>
 
       <div class="card no-print">
-        <span class="pill">Control de Tiempos</span>
-        <h3 style="margin-bottom:0.25rem;">Temporizadores de Hidratación y Ventana Horaria</h3>
+        <span class="pill">Control Persistente · Activo Aunque Cierres la Pestaña</span>
+        <h3 style="margin-bottom:0.25rem;">Temporizadores de Hidratación, Comidas y Abastecimiento</h3>
         <p style="font-size:0.84rem; color:var(--muted); margin-bottom:1rem;">
-          Inicia la cuenta regresiva antes de comer para beber 450–500 ml de agua y frenar la confusión entre sed y hambre.
+          Basados en la hora real del reloj: siguen contando aunque cierres la pestaña o bloquees tu teléfono, y disparan notificación al volver o cuando el navegador lo permita.
         </p>
 
-        <div class="grid-2">
+        <div class="grid-3">
+          <!-- 1. Pre-Meal Hydration + Post-Hydration Meal Signal -->
           <div class="timer-box">
-            <span class="pill" style="margin-bottom:0.2rem;">Pre-Carga Hídrica (450–500 ml)</span>
-            <h4>Temporizador Antes de Comer</h4>
+            <span class="pill" style="margin-bottom:0.2rem;">1. Hidratación Previa → Comida</span>
+            <h4>Pre-Carga Hídrica (450–500 ml)</h4>
             <div class="timer-display" id="waterTimerDisplay">20:00</div>
-            <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0.7rem;">
-              Toma tu agua al arrancar y espera la señal para iniciar tu plato con vegetales y proteína.
+            <p id="waterTimerSubstatus" style="font-size:0.8rem; color:var(--muted); margin-bottom:0.65rem;">
+              Toma tu agua al arrancar. Al terminar la cuenta recibirás el aviso para iniciar tu comida con vegetales y proteína.
             </p>
-            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" onclick="startWaterTimer(20*60)">Iniciar 20 min</button>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="startWaterTimer(20*60)">20 min</button>
               <button class="btn btn-light btn-sm" onclick="startWaterTimer(15*60)">15 min</button>
               <button class="btn btn-light btn-sm" onclick="pauseWaterTimer()">Pausar</button>
               <button class="btn btn-light btn-sm" onclick="resetWaterTimer(20*60)">Reiniciar</button>
             </div>
           </div>
 
+          <!-- 2. Meal Cycle Timer (Pre-Hydration Alert + Meal Time Alert) -->
           <div class="timer-box">
-            <span class="pill" style="margin-bottom:0.2rem;">Ritmo y Reposo Digestivo</span>
-            <h4>Ventana Alimentaria del Día</h4>
-            <div id="windowLiveStatus" style="font-size:1.05rem; font-weight:800; color:#0f172a; margin:0.5rem 0;"></div>
-            <p id="windowLiveDetail" style="font-size:0.84rem; color:#334155;"></p>
-            <div style="margin-top:0.7rem;">
-              <button class="btn btn-light btn-sm" onclick="enableBrowserReminders()">🔔 Activar Avisos en Pestaña</button>
-              <span id="reminderStatusText" style="font-size:0.78rem; color:var(--muted); margin-left:0.4rem;"></span>
+            <span class="pill" style="margin-bottom:0.2rem;">2. Ciclo de Comida (Agua → Plato)</span>
+            <h4>Recordatorio de Comida y Toma</h4>
+            <div class="timer-display" id="mealCycleDisplay" style="font-size:1.75rem;">Listo</div>
+            <p id="mealCycleDetail" style="font-size:0.8rem; color:var(--muted); margin-bottom:0.65rem;">
+              Programa un ciclo: primero te avisa hidratarte 15 min antes y luego te avisa la hora de tu comida.
+            </p>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+              <select id="mealCycleMinutes" style="width:auto; padding:0.38rem 0.55rem; font-size:0.79rem;">
+                <option value="180">En 3 horas</option>
+                <option value="240" selected>En 4 horas</option>
+                <option value="300">En 5 horas</option>
+                <option value="30">Prueba 30 min</option>
+              </select>
+              <button class="btn btn-primary btn-sm" onclick="startMealCycleTimer()">Activar Ciclo</button>
+              <button class="btn btn-light btn-sm" onclick="cancelMealCycleTimer()">Detener</button>
             </div>
+          </div>
+
+          <!-- 3. Grocery / Meal Prep Timer ("Recuerda comprar tu súper / comida") -->
+          <div class="timer-box">
+            <span class="pill" style="margin-bottom:0.2rem;">3. Abastecimiento y Preparación</span>
+            <h4>Recordatorio de Súper y Comidas</h4>
+            <div class="timer-display" id="groceryTimerDisplay" style="font-size:1.75rem;">Inactivo</div>
+            <p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.65rem;">
+              Aviso profesional para abastecer tu lista de alimentos reales y preparar tus comidas a tiempo.
+            </p>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+              <select id="groceryDelaySelect" style="width:auto; padding:0.38rem 0.55rem; font-size:0.79rem;">
+                <option value="60">En 1 hora</option>
+                <option value="120" selected>En 2 horas</option>
+                <option value="240">En 4 horas</option>
+                <option value="1440">Mañana (24 h)</option>
+              </select>
+              <button class="btn btn-amber btn-sm" onclick="startGroceryReminder()">🛒 Activar Aviso</button>
+              <button class="btn btn-light btn-sm" onclick="cancelGroceryReminder()">Cancelar</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <div>
+            <div id="windowLiveStatus" style="font-size:0.98rem; font-weight:800; color:#0f172a;"></div>
+            <p id="windowLiveDetail" style="font-size:0.82rem; color:#334155;"></p>
+          </div>
+          <div>
+            <button class="btn btn-primary btn-sm" onclick="enableBrowserReminders()">🔔 Activar Notificaciones del Dispositivo</button>
+            <span id="reminderStatusText" style="font-size:0.78rem; color:var(--muted); margin-left:0.4rem;"></span>
           </div>
         </div>
       </div>
@@ -1876,7 +1917,12 @@
     openClientApp();
   }
 
+  const PERSISTENT_SESSION_KEY = "altus_persisted_user_id";
+
   function openClientApp() {
+    if (activeUser && activeUser.id) {
+      localStorage.setItem(PERSISTENT_SESSION_KEY, activeUser.id);
+    }
     document.getElementById("loginView").classList.add("hidden");
     document.getElementById("adminView").classList.add("hidden");
     document.getElementById("appView").classList.remove("hidden");
@@ -1908,6 +1954,7 @@
 
   function logoutUser() {
     activeUser = null;
+    localStorage.removeItem(PERSISTENT_SESSION_KEY);
     pauseWaterTimer();
     document.getElementById("appView").classList.add("hidden");
     document.getElementById("adminView").classList.add("hidden");
@@ -2089,47 +2136,260 @@
     document.getElementById("shoppingListOutput").textContent = Array.from(items).join(" · ");
   }
 
-  // TIMERS
+  // =========================================================================
+  // TEMPORIZADORES PERSISTENTES POR RELOJ (SOBREVIVEN AL CERRAR PESTAÑA)
+  // =========================================================================
+  const TIMER_STATE_KEY = "altus_persistent_timers_v1";
+  let persistentTicker = null;
+
+  function getTimerState() {
+    try {
+      const raw = localStorage.getItem(TIMER_STATE_KEY);
+      return raw ? JSON.parse(raw) : {
+        water: { running: false, endAt: null, remainingSec: 20 * 60, defaultSec: 20 * 60 },
+        mealCycle: { running: false, hydrateAt: null, mealAt: null, hydrateSent: false },
+        grocery: { running: false, remindAt: null }
+      };
+    } catch (e) {
+      return {
+        water: { running: false, endAt: null, remainingSec: 20 * 60, defaultSec: 20 * 60 },
+        mealCycle: { running: false, hydrateAt: null, mealAt: null, hydrateSent: false },
+        grocery: { running: false, remindAt: null }
+      };
+    }
+  }
+
+  function saveTimerState(st) {
+    localStorage.setItem(TIMER_STATE_KEY, JSON.stringify(st));
+  }
+
   function formatSec(sec) {
-    const m = String(Math.floor(sec / 60)).padStart(2, "0");
-    const s = String(sec % 60).padStart(2, "0");
+    const clean = Math.max(0, Math.floor(sec));
+    const m = String(Math.floor(clean / 60)).padStart(2, "0");
+    const s = String(clean % 60).padStart(2, "0");
     return `${m}:${s}`;
   }
 
+  function formatDurationShort(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const hrs = Math.floor(totalSec / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    if (hrs > 0) return `${hrs}h ${String(mins).padStart(2, "0")}m`;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
   function startWaterTimer(seconds) {
-    pauseWaterTimer();
-    waterSecondsLeft = seconds;
-    document.getElementById("waterTimerDisplay").textContent = formatSec(waterSecondsLeft);
-    waterInterval = setInterval(() => {
-      waterSecondsLeft--;
-      document.getElementById("waterTimerDisplay").textContent = formatSec(Math.max(0, waterSecondsLeft));
-      if (waterSecondsLeft <= 0) {
-        pauseWaterTimer();
-        notifyUser("¡Pre-carga hídrica completada! Ya puedes iniciar tu plato con fibra y proteína.");
-      }
-    }, 1000);
+    const st = getTimerState();
+    const now = Date.now();
+    st.water = {
+      running: true,
+      endAt: now + seconds * 1000,
+      remainingSec: seconds,
+      defaultSec: seconds
+    };
+    saveTimerState(st);
+    ensurePersistentTicker();
+    tickAllPersistentTimers();
   }
 
   function pauseWaterTimer() {
-    if (waterInterval) { clearInterval(waterInterval); waterInterval = null; }
+    const st = getTimerState();
+    if (st.water.running && st.water.endAt) {
+      st.water.remainingSec = Math.max(0, Math.round((st.water.endAt - Date.now()) / 1000));
+    }
+    st.water.running = false;
+    st.water.endAt = null;
+    saveTimerState(st);
+    tickAllPersistentTimers();
   }
 
   function resetWaterTimer(seconds) {
-    pauseWaterTimer();
-    waterSecondsLeft = seconds;
-    document.getElementById("waterTimerDisplay").textContent = formatSec(waterSecondsLeft);
+    const st = getTimerState();
+    st.water = {
+      running: false,
+      endAt: null,
+      remainingSec: seconds || (20 * 60),
+      defaultSec: seconds || (20 * 60)
+    };
+    saveTimerState(st);
+    tickAllPersistentTimers();
+  }
+
+  function startMealCycleTimer() {
+    const mins = parseInt(document.getElementById("mealCycleMinutes").value, 10) || 240;
+    const now = Date.now();
+    const mealAt = now + mins * 60 * 1000;
+    const preHydrateLeadMs = Math.min(15 * 60 * 1000, Math.floor((mins * 60 * 1000) / 2));
+    const hydrateAt = Math.max(now + 1000, mealAt - preHydrateLeadMs);
+
+    const st = getTimerState();
+    st.mealCycle = {
+      running: true,
+      hydrateAt,
+      mealAt,
+      hydrateSent: false
+    };
+    saveTimerState(st);
+    ensurePersistentTicker();
+    tickAllPersistentTimers();
+  }
+
+  function cancelMealCycleTimer() {
+    const st = getTimerState();
+    st.mealCycle = { running: false, hydrateAt: null, mealAt: null, hydrateSent: false };
+    saveTimerState(st);
+    tickAllPersistentTimers();
+  }
+
+  function startGroceryReminder() {
+    const mins = parseInt(document.getElementById("groceryDelaySelect").value, 10) || 120;
+    const st = getTimerState();
+    st.grocery = {
+      running: true,
+      remindAt: Date.now() + mins * 60 * 1000
+    };
+    saveTimerState(st);
+    ensurePersistentTicker();
+    tickAllPersistentTimers();
+  }
+
+  function cancelGroceryReminder() {
+    const st = getTimerState();
+    st.grocery = { running: false, remindAt: null };
+    saveTimerState(st);
+    tickAllPersistentTimers();
+  }
+
+  function ensurePersistentTicker() {
+    if (persistentTicker) return;
+    persistentTicker = setInterval(tickAllPersistentTimers, 1000);
+  }
+
+  function tickAllPersistentTimers() {
+    const st = getTimerState();
+    const now = Date.now();
+    let changed = false;
+
+    // 1. Pre-meal water timer
+    const wDisp = document.getElementById("waterTimerDisplay");
+    const wSub = document.getElementById("waterTimerSubstatus");
+    if (wDisp) {
+      if (st.water.running && st.water.endAt) {
+        const leftSec = Math.ceil((st.water.endAt - now) / 1000);
+        if (leftSec <= 0) {
+          wDisp.textContent = "00:00";
+          if (wSub) wSub.textContent = "¡Listo! Pre-carga hídrica completada: inicia tu comida con vegetales y proteína.";
+          st.water.running = false;
+          st.water.endAt = null;
+          st.water.remainingSec = st.water.defaultSec || 20 * 60;
+          changed = true;
+          notifyUser("ALTUS LAB · Momento de Comer", "Pre-carga hídrica completada. Ya puedes iniciar tu plato con vegetales y proteína.");
+        } else {
+          wDisp.textContent = formatSec(leftSec);
+          if (wSub) wSub.textContent = "Cuenta activa por reloj: continúa aunque cierres la pestaña.";
+        }
+      } else {
+        wDisp.textContent = formatSec(st.water.remainingSec || 20 * 60);
+      }
+    }
+
+    // 2. Meal Cycle Timer (First pre-hydration alert, then meal alert)
+    const mcDisp = document.getElementById("mealCycleDisplay");
+    const mcDet = document.getElementById("mealCycleDetail");
+    if (mcDisp) {
+      if (st.mealCycle.running && st.mealCycle.mealAt) {
+        const toMeal = st.mealCycle.mealAt - now;
+        const toHydrate = st.mealCycle.hydrateAt - now;
+
+        if (!st.mealCycle.hydrateSent && toHydrate <= 0) {
+          st.mealCycle.hydrateSent = true;
+          changed = true;
+          notifyUser("ALTUS LAB · Paso 1: Hidratación Previa", "Toma 450–500 ml de agua ahora para preparar tu saciedad antes de tu comida.");
+        }
+
+        if (toMeal <= 0) {
+          mcDisp.textContent = "¡A comer!";
+          if (mcDet) mcDet.textContent = "Llegó el momento de tu comida con tus porciones de mano.";
+          st.mealCycle.running = false;
+          st.mealCycle.hydrateAt = null;
+          st.mealCycle.mealAt = null;
+          st.mealCycle.hydrateSent = false;
+          changed = true;
+          notifyUser("ALTUS LAB · Paso 2: Tu Comida", "Es momento de tu comida: prioriza proteína, vegetales fibrosos y tus porciones calibradas.");
+        } else {
+          mcDisp.textContent = formatDurationShort(toMeal);
+          if (mcDet) {
+            mcDet.textContent = st.mealCycle.hydrateSent
+              ? "Hidratación previa enviada. Esperando hora exacta de tu comida."
+              : `Aviso de agua previa en ${formatDurationShort(toHydrate)} · Comida en ${formatDurationShort(toMeal)}.`;
+          }
+        }
+      } else {
+        mcDisp.textContent = "Listo";
+      }
+    }
+
+    // 3. Grocery & Meal Prep Timer ("Recuerda comprar tu súper / comida")
+    const gDisp = document.getElementById("groceryTimerDisplay");
+    if (gDisp) {
+      if (st.grocery.running && st.grocery.remindAt) {
+        const toGro = st.grocery.remindAt - now;
+        if (toGro <= 0) {
+          gDisp.textContent = "¡Súper y Comidas!";
+          st.grocery.running = false;
+          st.grocery.remindAt = null;
+          changed = true;
+          notifyUser("ALTUS LAB · Abastecimiento y Preparación", "Recuerda comprar tu súper y preparar tus comidas con alimentos reales y tu lista de compras.");
+        } else {
+          gDisp.textContent = formatDurationShort(toGro);
+        }
+      } else {
+        gDisp.textContent = "Inactivo";
+      }
+    }
+
+    if (changed) saveTimerState(st);
   }
 
   function enableBrowserReminders() {
     remindersEnabled = true;
-    document.getElementById("reminderStatusText").textContent = "Avisos activos mientras esta pestaña esté abierta.";
-    if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+    localStorage.setItem("altus_notif_enabled", "1");
+    const statusEl = document.getElementById("reminderStatusText");
+    if (!("Notification" in window)) {
+      if (statusEl) statusEl.textContent = "Avisos en pantalla activos.";
+      return;
+    }
+    Notification.requestPermission().then(perm => {
+      if (statusEl) {
+        statusEl.textContent = perm === "granted"
+          ? "Notificaciones del dispositivo activadas."
+          : "Permiso pendiente: los avisos sonarán al abrir o volver a la app.";
+      }
+    });
   }
 
-  function notifyUser(msg) {
-    alert(msg);
-    if (remindersEnabled && "Notification" in window && Notification.permission === "granted") {
-      new Notification(db.settings.brand || "ALTUS LAB-Ingeniería Metabólica Pro", { body: msg });
+  function notifyUser(title, body) {
+    const brandTitle = title || (db.settings.brand || "ALTUS LAB-Ingeniería Metabólica Pro");
+    if ("Notification" in window && Notification.permission === "granted") {
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(reg => {
+            if (reg && reg.showNotification) {
+              reg.showNotification(brandTitle, { body, vibrate: [200, 100, 200] });
+            } else {
+              new Notification(brandTitle, { body });
+            }
+          }).catch(() => {
+            new Notification(brandTitle, { body });
+          });
+        } else {
+          new Notification(brandTitle, { body });
+        }
+      } catch (e) {}
+    }
+    if (!document.hidden) {
+      alert(brandTitle + "\n\n" + body);
     }
   }
 
@@ -3168,7 +3428,28 @@
   // Init
   setupPwaAndOffline();
   syncHeaderAndPlans();
-  pullFromCloud(false);
+  ensurePersistentTicker();
+  tickAllPersistentTimers();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) tickAllPersistentTimers();
+  });
+
+  (async function initAutoSession() {
+    const savedUid = localStorage.getItem(PERSISTENT_SESSION_KEY);
+    if (savedUid) {
+      await pullFromCloud(false);
+      const found = db.users.find(u => u.id === savedUid);
+      if (found && found.active) {
+        const expired = found.expiresAt && (new Date().toISOString().split("T")[0] > found.expiresAt);
+        if (!expired) {
+          activeUser = found;
+          openClientApp();
+          return;
+        }
+      }
+    }
+    pullFromCloud(false);
+  })();
 </script>
 </body>
 </html>
