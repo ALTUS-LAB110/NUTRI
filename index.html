@@ -6,8 +6,8 @@
   <title>ALTUS LAB — Ingeniería Metabólica Pro</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
+      --bg: #080d16;
+      --surface: #0f172a;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
@@ -17,14 +17,14 @@
       --accent: #f59e0b;
       --danger: #dc2626;
       --border: #e2e8f0;
-      --radius: 18px;
+      --radius: 20px;
       --shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: #f1f5f9;
+      background: #eef2f6;
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
@@ -32,89 +32,147 @@
 
     /* TOPBAR */
     header {
-      background: linear-gradient(135deg, #090d16 0%, #0f3d3e 100%);
+      background: linear-gradient(135deg, #070b14 0%, #0d3b3c 100%);
       color: #fff;
-      padding: 0.95rem 1.5rem;
+      padding: 0.9rem 1.25rem;
       position: sticky;
       top: 0;
       z-index: 60;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.24);
     }
     .topbar {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 0.8rem;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 0.8rem; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      user-select: none;
+    }
     .brand-logo {
-      width: 44px; height: 44px; border-radius: 12px;
+      width: 44px; height: 44px; border-radius: 13px;
       background: linear-gradient(135deg, #14b8a6, #0f766e);
       display: grid; place-items: center;
       font-weight: 900; font-size: 1.15rem; color: #fff;
-      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.4);
+      cursor: pointer;
     }
-    .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
-    .brand p { font-size: 0.78rem; color: #cbd5e1; }
+    .brand h1 { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { font-size: 0.76rem; color: #cbd5e1; }
     .top-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-
-    /* SYNC BADGE */
-    .sync-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.24rem 0.65rem;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.12);
-      color: #e2e8f0;
-    }
-    .sync-pill.online { background: #065f46; color: #a7f3d0; }
 
     /* BUTTONS */
     .btn {
-      border: none; border-radius: 11px; padding: 0.6rem 1rem;
+      border: none; border-radius: 12px; padding: 0.62rem 1rem;
       font-size: 0.86rem; font-weight: 700; cursor: pointer;
       transition: all 0.16s ease; display: inline-flex; align-items: center;
       gap: 0.42rem; text-decoration: none;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
-    .btn-outline { background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.28); color: #fff; }
-    .btn-outline:hover { background: rgba(255,255,255,0.14); }
     .btn-light { background: #e2e8f0; color: #0f172a; }
     .btn-light:hover { background: #cbd5e1; }
     .btn-amber { background: var(--accent); color: #0f172a; }
     .btn-amber:hover { filter: brightness(1.05); }
     .btn-danger { background: #fee2e2; color: var(--danger); }
     .btn-danger:hover { background: #fecaca; }
-    .btn-sm { padding: 0.4rem 0.72rem; font-size: 0.79rem; }
+    .btn-sm { padding: 0.42rem 0.75rem; font-size: 0.8rem; }
 
     /* LAYOUT */
-    .container { max-width: 1200px; margin: 1.4rem auto; padding: 0 1rem 3.5rem; }
+    .container { max-width: 1180px; margin: 1.25rem auto; padding: 0 1rem 3.5rem; }
     .hidden { display: none !important; }
     .card {
-      background: var(--card); border-radius: var(--radius); padding: 1.5rem;
+      background: var(--card); border-radius: var(--radius); padding: 1.45rem;
       box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 1.25rem;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.2rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 1rem; }
 
     .pill {
       display: inline-block; background: var(--primary-light); color: var(--primary-dark);
-      font-size: 0.72rem; font-weight: 800; padding: 0.25rem 0.68rem;
+      font-size: 0.71rem; font-weight: 800; padding: 0.24rem 0.68rem;
       border-radius: 999px; margin-bottom: 0.45rem; text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
-    /* REAL PHOTO HERO & GALLERY */
+    /* APP-LIKE VISUAL NAVIGATION DECK (CARDS WITH FITNESS PHOTOS) */
+    .app-deck {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+    .nav-tile {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 112px;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0.85rem;
+      text-align: left;
+      background: #0f172a;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .nav-tile img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    .nav-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 11, 20, 0.92) 18%, rgba(7, 11, 20, 0.25) 100%);
+    }
+    .nav-tile-content {
+      position: relative;
+      z-index: 2;
+    }
+    .nav-tile-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #5eead4;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+    .nav-tile-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #fff;
+    }
+    .nav-tile:hover { transform: translateY(-2px); }
+    .nav-tile.active {
+      border-color: #14b8a6;
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.35);
+    }
+    .nav-tile.active img { opacity: 0.62; transform: scale(1.04); }
+
+    /* HERO BANNER & PHOTO CARDS */
     .hero-banner {
       position: relative;
       border-radius: var(--radius);
       overflow: hidden;
-      min-height: 290px;
+      min-height: 280px;
       display: flex;
       align-items: flex-end;
       margin-bottom: 1.3rem;
@@ -123,16 +181,16 @@
     }
     .hero-banner img {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0.45;
+      object-fit: cover; opacity: 0.46;
     }
     .hero-overlay {
-      position: relative; z-index: 2; padding: 2rem;
-      background: linear-gradient(to top, rgba(9,13,22,0.92) 15%, rgba(9,13,22,0.25) 100%);
+      position: relative; z-index: 2; padding: 1.85rem;
+      background: linear-gradient(to top, rgba(7,11,20,0.94) 18%, rgba(7,11,20,0.2) 100%);
       width: 100%; color: #fff;
     }
 
     .photo-card {
-      border-radius: 15px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid var(--border);
       background: #fff;
@@ -142,40 +200,27 @@
     }
     .photo-card img {
       width: 100%;
-      height: 175px;
+      height: 168px;
       object-fit: cover;
       display: block;
       background: #e2e8f0;
     }
     .photo-card-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 
-    /* HERO GRID */
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.4rem; align-items: start; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.35rem; align-items: start; }
     @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
 
     .form-group { margin-bottom: 0.85rem; }
     label { display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 0.28rem; }
     input, select, textarea {
       width: 100%; padding: 0.62rem 0.78rem; border: 1.5px solid #cbd5e1;
-      border-radius: 10px; font-size: 0.9rem; font-family: inherit; background: #fff;
+      border-radius: 11px; font-size: 0.9rem; font-family: inherit; background: #fff;
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
 
-    /* TABS */
-    .tabs {
-      display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.2rem;
-      border-bottom: 2px solid #e2e8f0; padding-bottom: 0.55rem;
-    }
-    .tab-btn {
-      background: transparent; border: none; padding: 0.55rem 0.95rem;
-      border-radius: 10px; font-weight: 700; font-size: 0.85rem; color: var(--muted);
-      cursor: pointer; transition: 0.15s;
-    }
-    .tab-btn.active { background: var(--primary); color: #fff; }
-
     /* PORTION CARDS */
     .portion-card {
-      border-radius: 15px; padding: 1.15rem; border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 1.15rem; border: 1.5px solid var(--border);
       background: #fafafa; display: flex; flex-direction: column; justify-content: space-between;
     }
     .portion-card.protein { border-top: 5px solid #0d9488; }
@@ -186,31 +231,32 @@
 
     /* MEAL BUILDER & CHECKLIST */
     .meal-slot {
-      border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 1rem; background: #f8fafc;
+      border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 1rem; background: #f8fafc;
     }
     .habit-item {
-      display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.8rem;
-      border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; cursor: pointer;
+      display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.85rem;
+      border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; cursor: pointer;
     }
     .habit-item input { width: 18px; height: 18px; accent-color: var(--primary); }
 
     /* TIMERS & REFRAMING */
     .timer-box {
       background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
-      border: 1.5px solid #99f6e4; border-radius: 14px; padding: 1.15rem;
+      border: 1.5px solid #99f6e4; border-radius: 15px; padding: 1.15rem;
     }
     .timer-display {
       font-size: 2.2rem; font-weight: 900; font-variant-numeric: tabular-nums;
       color: #0f766e; margin: 0.35rem 0;
     }
     .reframe-box {
-      background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 12px;
-      padding: 1rem; margin-top: 0.6rem;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d; border-radius: 14px;
+      padding: 1.1rem; margin-top: 0.6rem;
     }
 
     /* ALERTS & CITATIONS */
     .alert {
-      padding: 0.9rem 1rem; border-radius: 11px; font-size: 0.87rem;
+      padding: 0.9rem 1rem; border-radius: 12px; font-size: 0.87rem;
       margin-bottom: 0.9rem; border-left: 4px solid var(--primary);
       background: #f0fdfa; color: #115e59;
     }
@@ -236,7 +282,17 @@
     .plan-price { font-size: 1.6rem; font-weight: 800; margin: 0.35rem 0; }
     .plan-price span { font-size: 0.8rem; font-weight: 500; color: var(--muted); }
 
-    /* TABLE */
+    /* ADMIN TABS & TABLE */
+    .tabs {
+      display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.2rem;
+      border-bottom: 2px solid #e2e8f0; padding-bottom: 0.55rem;
+    }
+    .tab-btn {
+      background: transparent; border: none; padding: 0.55rem 0.95rem;
+      border-radius: 10px; font-weight: 700; font-size: 0.85rem; color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { padding: 0.62rem 0.72rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
@@ -249,7 +305,7 @@
     .print-only-banner { display: none; }
     @media print {
       body { background: #fff !important; font-size: 10pt; color: #000 !important; }
-      header, .no-print, .tabs, #loginView, #adminView { display: none !important; }
+      header, .no-print, .app-deck, #loginView, #adminView { display: none !important; }
       #appView { display: block !important; }
       .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
       .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; margin-bottom: 0.7rem !important; padding: 0.9rem !important; page-break-inside: avoid; }
@@ -259,12 +315,20 @@
       .photo-card img { height: 110px !important; }
     }
   </style>
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ALTUS LAB" />
+  <link id="pwaManifestLink" rel="manifest" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230d9488'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='210' fill='%23ffffff'%3EIM%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230d9488'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='210' fill='%23ffffff'%3EIM%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
 
 <header class="no-print">
   <div class="topbar">
-    <div class="brand">
+    <!-- 5 TAPS ON TOP-LEFT CORNER (LOGO / BRAND) OPENS MASTER PANEL -->
+    <div class="brand" id="secretAdminCorner" title="ALTUS LAB">
       <div class="brand-logo">IM</div>
       <div>
         <h1 id="headerBrandTitle">ALTUS LAB-Ingeniería Metabólica Pro</h1>
@@ -272,15 +336,23 @@
       </div>
     </div>
     <div class="top-actions">
-      <span id="cloudStatusBadge" class="sync-pill">Modo Local</span>
       <span id="userStatusChip" class="pill hidden" style="margin:0;"></span>
-      <button class="btn btn-outline btn-sm" onclick="openAdminGate()">Panel Maestro</button>
       <button id="btnLogout" class="btn btn-light btn-sm hidden" onclick="logoutUser()">Salir</button>
     </div>
   </div>
 </header>
 
 <main class="container">
+  <div id="offlineIndicator" class="alert alert-warn hidden no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+    <span>📡 <strong>Modo Sin Conexión (Offline):</strong> Estás usando tu guía guardada localmente. Todas tus porciones, relojes y evolución siguen funcionando.</span>
+  </div>
+  <div id="pwaInstallBanner" class="alert hidden no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+    <span>📲 <strong>Instala ALTUS LAB en tu celular:</strong> Úsala como app directa desde tu pantalla de inicio y sin conexión.</span>
+    <div style="display:flex; gap:0.4rem;">
+      <button type="button" id="btnTriggerPwaInstall" class="btn btn-primary btn-sm" onclick="triggerPwaInstall()">Instalar App</button>
+      <button type="button" class="btn btn-light btn-sm" onclick="dismissPwaBanner()">Más tarde</button>
+    </div>
+  </div>
   <div id="globalAnnouncement" class="alert alert-warn hidden no-print"></div>
 
   <!-- ======================================================= -->
@@ -343,9 +415,9 @@
             <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="Bowl saludable y hábitos sostenibles" />
             <div class="photo-card-body">
               <div>
-                <strong>🖨️ Constructor de Platos y PDF a la Medida</strong>
+                <strong>📲 Tarjeta de Avance con Cámara y Frases</strong>
                 <p style="font-size:0.83rem; color:var(--muted); margin-top:0.25rem;">
-                  Arma tus comidas del día, genera tu lista de súper y descarga en PDF solo lo que necesitas.
+                  Toma tu foto al momento, mide tu progreso visual y comparte tus logros con frases de poder.
                 </p>
               </div>
             </div>
@@ -401,7 +473,7 @@
   </section>
 
   <!-- ======================================================= -->
-  <!-- 2. AUTHENTICATED CLIENT APP                             -->
+  <!-- 2. AUTHENTICATED CLIENT APP (CARD DECK NAVIGATION)      -->
   <!-- ======================================================= -->
   <section id="appView" class="hidden">
     <div class="print-only-banner">
@@ -409,11 +481,12 @@
       <p id="printDocMeta" style="font-size:0.86rem; color:#334155;"></p>
     </div>
 
+    <!-- Profile & Selective Print Card -->
     <div class="card no-print">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
         <div>
-          <span class="pill" style="margin-bottom:0.2rem;">Perfil Individualizado</span>
-          <h2 id="welcomeUserTitle" style="font-size:1.2rem;">Hola</h2>
+          <span class="pill" style="margin-bottom:0.2rem;">Tu Espacio Personal</span>
+          <h2 id="welcomeUserTitle" style="font-size:1.22rem;">Hola</h2>
           <p id="welcomeUserMeta" style="font-size:0.82rem; color:var(--muted);"></p>
         </div>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -423,48 +496,109 @@
 
       <div style="margin-top:0.9rem; padding-top:0.8rem; border-top:1px dashed #cbd5e1;">
         <p style="font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:0.45rem;">
-          Marca SOLO las secciones que quieres imprimir o guardar en PDF:
+          Marca SOLO las tarjetas que quieres imprimir o guardar en PDF:
         </p>
-        <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:0.82rem;">
+        <div style="display:flex; gap:0.95rem; flex-wrap:wrap; font-size:0.81rem;">
           <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
-            <input type="checkbox" id="chkPrintPlan" checked style="width:auto;" /> Plan de Porciones e Hidratación
+            <input type="checkbox" id="chkPrintPlan" checked style="width:auto;" /> Plan de Porciones
           </label>
           <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
-            <input type="checkbox" id="chkPrintMeals" checked style="width:auto;" /> Constructor de Comidas y Lista de Súper
+            <input type="checkbox" id="chkPrintMeals" checked style="width:auto;" /> Comidas y Súper
           </label>
           <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
-            <input type="checkbox" id="chkPrintVisual" style="width:auto;" /> Guías Visuales de Manos y Platos
+            <input type="checkbox" id="chkPrintVisual" style="width:auto;" /> Guías Visuales
           </label>
           <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
-            <input type="checkbox" id="chkPrintReframe" style="width:auto;" /> Guiones de Reencuadre y Tips
+            <input type="checkbox" id="chkPrintReframe" style="width:auto;" /> Mentalidad y Tips
           </label>
           <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
-            <input type="checkbox" id="chkPrintProgress" style="width:auto;" /> Hábitos Diarios y Bitácora
+            <input type="checkbox" id="chkPrintProgress" style="width:auto;" /> Hábitos y Bitácora
           </label>
           <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
-            <input type="checkbox" id="chkPrintScience" style="width:auto;" /> Evidencia Científica
+            <input type="checkbox" id="chkPrintScience" style="width:auto;" /> Ciencia vs Mitos
           </label>
           <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
-            <input type="checkbox" id="chkPrintBalance" checked style="width:auto;" /> Mi Revisión de Ayer y Avance
+            <input type="checkbox" id="chkPrintBalance" checked style="width:auto;" /> Revisión de Ayer y Gráficos
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:0.35rem; font-weight:600; margin:0;">
+            <input type="checkbox" id="chkPrintCompare" style="width:auto;" /> Comparador de Ropa y Medidas
           </label>
         </div>
       </div>
     </div>
 
-    <div class="tabs no-print">
-      <button class="tab-btn active" onclick="switchMainTab('pPlan', this)">1. Plan del Día y Temporizadores</button>
-      <button class="tab-btn" onclick="switchMainTab('pMeals', this)">2. Arma tus Comidas y Lista de Súper</button>
-      <button class="tab-btn" onclick="switchMainTab('pVisual', this)">3. Guías Visuales (Fotos y Manos)</button>
-      <button class="tab-btn" onclick="switchMainTab('pReframe', this)">4. Reencuadre Mental y Tips</button>
-      <button class="tab-btn" onclick="switchMainTab('pProgress', this)">5. Hábitos y Progreso Real</button>
-      <button class="tab-btn" onclick="switchMainTab('pScience', this)">6. Ciencia Auditada</button>
-      <button class="tab-btn" onclick="switchMainTab('pBalance', this)">7. ¿Cómo me fue ayer? y mi Tarjeta</button>
+    <!-- APP-LIKE VISUAL NAVIGATION DECK (CARDS WITH FITNESS PHOTOS) -->
+    <div class="app-deck no-print">
+      <button type="button" class="nav-tile active" onclick="switchMainTab('pPlan', this)">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=75" alt="Entrenamiento y porciones" />
+        <div class="nav-tile-content">
+          <span class="nav-tile-tag">Módulo 1</span>
+          <div class="nav-tile-title">Mi Plan de Hoy y Reloj</div>
+        </div>
+      </button>
+
+      <button type="button" class="nav-tile" onclick="switchMainTab('pMeals', this)">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=500&q=75" alt="Platos saludables" />
+        <div class="nav-tile-content">
+          <span class="nav-tile-tag">Módulo 2</span>
+          <div class="nav-tile-title">Arma tus Comidas y Súper</div>
+        </div>
+      </button>
+
+      <button type="button" class="nav-tile" onclick="switchMainTab('pVisual', this)">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=500&q=75" alt="Guía visual de alimentos" />
+        <div class="nav-tile-content">
+          <span class="nav-tile-tag">Módulo 3</span>
+          <div class="nav-tile-title">Guía Visual Sin Báscula</div>
+        </div>
+      </button>
+
+      <button type="button" class="nav-tile" onclick="switchMainTab('pReframe', this)">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=500&q=75" alt="Mentalidad fitness" />
+        <div class="nav-tile-content">
+          <span class="nav-tile-tag">Módulo 4</span>
+          <div class="nav-tile-title">Mentalidad PNL y Tips</div>
+        </div>
+      </button>
+
+      <button type="button" class="nav-tile" onclick="switchMainTab('pProgress', this)">
+        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=500&q=75" alt="Hábitos diarios" />
+        <div class="nav-tile-content">
+          <span class="nav-tile-tag">Módulo 5</span>
+          <div class="nav-tile-title">Checklist y Bitácora</div>
+        </div>
+      </button>
+
+      <button type="button" class="nav-tile" onclick="switchMainTab('pScience', this)">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=500&q=75" alt="Ciencia y salud" />
+        <div class="nav-tile-content">
+          <span class="nav-tile-tag">Módulo 6</span>
+          <div class="nav-tile-title">Ciencia vs. Mitos</div>
+        </div>
+      </button>
+
+      <button type="button" class="nav-tile" onclick="switchMainTab('pBalance', this)">
+        <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=500&q=75" alt="Progreso y tarjeta fitness" />
+        <div class="nav-tile-content">
+          <span class="nav-tile-tag">Módulo 7</span>
+          <div class="nav-tile-title">¿Cómo me fue ayer? y Tarjeta</div>
+        </div>
+      </button>
+
+      <button type="button" class="nav-tile" onclick="switchMainTab('pPrivateCompare', this)">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=500&q=75" alt="Comparador privado de evolución" />
+        <div class="nav-tile-content">
+          <span class="nav-tile-tag">Módulo 8 · Privado</span>
+          <div class="nav-tile-title">Comparador Ropa, Medidas y Fotos</div>
+        </div>
+      </button>
     </div>
 
     <!-- PANEL 1 -->
     <div id="pPlan" class="tab-panel">
       <div id="blockPlanConfig" class="card">
-        <h3 style="margin-bottom:0.25rem;">Tus Datos y Contexto Fisiológico de Hoy</h3>
+        <span class="pill">Calibración Diaria</span>
+        <h3 style="margin-bottom:0.25rem;">Tus Datos y Contexto de Hoy</h3>
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
           Personaliza tus variables para recalcular porciones, hidratación y ventana alimentaria al instante.
         </p>
@@ -543,6 +677,7 @@
       </div>
 
       <div class="card no-print">
+        <span class="pill">Control de Tiempos</span>
         <h3 style="margin-bottom:0.25rem;">Temporizadores de Hidratación y Ventana Horaria</h3>
         <p style="font-size:0.84rem; color:var(--muted); margin-bottom:1rem;">
           Inicia la cuenta regresiva antes de comer para beber 450–500 ml de agua y frenar la confusión entre sed y hambre.
@@ -583,7 +718,8 @@
       <div id="blockMealBuilder" class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem;">
           <div>
-            <h3>Constructor Práctico de Comidas del Día y Lista de Súper</h3>
+            <span class="pill">Menú Práctico</span>
+            <h3>Constructor de Comidas del Día y Lista de Súper</h3>
             <p style="font-size:0.85rem; color:var(--muted);">
               Elige alimentos reales para cada comida respetando tus porciones de mano y genera tu lista de compras lista para imprimir.
             </p>
@@ -603,6 +739,7 @@
     <!-- PANEL 3 -->
     <div id="pVisual" class="tab-panel hidden">
       <div id="blockVisualGuides" class="card">
+        <span class="pill">Referencia Fotográfica</span>
         <h3>Guía Visual de Alimentos Reales y Porciones Sin Báscula</h3>
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
           Referencia fotográfica y práctica para armar platos saciantes sin pesar gramos.
@@ -691,7 +828,7 @@
         <span class="pill">Mentalidad, Adherencia y Autodeterminación</span>
         <h3>Guiones de Reencuadre Conductual y Anclaje de Hábitos</h3>
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
-          Herramientas prácticas de lenguaje interno basadas en los 3 pilares de la motivación sostenible (<strong>Autonomía</strong>, <strong>Competencia</strong> y <strong>Pertenencia</strong>). <em>Nota:</em> funcionan como apoyo conductual y de hábitos; no sustituyen atención clínica en trastornos de la conducta alimentaria.
+          Herramientas prácticas de lenguaje interno basadas en <strong>Autonomía</strong>, <strong>Competencia</strong> y <strong>Pertenencia</strong>. <em>Nota:</em> funcionan como apoyo conductual y de hábitos; no sustituyen atención clínica en trastornos de la conducta alimentaria.
         </p>
 
         <div class="grid-2">
@@ -708,7 +845,7 @@
           </div>
 
           <div class="form-group">
-            <label for="reframePillar">2. Enfoque del mensaje (Autonomía / Competencia / Pertenencia):</label>
+            <label for="reframePillar">2. Enfoque del mensaje:</label>
             <select id="reframePillar" onchange="renderReframeScript()">
               <option value="all">Integral (Autonomía + Competencia + Pertenencia)</option>
               <option value="autonomy">Autonomía ("Yo elijo y tengo el control")</option>
@@ -767,7 +904,8 @@
     <!-- PANEL 5 -->
     <div id="pProgress" class="tab-panel hidden">
       <div id="blockProgressJournal" class="card">
-        <h3>Checklist Diario y Progreso Real (Sin Gráficos ni Báscula)</h3>
+        <span class="pill">Seguimiento Diario</span>
+        <h3>Checklist Diario y Progreso Real (Sin Báscula)</h3>
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
           Marca tus hábitos cumplidos hoy y registra cómo responde tu cuerpo en energía, saciedad, ropa y rendimiento.
         </p>
@@ -836,7 +974,6 @@
         </p>
 
         <div class="grid-2" style="margin-bottom:1.25rem;">
-          <!-- 1 -->
           <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
             <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 1</span>
             <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"Comer carbohidratos de noche se convierte directo en grasa."</p>
@@ -847,7 +984,6 @@
             <span class="cite-tag">Aragon & Schoenfeld, 2013 (JISSN)</span>
           </div>
 
-          <!-- 2 -->
           <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
             <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 2</span>
             <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"Si no pesas cada gramo en báscula digital, es imposible mejorar tu cuerpo."</p>
@@ -858,7 +994,6 @@
             <span class="cite-tag">Helms et al., 2014 · Stewart et al., 2002</span>
           </div>
 
-          <!-- 3 -->
           <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
             <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 3</span>
             <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"Para tener flexibilidad metabólica hay que eliminar los carbohidratos a cero."</p>
@@ -869,7 +1004,6 @@
             <span class="cite-tag">Goodpaster & Sparks, 2017 (Cell Metabolism)</span>
           </div>
 
-          <!-- 4 -->
           <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
             <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 4</span>
             <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"Después de los 40 años hay que bajar la proteína o se daña el metabolismo."</p>
@@ -880,7 +1014,6 @@
             <span class="cite-tag">Phillips, 2014 · Simpson & Raubenheimer, 2005</span>
           </div>
 
-          <!-- 5 -->
           <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
             <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 5</span>
             <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"100 calorías de ultraprocesado llenan exactamente igual que 100 calorías de comida real."</p>
@@ -891,7 +1024,6 @@
             <span class="cite-tag">Hall et al., 2019 (Cell Metabolism)</span>
           </div>
 
-          <!-- 6 -->
           <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
             <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 6</span>
             <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"El ayuno intermitente quema grasa por magia aunque comas en exceso en tu ventana."</p>
@@ -902,7 +1034,6 @@
             <span class="cite-tag">Templeman et al., 2020 · Aragon et al., 2017</span>
           </div>
 
-          <!-- 7 -->
           <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
             <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 7</span>
             <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"Tomar agua antes de comer 'diluye' la digestión y no sirve para controlar el apetito."</p>
@@ -913,7 +1044,6 @@
             <span class="cite-tag">Dennis et al., 2010 (Obesity) · Parretti et al., 2015</span>
           </div>
 
-          <!-- 8 -->
           <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
             <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 8</span>
             <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"El orden en que comes los alimentos de tu plato no cambia nada."</p>
@@ -942,13 +1072,14 @@
         </ol>
       </div>
     </div>
-    <!-- PANEL 7: ¿CÓMO ME FUE AYER?, GRÁFICOS DE AVANCE Y TARJETA PARA REDES -->
+
+    <!-- PANEL 7: ¿CÓMO ME FUE AYER?, GRÁFICOS FITNESS Y TARJETA CON CÁMARA + 48 FRASES AL AZAR -->
     <div id="pBalance" class="tab-panel hidden">
       <div id="blockYesterdayAudit" class="card">
         <span class="pill">Ajuste Rápido del Día</span>
         <h3 style="margin-bottom:0.25rem;">¿Cómo comiste y entrenaste ayer?</h3>
         <p style="font-size:0.86rem; color:var(--muted); margin-bottom:1rem;">
-          Cuéntame en 15 segundos qué hiciste ayer para darte el ajuste exacto de hoy, actualizar tus gráficos de avance y armar tu tarjeta para compartir.
+          Cuéntame en 15 segundos qué hiciste ayer para darte el ajuste exacto de hoy, actualizar tus gráficos y generar tu tarjeta con una frase personalizada a tu nivel.
         </p>
 
         <form onsubmit="runYesterdayAudit(event)">
@@ -1015,79 +1146,181 @@
         <div id="yesterdayResultBox" class="alert hidden" style="margin-top:1.1rem;"></div>
       </div>
 
-      <!-- Visual Progress Charts -->
+      <!-- Modern Fitness Progress Charts -->
       <div id="blockProgressCharts" class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
           <div>
             <span class="pill" style="margin-bottom:0.2rem;">Tu Evolución Visible</span>
-            <h3>Gráficos de Consistencia y Energía</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Así se ve tu constancia en los últimos registros sin depender de pesar comida.</p>
+            <h3>Panel Fitness de Consistencia y Rendimiento</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Indicadores visuales de tus hábitos clave y evolución diaria sin depender de básculas.</p>
           </div>
-          <span id="streakBadge" class="pill" style="font-size:0.82rem; background:#fef3c7; color:#92400e;">Racha: 1 día activo</span>
+          <span id="streakBadge" class="pill" style="font-size:0.82rem; background:#fef3c7; color:#92400e;">Registros activos: 1 día</span>
         </div>
 
         <div class="grid-2">
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:1rem;">
-            <strong style="font-size:0.9rem;">📊 Cumplimiento por Hábito Clave (%)</strong>
-            <canvas id="habitsBarCanvas" width="460" height="230" style="width:100%; height:auto; margin-top:0.6rem;"></canvas>
+          <div style="background:#070b14; border:1px solid #1e293b; border-radius:16px; padding:1rem; color:#fff;">
+            <strong style="font-size:0.88rem; color:#5eead4;">⚡ RADAR DE PILARES FITNESS (%)</strong>
+            <canvas id="habitsBarCanvas" width="460" height="250" style="width:100%; height:auto; margin-top:0.5rem;"></canvas>
           </div>
 
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:1rem;">
-            <strong style="font-size:0.9rem;">📈 Puntaje Diario de Balance y Energía (Últimos 7 días)</strong>
-            <canvas id="scoreLineCanvas" width="460" height="230" style="width:100%; height:auto; margin-top:0.6rem;"></canvas>
+          <div style="background:#070b14; border:1px solid #1e293b; border-radius:16px; padding:1rem; color:#fff;">
+            <strong style="font-size:0.88rem; color:#fbbf24;">📈 CURVA DE ENERGÍA Y BALANCE (7 DÍAS)</strong>
+            <canvas id="scoreLineCanvas" width="460" height="250" style="width:100%; height:auto; margin-top:0.5rem;"></canvas>
           </div>
         </div>
       </div>
 
-      <!-- Social Share Card Generator with User Photo Upload -->
+      <!-- Social Share Card Generator with Camera + Gallery Upload + Automatic Progress-Based Random Phrase -->
       <div class="card no-print">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
           <div>
             <span class="pill" style="margin-bottom:0.2rem;">Comparte tu Logro</span>
-            <h3>Tu Tarjeta Fitness para Redes Sociales (Con tu Foto)</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Sube una foto tuya entrenando, de tu plato saludable o de tu progreso, elige tu frase de mentalidad y descarga tu tarjeta lista para Instagram o WhatsApp.</p>
+            <h3>Tu Tarjeta Fitness para Redes Sociales</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">
+              Toma una foto con tu cámara al momento o súbela de tu galería. Tu tarjeta incluye automáticamente una frase de mentalidad acorde a tu progreso real.
+            </p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn-amber" onclick="downloadShareCard()">📲 Descargar Imagen para Historias (.PNG)</button>
+            <button type="button" class="btn btn-amber" onclick="downloadShareCard()">📲 Descargar Imagen (.PNG)</button>
           </div>
         </div>
 
         <div class="grid-3" style="margin-bottom:1rem;">
-          <div class="form-group">
-            <label for="userSharePhotoInput">1. Sube tu foto (Entreno, comida o progreso)</label>
-            <input type="file" id="userSharePhotoInput" accept="image/*" onchange="handleSharePhotoUpload(event)" />
+          <div>
+            <label class="btn btn-primary" style="width:100%; justify-content:center; cursor:pointer; margin:0;">
+              📸 Tomar Foto con Cámara
+              <input type="file" id="cameraCaptureInput" accept="image/*" capture="environment" onchange="handleSharePhotoUpload(event)" style="display:none;" />
+            </label>
           </div>
 
-          <div class="form-group">
-            <label for="cardPnlPhraseSelect">2. Frase de Autonomía, Competencia y Pertenencia</label>
-            <select id="cardPnlPhraseSelect" onchange="renderSocialShareCard()">
-              <option value="0">“Yo elijo mis hábitos, domino mi cuerpo y avanzo con mi equipo ALTUS LAB.”</option>
-              <option value="1">“Sin básculas ni extremos: tengo el control y la capacidad de construir mi mejor versión.”</option>
-              <option value="2">“Cada comida real y cada entrenamiento suman: sé cómo hacerlo y pertenezco a una comunidad fuerte.”</option>
-              <option value="3">“Disciplina con libertad: decido cuidarme, respeto mi proceso y entreno con propósito.”</option>
-            </select>
+          <div>
+            <label class="btn btn-light" style="width:100%; justify-content:center; cursor:pointer; margin:0;">
+              🖼️ Subir Foto de Galería
+              <input type="file" id="userSharePhotoInput" accept="image/*" onchange="handleSharePhotoUpload(event)" style="display:none;" />
+            </label>
           </div>
 
-          <div class="form-group" style="display:flex; align-items:flex-end;">
-            <button type="button" class="btn btn-light btn-sm" style="width:100%; justify-content:center;" onclick="clearSharePhoto()">Quitar foto y usar diseño limpio</button>
+          <div>
+            <button type="button" class="btn btn-light" style="width:100%; justify-content:center;" onclick="clearSharePhoto()">
+              Quitar Foto
+            </button>
           </div>
         </div>
 
-        <div style="display:flex; justify-content:center; background:#090d16; padding:1.35rem; border-radius:16px;">
-          <canvas id="socialCardCanvas" width="540" height="760" style="max-width:350px; width:100%; height:auto; border-radius:16px; box-shadow:0 14px 34px rgba(0,0,0,0.55);"></canvas>
+        <div style="display:flex; justify-content:center; background:#070b14; padding:1.35rem; border-radius:18px;">
+          <canvas id="socialCardCanvas" width="540" height="760" style="max-width:350px; width:100%; height:auto; border-radius:16px; box-shadow:0 16px 36px rgba(0,0,0,0.6);"></canvas>
+        </div>
+      </div>
+    </div>
+    <!-- PANEL 8: COMPARADOR PRIVADO DE ROPA, MEDIDAS Y FOTOS + APP OFFLINE -->
+    <div id="pPrivateCompare" class="tab-panel hidden">
+      <div id="blockPrivateVault" class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
+          <div>
+            <span class="pill" style="background:#dcfce7; color:#166534;">🔒 Bóveda Local 100% Privada</span>
+            <h3>Comparador de Ropa, Medidas y Fotos de Evolución</h3>
+          </div>
+        </div>
+
+        <!-- Explicit Privacy Notice -->
+        <div class="alert" style="background:#f8fafc; border-left:4px solid #0f766e; color:#0f172a;">
+          <strong>🛡️ Aviso de Privacidad y Confidencialidad Total:</strong><br/>
+          Tus fotos de seguimiento, medidas corporales y notas de ajuste de ropa <strong>NUNCA se suben a internet, ni a la nube, ni a Google Sheets, ni son visibles para el administrador o terceros</strong>. Toda esta información se guarda exclusivamente dentro de la memoria interna de tu propio teléfono o navegador (<code>localStorage</code>). Si borras los datos de tu navegador o cambias de dispositivo, esta bóveda privada no viaja por la red.
+        </div>
+
+        <form onsubmit="savePrivateSnapshot(event)" style="background:#f8fafc; padding:1.05rem; border-radius:14px; border:1px solid #e2e8f0; margin-bottom:1.25rem;">
+          <h4 style="margin-bottom:0.75rem;">Registrar Punto de Comparación (Recomendado cada 2 a 4 semanas)</h4>
+          <div class="grid-4">
+            <div class="form-group">
+              <label for="privStageLabel">Etapa / Semana</label>
+              <input type="text" id="privStageLabel" placeholder="Ej. Inicio · Semana 1 o Semana 4" required />
+            </div>
+            <div class="form-group">
+              <label for="privClothesFit">¿Cómo te queda tu ropa de referencia?</label>
+              <select id="privClothesFit">
+                <option value="Más holgada en cintura / abdomen">Más holgada en cintura / abdomen</option>
+                <option value="Más firme en hombros / espalda / piernas">Más firme en hombros / espalda / piernas</option>
+                <option value="Igual de cómoda que al inicio">Igual de cómoda que al inicio</option>
+                <option value="Un poco ajustada (en etapa de ajuste)">Un poco ajustada (en etapa de ajuste)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="privWaistCm">Cintura (cm) — Opcional</label>
+              <input type="number" step="0.5" id="privWaistCm" placeholder="Ej. 84" />
+            </div>
+            <div class="form-group">
+              <label for="privHipOrChestCm">Cadera o Pecho (cm) — Opcional</label>
+              <input type="number" step="0.5" id="privHipOrChestCm" placeholder="Ej. 98" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="privNotes">Sensación física, energía o detalle de la prenda</label>
+              <input type="text" id="privNotes" placeholder="Ej. El pantalón de mezclilla ya cierra sin apretar" />
+            </div>
+            <div class="form-group">
+              <label>Foto de referencia privada (Opcional — solo en tu equipo)</label>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <label class="btn btn-light btn-sm" style="flex:1; justify-content:center; cursor:pointer; margin:0;">
+                  📸 Cámara
+                  <input type="file" id="privCamInput" accept="image/*" capture="user" onchange="handlePrivatePhotoSelect(event)" style="display:none;" />
+                </label>
+                <label class="btn btn-light btn-sm" style="flex:1; justify-content:center; cursor:pointer; margin:0;">
+                  🖼️ Galería
+                  <input type="file" id="privGalInput" accept="image/*" onchange="handlePrivatePhotoSelect(event)" style="display:none;" />
+                </label>
+              </div>
+              <span id="privPhotoReadyTag" style="font-size:0.75rem; color:#0f766e; font-weight:700; display:block; margin-top:0.25rem;"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Guardar en mi Bóveda Privada</button>
+        </form>
+
+        <!-- Side-by-Side Comparison View -->
+        <div id="privateComparisonBanner" class="hidden" style="margin-bottom:1.25rem; background:#f0fdfa; border:1.5px solid #99f6e4; border-radius:14px; padding:1rem;">
+          <h4 style="color:#0f766e; margin-bottom:0.65rem;">⚖️ Comparativa Visual: Primer Registro vs. Más Reciente</h4>
+          <div id="privateSideBySideGrid" class="grid-2"></div>
+        </div>
+
+        <div id="privateVaultList" class="grid-3"></div>
+      </div>
+
+      <!-- PWA & Offline Mode Card -->
+      <div class="card no-print">
+        <span class="pill">Acceso Directo y Modo Offline</span>
+        <h3>Instala ALTUS LAB como App en tu Teléfono</h3>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0.9rem;">
+          Esta plataforma guarda tu plan activo en la memoria de tu celular para que puedas abrirla incluso en gimnasios sin señal o en modo avión.
+        </p>
+
+        <div class="grid-2">
+          <div style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0;">
+            <strong>📱 En Android (Google Chrome)</strong>
+            <p style="font-size:0.83rem; color:#334155; margin-top:0.3rem;">
+              Toca el menú de los <strong>3 puntos (⋮)</strong> arriba a la derecha y selecciona <strong>“Instalar aplicación”</strong> o <strong>“Agregar a la pantalla principal”</strong>.
+            </p>
+          </div>
+          <div style="background:#f8fafc; padding:1rem; border-radius:12px; border:1px solid #e2e8f0;">
+            <strong>🍏 En iPhone (Safari)</strong>
+            <p style="font-size:0.83rem; color:#334155; margin-top:0.3rem;">
+              Toca el botón <strong>Compartir (cuadro con flecha hacia arriba)</strong> en la barra inferior y elige <strong>“Agregar a inicio”</strong>.
+            </p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ======================================================= -->
-  <!-- 3. MASTER ADMIN PANEL                                   -->
+  <!-- 3. MASTER ADMIN PANEL (OPENED BY 5 TAPS ON LOGO)        -->
   <!-- ======================================================= -->
   <section id="adminView" class="hidden no-print">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
         <div>
-          <span class="pill" style="background:#fef3c7; color:#92400e;">Control Total · Nube y Local</span>
+          <span id="adminCloudBadge" class="pill" style="background:#fef3c7; color:#92400e;">Control Maestro · Nube</span>
           <h2>Panel Maestro de Administración</h2>
           <p style="font-size:0.84rem; color:var(--muted);">Gestiona accesos por correo o código, planes, datos bancarios y sincronización con Google Sheets.</p>
         </div>
@@ -1228,7 +1461,7 @@
           <div style="background:#f0fdfa; padding:1rem; border-radius:12px; border:1.5px solid #99f6e4;">
             <h4>🌐 URL de Google Apps Script (Sincronización Real)</h4>
             <p style="font-size:0.82rem; color:#115e59; margin:0.3rem 0 0.7rem;">
-              Pega aquí la URL de tu Web App de Google Sheets para que cualquier cliente que des de alta desde tu PC o celular entre al instante desde cualquier dispositivo.
+              Conectado a tu hoja de Google Sheets. Desde aquí puedes forzar sincronización o actualizar la URL si algún día creas otra hoja.
             </p>
             <div class="form-group">
               <label>URL del Script (/exec)</label>
@@ -1265,9 +1498,6 @@
 </main>
 
 <script>
-  // =========================================================================
-  // PEGA AQUÍ TU URL DE GOOGLE APPS SCRIPT CUANDO LA GENERES (OPCIONAL)
-  // =========================================================================
   const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbzlMfzY_3IjpPh0SQp5ucoQ1HAWWcHWZVKREbmGFvv2ZJgxTau9LkgxM5zbPEZKEpFo/exec";
 
   const DB_KEY = "ing_metabolica_cloud_v4";
@@ -1344,15 +1574,95 @@
     fats: ["1/3 de Aguacate", "1 cda de Aceite de oliva extra virgen", "Nueces / almendras naturales", "Semillas de chía / linaza"]
   };
 
+  // =========================================================================
+  // 48 FRASES DE REENCUADRE (AUTONOMÍA, COMPETENCIA Y PERTENENCIA) SEGÚN AVANCE
+  // =========================================================================
+  const PNL_PHRASES_BY_TIER = {
+    high: [
+      "“Yo elijo mis hábitos, domino mi cuerpo y avanzo con mi equipo ALTUS LAB.”",
+      "“Sin básculas ni extremos: tengo el control y la capacidad de construir mi mejor versión.”",
+      "“Cada comida real y cada entrenamiento suman: sé cómo hacerlo y pertenezco a una comunidad fuerte.”",
+      "“Disciplina con libertad: decido cuidarme, respeto mi proceso y entreno con propósito.”",
+      "“Mi cuerpo responde a lo que hago con constancia; hoy confirmo que tengo el mando.”",
+      "“Domino mis porciones con mis manos y honro cada sesión de entrenamiento.”",
+      "“No sigo modas pasajeras: aplico ciencia, criterio y constancia junto a ALTUS LAB.”",
+      "“La energía estable que siento hoy es el resultado de mis propias decisiones.”",
+      "“Soy capaz de sostener mi rendimiento y mi salud sin depender de contar calorías.”",
+      "“Entreno con enfoque, como con inteligencia y pertenezco a una comunidad que inspira.”",
+      "“Mis resultados son la prueba de que sé escuchar y nutrir mi fisiología.”",
+      "“Hoy elijo excelencia práctica: comida real, hidratación inteligente y movimiento.”",
+      "“Tengo la autonomía para decidir mi rumbo y la competencia para lograrlo.”",
+      "“Cada día consolido hábitos de alto rendimiento que se quedan conmigo de por vida.”",
+      "“Me siento fuerte, lúcido y respaldado por una comunidad que comparte mis estándares.”",
+      "“Mi progreso es real, medible en energía y visible en cada entrenamiento.”"
+    ],
+    mid: [
+      "“Avanzo a mi ritmo, aprendo de cada día y mantengo el control de mi proceso.”",
+      "“No busco perfección rígida: domino el arte de ajustar y seguir sumando.”",
+      "“Cada vaso de agua y cada plato bien armado fortalecen mi confianza.”",
+      "“Tengo las herramientas para calibrar mi día y responder con inteligencia.”",
+      "“Formo parte de una comunidad que construye salud real paso a paso.”",
+      "“Hoy elijo lo que me acerca a mi mejor energía; yo dirijo mis hábitos.”",
+      "“Sé cómo volver a mi centro en cada comida, sin culpas ni extremos.”",
+      "“Mi constancia diaria vale más que cualquier arranque impulsivo.”",
+      "“Estoy entrenando tanto mi cuerpo como mi capacidad de decidir bien.”",
+      "“Cada sesión suma fuerza y cada comida real respalda mi recuperación.”",
+      "“Tengo el criterio para adaptar mis porciones a lo que mi cuerpo necesita hoy.”",
+      "“Sigo firme junto a ALTUS LAB: paso firme, mente clara y hábitos sostenibles.”",
+      "“Domino cada vez mejor mis señales de saciedad e hidratación.”",
+      "“Elegir cuidarme es una muestra diaria de respeto hacia mí mismo.”",
+      "“Progreso es sostener el rumbo incluso en semanas ocupadas.”",
+      "“Mi capacidad crece cada vez que elijo comida real y movimiento.”"
+    ],
+    start: [
+      "“Hoy retomo el timón: una buena decisión en esta comida cambia todo mi día.”",
+      "“Tengo el poder de elegir distinto ahora mismo; cada comida es un nuevo comienzo.”",
+      "“Aprendo a escuchar mi cuerpo con calma, hidratación y porciones simples.”",
+      "“No estoy solo en este camino: cuento con mi guía y mi comunidad ALTUS LAB.”",
+      "“Empiezo con lo esencial: agua antes de comer, proteína y vegetales reales.”",
+      "“Cada pequeño ajuste hoy construye la fuerza y energía de mañana.”",
+      "“Elijo avanzar sin culpa: domino mis manos, mi reloj y mi siguiente paso.”",
+      "“Soy capaz de crear hábitos sólidos empezando por esta misma comida.”",
+      "“Mi cuerpo agradece cada elección consciente que tomo hoy.”",
+      "“La verdadera disciplina empieza por decidir con libertad volver al plan.”",
+      "“Tengo todo lo necesario para retomar mi ritmo y sentirme mejor hoy.”",
+      "“Paso a paso construyo competencia, energía y bienestar duradero.”",
+      "“Hoy priorizo lo que me nutre y me fortalece; yo tengo el control.”",
+      "“Cada día es una oportunidad para demostrarme de lo que soy capaz.”",
+      "“Conecta con tu propósito: agua, comida real y un paso firme a la vez.”",
+      "“Pertenezco a una comunidad que no se rinde y aprende en cada etapa.”"
+    ]
+  };
+
   let db = loadDB();
   let activeUser = null;
   let waterInterval = null;
   let waterSecondsLeft = 20 * 60;
   let remindersEnabled = false;
   let selectedMeals = [];
+  let currentCardPhrase = PNL_PHRASES_BY_TIER.high[0];
 
   // =========================================================================
-  // CANDADO DE UN SOLO DISPOSITIVO (CON LIBERACIÓN DESDE PANEL MAESTRO)
+  // 5 TAPS SECRET GESTURE ON TOP-LEFT BRAND CORNER TO OPEN MASTER PANEL
+  // =========================================================================
+  let adminTapCount = 0;
+  let adminTapTimer = null;
+
+  document.getElementById("secretAdminCorner").addEventListener("click", function() {
+    adminTapCount++;
+    clearTimeout(adminTapTimer);
+    if (adminTapCount >= 5) {
+      adminTapCount = 0;
+      openAdminGate();
+    } else {
+      adminTapTimer = setTimeout(() => {
+        adminTapCount = 0;
+      }, 1600);
+    }
+  });
+
+  // =========================================================================
+  // CANDADO DE UN SOLO DISPOSITIVO
   // =========================================================================
   const DEVICE_ID_KEY = "ing_metabolica_single_device_id";
 
@@ -1430,14 +1740,13 @@
 
   async function pullFromCloud(notify = false) {
     const url = getCloudUrl();
-    const badge = document.getElementById("cloudStatusBadge");
+    const adminBadge = document.getElementById("adminCloudBadge");
     if (!url) {
-      badge.textContent = "Base Integrada + Local";
-      badge.classList.remove("online");
+      if (adminBadge) adminBadge.textContent = "Control Maestro · Modo Local";
       return;
     }
     try {
-      badge.textContent = "Sincronizando...";
+      if (adminBadge) adminBadge.textContent = "Sincronizando nube...";
       const res = await fetch(url + "?t=" + Date.now());
       const remote = await res.json();
       if (remote && remote.settings && Array.isArray(remote.users)) {
@@ -1447,13 +1756,11 @@
         if (!document.getElementById("adminView").classList.contains("hidden")) {
           loadAdminForms();
         }
-        badge.textContent = "Nube Conectada";
-        badge.classList.add("online");
+        if (adminBadge) adminBadge.textContent = "Control Maestro · Nube Conectada";
         if (notify) alert("Datos sincronizados desde Google Sheets.");
       }
     } catch (err) {
-      badge.textContent = "Error Nube (Usando Local)";
-      badge.classList.remove("online");
+      if (adminBadge) adminBadge.textContent = "Control Maestro · Error de Nube";
       if (notify) alert("No se pudo leer la URL de Google Sheets. Verifica que esté publicada como 'Cualquier persona'.");
     }
   }
@@ -1590,11 +1897,13 @@
       document.getElementById("habWindow").checked = !!activeUser.habits.window;
     }
 
+    pickRandomPhraseForProgress();
     updatePersonalizedPlan();
     renderReframeScript();
     renderCheckins();
     renderProgressCharts();
     renderSocialShareCard();
+    renderPrivateVault();
   }
 
   function logoutUser() {
@@ -1824,7 +2133,7 @@
     }
   }
 
-  // REFRAMING SCRIPTS (AUTONOMY, COMPETENCE & BELONGING)
+  // REFRAMING SCRIPTS
   function renderReframeScript() {
     const key = document.getElementById("reframeSituation").value;
     const pillarEl = document.getElementById("reframePillar");
@@ -1948,7 +2257,8 @@
       { chk: "chkPrintReframe", targets: ["blockReframeTips"] },
       { chk: "chkPrintProgress", targets: ["blockProgressJournal"] },
       { chk: "chkPrintScience", targets: ["blockScienceEvidence"] },
-      { chk: "chkPrintBalance", targets: ["blockYesterdayAudit", "blockProgressCharts"] }
+      { chk: "chkPrintBalance", targets: ["blockYesterdayAudit", "blockProgressCharts"] },
+      { chk: "chkPrintCompare", targets: ["blockPrivateVault"] }
     ];
 
     map.forEach(item => {
@@ -1962,14 +2272,21 @@
     window.print();
   }
 
-  function switchMainTab(panelId, btn) {
+  function switchMainTab(panelId, tileBtn) {
     document.querySelectorAll("#appView .tab-panel").forEach(p => p.classList.add("hidden"));
-    document.querySelectorAll("#appView .tabs .tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".app-deck .nav-tile").forEach(b => b.classList.remove("active"));
     document.getElementById(panelId).classList.remove("hidden");
-    btn.classList.add("active");
+    if (tileBtn) tileBtn.classList.add("active");
+    if (panelId === "pBalance") {
+      renderProgressCharts();
+      renderSocialShareCard();
+    }
+    if (panelId === "pPrivateCompare") {
+      renderPrivateVault();
+    }
   }
 
-  // ADMIN
+  // ADMIN (OPENED BY 5 TAPS)
   function openAdminGate() {
     const pass = prompt("Ingresa la Llave Maestra:");
     if (pass === null) return;
@@ -2157,8 +2474,31 @@
   }
 
   // =========================================================================
-  // MÓDULO 7: AUDITORÍA DE AYER, GRÁFICOS DE AVANCE Y TARJETA PARA REDES
+  // MÓDULO 7: AUDITORÍA DE AYER, GRÁFICOS FITNESS Y TARJETA CON 48 FRASES AL AZAR
   // =========================================================================
+  function getAuditHistory() {
+    if (activeUser && Array.isArray(activeUser.dailyAudits) && activeUser.dailyAudits.length > 0) {
+      return activeUser.dailyAudits;
+    }
+    return [
+      { date: "Hoy", score: 85, proteinOk: true, waterOk: true, carbsOk: true, cleanOk: true, energyLabel: "Buena energía", trainLabel: "Fuerza" }
+    ];
+  }
+
+  function pickRandomPhraseForProgress() {
+    const history = getAuditHistory();
+    const latestScore = history[0] ? history[0].score : 85;
+    let pool = PNL_PHRASES_BY_TIER.high;
+    if (latestScore < 60) pool = PNL_PHRASES_BY_TIER.start;
+    else if (latestScore < 80) pool = PNL_PHRASES_BY_TIER.mid;
+
+    let candidate = pool[Math.floor(Math.random() * pool.length)];
+    if (pool.length > 1 && candidate === currentCardPhrase) {
+      candidate = pool[(pool.indexOf(candidate) + 1) % pool.length];
+    }
+    currentCardPhrase = candidate;
+  }
+
   async function runYesterdayAudit(e) {
     e.preventDefault();
     if (!activeUser) return;
@@ -2246,17 +2586,9 @@
       </ul>
     `;
 
+    pickRandomPhraseForProgress();
     renderProgressCharts();
     renderSocialShareCard();
-  }
-
-  function getAuditHistory() {
-    if (activeUser && Array.isArray(activeUser.dailyAudits) && activeUser.dailyAudits.length > 0) {
-      return activeUser.dailyAudits;
-    }
-    return [
-      { date: "Hoy", score: 85, proteinOk: true, waterOk: true, carbsOk: true, cleanOk: true, energyLabel: "Buena energía", trainLabel: "Fuerza" }
-    ];
   }
 
   let uploadedShareImg = null;
@@ -2269,6 +2601,7 @@
       const img = new Image();
       img.onload = function() {
         uploadedShareImg = img;
+        pickRandomPhraseForProgress();
         renderSocialShareCard();
       };
       img.src = evt.target.result;
@@ -2278,8 +2611,10 @@
 
   function clearSharePhoto() {
     uploadedShareImg = null;
-    const inp = document.getElementById("userSharePhotoInput");
-    if (inp) inp.value = "";
+    const cam = document.getElementById("cameraCaptureInput");
+    const gal = document.getElementById("userSharePhotoInput");
+    if (cam) cam.value = "";
+    if (gal) gal.value = "";
     renderSocialShareCard();
   }
 
@@ -2287,7 +2622,7 @@
     const history = getAuditHistory();
     document.getElementById("streakBadge").textContent = `Registros activos: ${history.length} ${history.length === 1 ? "día" : "días"}`;
 
-    // 1. Fitness Dark Sporty Bar Chart
+    // 1. Fitness Radar / Ring Gauges Chart
     const barCanvas = document.getElementById("habitsBarCanvas");
     if (barCanvas) {
       const ctx = barCanvas.getContext("2d");
@@ -2295,10 +2630,9 @@
       const h = barCanvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Sporty dark card background
       const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-      bgGrad.addColorStop(0, "#0b1120");
-      bgGrad.addColorStop(1, "#1e293b");
+      bgGrad.addColorStop(0, "#070b14");
+      bgGrad.addColorStop(1, "#111827");
       ctx.fillStyle = bgGrad;
       ctx.beginPath();
       ctx.roundRect(0, 0, w, h, 14);
@@ -2310,61 +2644,44 @@
       const pctCarbs = Math.round((history.filter(x => x.carbsOk).length / total) * 100);
       const pctClean = Math.round((history.filter(x => x.cleanOk).length / total) * 100);
 
-      const items = [
-        { label: "PROTEÍNA", val: pctProtein, c1: "#14b8a6", c2: "#0f766e" },
-        { label: "AGUA", val: pctWater, c1: "#38bdf8", c2: "#0284c7" },
-        { label: "PORCIONES", val: pctCarbs, c1: "#fbbf24", c2: "#d97706" },
-        { label: "COMIDA REAL", val: pctClean, c1: "#4ade80", c2: "#16a34a" }
+      const gauges = [
+        { label: "PROTEÍNA", val: pctProtein, color: "#14b8a6", cx: 118, cy: 70 },
+        { label: "HIDRATACIÓN", val: pctWater, color: "#38bdf8", cx: 342, cy: 70 },
+        { label: "PORCIONES", val: pctCarbs, color: "#f59e0b", cx: 118, cy: 182 },
+        { label: "COMIDA REAL", val: pctClean, color: "#4ade80", cx: 342, cy: 182 }
       ];
 
-      const barW = 66;
-      const gap = 36;
-      const startX = 44;
-      const baseLine = h - 36;
-      const maxH = h - 76;
-
-      // Grid lines
-      ctx.strokeStyle = "rgba(255,255,255,0.08)";
-      ctx.lineWidth = 1;
-      [0.25, 0.5, 0.75, 1].forEach(ratio => {
-        const gy = baseLine - maxH * ratio;
+      gauges.forEach(g => {
+        const radius = 34;
+        // Track ring
+        ctx.strokeStyle = "rgba(255,255,255,0.1)";
+        ctx.lineWidth = 8;
         ctx.beginPath();
-        ctx.moveTo(28, gy);
-        ctx.lineTo(w - 28, gy);
+        ctx.arc(g.cx, g.cy, radius, 0, Math.PI * 2);
         ctx.stroke();
-      });
 
-      items.forEach((it, i) => {
-        const x = startX + i * (barW + gap);
-        // Track background
-        ctx.fillStyle = "rgba(255,255,255,0.06)";
+        // Active ring
+        ctx.strokeStyle = g.color;
+        ctx.lineWidth = 8;
+        ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.roundRect(x, baseLine - maxH, barW, maxH, 10);
-        ctx.fill();
+        ctx.arc(g.cx, g.cy, radius, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * (g.val / 100)));
+        ctx.stroke();
 
-        const bh = Math.max(10, (it.val / 100) * maxH);
-        const y = baseLine - bh;
-
-        const barGrad = ctx.createLinearGradient(0, y, 0, baseLine);
-        barGrad.addColorStop(0, it.c1);
-        barGrad.addColorStop(1, it.c2);
-        ctx.fillStyle = barGrad;
-        ctx.beginPath();
-        ctx.roundRect(x, y, barW, bh, 10);
-        ctx.fill();
-
+        // Center %
         ctx.fillStyle = "#ffffff";
-        ctx.font = "900 13px sans-serif";
+        ctx.font = "900 14px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(it.val + "%", x + barW / 2, y - 8);
+        ctx.fillText(g.val + "%", g.cx, g.cy + 5);
 
+        // Label below ring
         ctx.fillStyle = "#cbd5e1";
         ctx.font = "bold 10px sans-serif";
-        ctx.fillText(it.label, x + barW / 2, baseLine + 19);
+        ctx.fillText(g.label, g.cx, g.cy + 50);
       });
     }
 
-    // 2. Fitness Performance Area/Line Chart (Last 7 entries)
+    // 2. Fitness Performance Curve (Last 7 days)
     const lineCanvas = document.getElementById("scoreLineCanvas");
     if (lineCanvas) {
       const ctx = lineCanvas.getContext("2d");
@@ -2373,19 +2690,19 @@
       ctx.clearRect(0, 0, w, h);
 
       const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-      bgGrad.addColorStop(0, "#0b1120");
-      bgGrad.addColorStop(1, "#1e293b");
+      bgGrad.addColorStop(0, "#070b14");
+      bgGrad.addColorStop(1, "#111827");
       ctx.fillStyle = bgGrad;
       ctx.beginPath();
       ctx.roundRect(0, 0, w, h, 14);
       ctx.fill();
 
       const recent = history.slice(0, 7).reverse();
-      const padL = 42, padR = 28, padT = 32, padB = 36;
+      const padL = 42, padR = 28, padT = 32, padB = 38;
       const plotW = w - padL - padR;
       const plotH = h - padT - padB;
 
-      ctx.strokeStyle = "rgba(255,255,255,0.09)";
+      ctx.strokeStyle = "rgba(255,255,255,0.08)";
       ctx.lineWidth = 1;
       [0, 50, 100].forEach(v => {
         const y = padT + plotH - (v / 100) * plotH;
@@ -2408,9 +2725,8 @@
       });
 
       if (pts.length > 1) {
-        // Area gradient under curve
         const areaGrad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
-        areaGrad.addColorStop(0, "rgba(20, 184, 166, 0.42)");
+        areaGrad.addColorStop(0, "rgba(245, 158, 11, 0.38)");
         areaGrad.addColorStop(1, "rgba(20, 184, 166, 0.0)");
         ctx.fillStyle = areaGrad;
         ctx.beginPath();
@@ -2420,27 +2736,29 @@
         ctx.closePath();
         ctx.fill();
 
-        // Neon fitness line
-        ctx.strokeStyle = "#2dd4bf";
-        ctx.lineWidth = 3.5;
+        const lineGrad = ctx.createLinearGradient(padL, 0, w - padR, 0);
+        lineGrad.addColorStop(0, "#14b8a6");
+        lineGrad.addColorStop(1, "#f59e0b");
+        ctx.strokeStyle = lineGrad;
+        ctx.lineWidth = 4;
         ctx.beginPath();
         pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
         ctx.stroke();
       }
 
       pts.forEach(p => {
-        ctx.fillStyle = "#f59e0b";
+        ctx.fillStyle = "#14b8a6";
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = "#0b1120";
+        ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 2;
         ctx.stroke();
 
         ctx.fillStyle = "#ffffff";
         ctx.font = "900 12px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(p.score, p.x, p.y - 11);
+        ctx.fillText(p.score, p.x, p.y - 12);
 
         ctx.fillStyle = "#cbd5e1";
         ctx.font = "bold 10px sans-serif";
@@ -2481,26 +2799,13 @@
     const goalText = document.getElementById("cfgGoal").selectedOptions[0].text;
     const trainText = document.getElementById("cfgTraining").selectedOptions[0].text;
 
-    const pnlOptions = [
-      "“Yo elijo mis hábitos, domino mi cuerpo y avanzo con mi equipo ALTUS LAB.”",
-      "“Sin básculas ni extremos: tengo el control y la capacidad de construir mi mejor versión.”",
-      "“Cada comida real y cada entrenamiento suman: sé cómo hacerlo y pertenezco a una comunidad fuerte.”",
-      "“Disciplina con libertad: decido cuidarme, respeto mi proceso y entreno con propósito.”"
-    ];
-    const phraseIdx = document.getElementById("cardPnlPhraseSelect")
-      ? parseInt(document.getElementById("cardPnlPhraseSelect").value, 10)
-      : 0;
-    const selectedPhrase = pnlOptions[phraseIdx] || pnlOptions[0];
-
-    // Base dark sporty background
     const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, "#090d16");
-    grad.addColorStop(0.5, "#0f3d3e");
-    grad.addColorStop(1, "#0b1120");
+    grad.addColorStop(0, "#070b14");
+    grad.addColorStop(0.5, "#0d3b3c");
+    grad.addColorStop(1, "#090d16");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // If user uploaded a photo, draw it cleanly in the upper-middle hero frame
     if (uploadedShareImg) {
       const imgBoxX = 32;
       const imgBoxY = 112;
@@ -2512,7 +2817,6 @@
       ctx.roundRect(imgBoxX, imgBoxY, imgBoxW, imgBoxH, 20);
       ctx.clip();
 
-      // Cover crop calculation
       const scale = Math.max(imgBoxW / uploadedShareImg.width, imgBoxH / uploadedShareImg.height);
       const drawW = uploadedShareImg.width * scale;
       const drawH = uploadedShareImg.height * scale;
@@ -2520,29 +2824,25 @@
       const drawY = imgBoxY + (imgBoxH - drawH) / 2;
       ctx.drawImage(uploadedShareImg, drawX, drawY, drawW, drawH);
 
-      // Dark bottom vignette over photo for crisp text contrast
       const vig = ctx.createLinearGradient(0, imgBoxY + 90, 0, imgBoxY + imgBoxH);
-      vig.addColorStop(0, "rgba(9,13,22,0.0)");
-      vig.addColorStop(1, "rgba(9,13,22,0.88)");
+      vig.addColorStop(0, "rgba(7,11,20,0.0)");
+      vig.addColorStop(1, "rgba(7,11,20,0.9)");
       ctx.fillStyle = vig;
       ctx.fillRect(imgBoxX, imgBoxY, imgBoxW, imgBoxH);
       ctx.restore();
 
-      // Border frame around photo
       ctx.strokeStyle = "rgba(45, 212, 191, 0.55)";
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.roundRect(imgBoxX, imgBoxY, imgBoxW, imgBoxH, 20);
       ctx.stroke();
     } else {
-      // Decorative sporty glow if no photo uploaded
       ctx.fillStyle = "rgba(20, 184, 166, 0.12)";
       ctx.beginPath();
       ctx.arc(w - 70, 180, 150, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Top Header
     ctx.fillStyle = "#5eead4";
     ctx.font = "bold 14px sans-serif";
     ctx.textAlign = "left";
@@ -2552,7 +2852,6 @@
     ctx.font = "900 30px sans-serif";
     ctx.fillText("MI PROGRESO REAL", 34, 86);
 
-    // Client Info Strip
     const infoY = uploadedShareImg ? 322 : 124;
     if (!uploadedShareImg) {
       ctx.fillStyle = "rgba(255,255,255,0.08)";
@@ -2569,7 +2868,6 @@
     ctx.font = "bold 13px sans-serif";
     ctx.fillText(`${goalText} · ${trainText}`, 48, infoY + 42);
 
-    // Performance Metrics Row
     const statsY = uploadedShareImg ? 396 : 240;
     const boxes = [
       { title: "BALANCE HOY", val: `${latest.score}/100`, accent: "#f59e0b" },
@@ -2598,7 +2896,6 @@
       ctx.fillText(b.val, bx + 76, statsY + 64);
     });
 
-    // PNL Phrase Box (Autonomy, Competence, Belonging)
     const phraseY = statsY + 114;
     ctx.fillStyle = "rgba(13, 148, 136, 0.22)";
     ctx.beginPath();
@@ -2616,9 +2913,8 @@
 
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 16px sans-serif";
-    wrapCanvasText(ctx, selectedPhrase, w / 2, phraseY + 56, w - 104, 23);
+    wrapCanvasText(ctx, currentCardPhrase, w / 2, phraseY + 56, w - 104, 23);
 
-    // Footer
     ctx.fillStyle = "#94a3b8";
     ctx.font = "bold 12px sans-serif";
     ctx.textAlign = "center";
@@ -2638,7 +2934,239 @@
     link.click();
   }
 
+  // =========================================================================
+  // MÓDULO 8: BÓVEDA PRIVADA LOCAL (ROPA, MEDIDAS, FOTOS) Y MODO APP / OFFLINE
+  // =========================================================================
+  const PRIVATE_VAULT_PREFIX = "altus_private_vault_";
+  let pendingPrivatePhotoDataUrl = null;
+
+  function getPrivateVaultKey() {
+    const uid = activeUser ? activeUser.id : "guest";
+    return PRIVATE_VAULT_PREFIX + uid;
+  }
+
+  function loadPrivateVault() {
+    try {
+      const raw = localStorage.getItem(getPrivateVaultKey());
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function savePrivateVaultList(list) {
+    try {
+      localStorage.setItem(getPrivateVaultKey(), JSON.stringify(list));
+    } catch (e) {
+      alert("La memoria local del navegador está llena. Elimina algún registro fotográfico antiguo para liberar espacio.");
+    }
+  }
+
+  function handlePrivatePhotoSelect(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const img = new Image();
+      img.onload = function() {
+        // Compress locally to keep device storage fast & light
+        const maxSide = 720;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        pendingPrivatePhotoDataUrl = c.toDataURL("image/jpeg", 0.78);
+        document.getElementById("privPhotoReadyTag").textContent = "✅ Foto lista (se guardará solo en tu dispositivo)";
+      };
+      img.src = evt.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function savePrivateSnapshot(e) {
+    e.preventDefault();
+    const stage = document.getElementById("privStageLabel").value.trim();
+    const clothes = document.getElementById("privClothesFit").value;
+    const waist = document.getElementById("privWaistCm").value.trim();
+    const hipChest = document.getElementById("privHipOrChestCm").value.trim();
+    const notes = document.getElementById("privNotes").value.trim();
+
+    const list = loadPrivateVault();
+    list.unshift({
+      id: "pv-" + Date.now(),
+      date: new Date().toISOString().split("T")[0],
+      stage,
+      clothes,
+      waist,
+      hipChest,
+      notes,
+      photo: pendingPrivatePhotoDataUrl
+    });
+
+    savePrivateVaultList(list.slice(0, 20));
+    pendingPrivatePhotoDataUrl = null;
+    document.getElementById("privPhotoReadyTag").textContent = "";
+    e.target.reset();
+    renderPrivateVault();
+  }
+
+  function deletePrivateSnapshot(id) {
+    if (!confirm("¿Eliminar este registro de tu bóveda privada?")) return;
+    const list = loadPrivateVault().filter(x => x.id !== id);
+    savePrivateVaultList(list);
+    renderPrivateVault();
+  }
+
+  function renderPrivateVault() {
+    const list = loadPrivateVault();
+    const container = document.getElementById("privateVaultList");
+    const compBanner = document.getElementById("privateComparisonBanner");
+    const sideGrid = document.getElementById("privateSideBySideGrid");
+
+    if (!list.length) {
+      compBanner.classList.add("hidden");
+      container.innerHTML = `<p style="font-size:0.85rem; color:var(--muted); grid-column:1/-1;">Aún no tienes registros en tu bóveda privada. Guarda tu punto de partida arriba.</p>`;
+      return;
+    }
+
+    if (list.length >= 2) {
+      const newest = list[0];
+      const oldest = list[list.length - 1];
+      compBanner.classList.remove("hidden");
+      sideGrid.innerHTML = [oldest, newest].map((item, idx) => `
+        <div style="background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:0.9rem;">
+          <span class="pill" style="margin-bottom:0.3rem;">${idx === 0 ? "Punto Inicial" : "Registro Más Reciente"} · ${item.date}</span>
+          <h4>${item.stage}</h4>
+          ${item.photo ? `<img src="${item.photo}" alt="Referencia privada" style="width:100%; max-height:220px; object-fit:cover; border-radius:10px; margin:0.5rem 0;" />` : ""}
+          <p style="font-size:0.84rem; color:#334155;"><strong>Ropa:</strong> ${item.clothes}</p>
+          <p style="font-size:0.84rem; color:#334155;">
+            ${item.waist ? `<strong>Cintura:</strong> ${item.waist} cm · ` : ""}
+            ${item.hipChest ? `<strong>Cadera/Pecho:</strong> ${item.hipChest} cm` : ""}
+          </p>
+          ${item.notes ? `<p style="font-size:0.82rem; color:var(--muted); margin-top:0.2rem;">${item.notes}</p>` : ""}
+        </div>
+      `).join("");
+    } else {
+      compBanner.classList.add("hidden");
+    }
+
+    container.innerHTML = list.map(item => `
+      <div class="photo-card">
+        ${item.photo ? `<img src="${item.photo}" alt="Foto privada" />` : ""}
+        <div class="photo-card-body">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+              <span class="pill" style="margin:0;">${item.date}</span>
+              <button type="button" class="btn btn-danger btn-sm no-print" onclick="deletePrivateSnapshot('${item.id}')">Borrar</button>
+            </div>
+            <h4 style="margin-top:0.45rem;">${item.stage}</h4>
+            <p style="font-size:0.83rem; color:#334155; margin-top:0.25rem;"><strong>Ropa:</strong> ${item.clothes}</p>
+            ${(item.waist || item.hipChest) ? `<p style="font-size:0.82rem; color:#0f766e; font-weight:700; margin-top:0.2rem;">${item.waist ? "Cintura: " + item.waist + " cm " : ""}${item.hipChest ? "| Cadera/Pecho: " + item.hipChest + " cm" : ""}</p>` : ""}
+            ${item.notes ? `<p style="font-size:0.8rem; color:var(--muted); margin-top:0.25rem;">${item.notes}</p>` : ""}
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // =========================================================================
+  // PWA MANIFEST DINÁMICO + MODO OFFLINE (SERVICE WORKER INLINE)
+  // =========================================================================
+  let deferredInstallPrompt = null;
+
+  function setupPwaAndOffline() {
+    // 1. Dynamic Web App Manifest for Home Screen Installation
+    const manifestObj = {
+      name: "ALTUS LAB — Ingeniería Metabólica Pro",
+      short_name: "ALTUS LAB",
+      start_url: "./",
+      display: "standalone",
+      background_color: "#080d16",
+      theme_color: "#0d9488",
+      icons: [
+        {
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230d9488'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='210' fill='%23ffffff'%3EIM%3C/text%3E%3C/svg%3E",
+          sizes: "512x512",
+          type: "image/svg+xml"
+        }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+    const manifestUrl = URL.createObjectURL(manifestBlob);
+    const linkEl = document.getElementById("pwaManifestLink");
+    if (linkEl) linkEl.setAttribute("href", manifestUrl);
+
+    // 2. Listen for native install prompt
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!localStorage.getItem("altus_pwa_dismissed")) {
+        document.getElementById("pwaInstallBanner").classList.remove("hidden");
+      }
+    });
+
+    // 3. Online/Offline status indicator
+    function updateOnlineState() {
+      const offEl = document.getElementById("offlineIndicator");
+      if (!offEl) return;
+      if (navigator.onLine) offEl.classList.add("hidden");
+      else offEl.classList.remove("hidden");
+    }
+    window.addEventListener("online", updateOnlineState);
+    window.addEventListener("offline", updateOnlineState);
+    updateOnlineState();
+
+    // 4. Register lightweight offline cache Service Worker when supported over HTTPS
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      const swCode = `
+        const CACHE_NAME = 'altus-lab-nutri-v9';
+        self.addEventListener('install', e => {
+          self.skipWaiting();
+          e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./'])));
+        });
+        self.addEventListener('activate', e => {
+          e.waitUntil(self.clients.claim());
+        });
+        self.addEventListener('fetch', e => {
+          if (e.request.method !== 'GET') return;
+          if (e.request.url.includes('script.google.com')) return;
+          e.respondWith(
+            fetch(e.request).then(res => {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then(c => c.put(e.request, copy));
+              return res;
+            }).catch(() => caches.match(e.request).then(r => r || caches.match('./')))
+          );
+        });
+      `;
+      try {
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      } catch (err) {}
+    }
+  }
+
+  async function triggerPwaInstall() {
+    if (!deferredInstallPrompt) {
+      alert("Para instalarla en tu pantalla de inicio: en Chrome toca los 3 puntos (⋮) -> 'Instalar aplicación'; en iPhone Safari toca Compartir -> 'Agregar a inicio'.");
+      return;
+    }
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    document.getElementById("pwaInstallBanner").classList.add("hidden");
+  }
+
+  function dismissPwaBanner() {
+    localStorage.setItem("altus_pwa_dismissed", "1");
+    document.getElementById("pwaInstallBanner").classList.add("hidden");
+  }
+
   // Init
+  setupPwaAndOffline();
   syncHeaderAndPlans();
   pullFromCloud(false);
 </script>
