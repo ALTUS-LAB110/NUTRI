@@ -688,24 +688,60 @@
     <!-- PANEL 4 -->
     <div id="pReframe" class="tab-panel hidden">
       <div id="blockReframeTips" class="card">
-        <h3>Guiones de Reencuadre Conductual y Tips Prácticos</h3>
+        <span class="pill">Mentalidad, Adherencia y Autodeterminación</span>
+        <h3>Guiones de Reencuadre Conductual y Anclaje de Hábitos</h3>
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
-          Frases de anclaje y reencuadre para mantener calma y adherencia. <em>Nota:</em> funcionan como apoyo práctico de hábitos; no sustituyen atención clínica en trastornos de la conducta alimentaria.
+          Herramientas prácticas de lenguaje interno basadas en los 3 pilares de la motivación sostenible (<strong>Autonomía</strong>, <strong>Competencia</strong> y <strong>Pertenencia</strong>). <em>Nota:</em> funcionan como apoyo conductual y de hábitos; no sustituyen atención clínica en trastornos de la conducta alimentaria.
         </p>
 
-        <div class="form-group">
-          <label for="reframeSituation">Selecciona la situación que estás enfrentando:</label>
-          <select id="reframeSituation" onchange="renderReframeScript()">
-            <option value="craving">Tengo antojo o ganas de picar fuera de horario</option>
-            <option value="allornothing">Siento que "ya me pasé" en una comida y quiero abandonar el día</option>
-            <option value="scale">Me desespera no ver cambios inmediatos en la báscula</option>
-            <option value="eatingout">Tengo comida fuera de casa / reunión / viaje</option>
-          </select>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="reframeSituation">1. ¿Qué situación estás enfrentando ahora?</label>
+            <select id="reframeSituation" onchange="renderReframeScript()">
+              <option value="craving">Tengo antojo o ganas de picar fuera de horario</option>
+              <option value="allornothing">Siento que "ya me pasé" en una comida y quiero tirar el día</option>
+              <option value="scale">Me desespera no ver cambios inmediatos en la báscula</option>
+              <option value="eatingout">Tengo comida fuera de casa / reunión / viaje</option>
+              <option value="tired">Tengo flojera de entrenar o preparar mi comida hoy</option>
+              <option value="social">Comentarios externos ("¿para qué te cuidas tanto?")</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reframePillar">2. Enfoque del mensaje (Autonomía / Competencia / Pertenencia):</label>
+            <select id="reframePillar" onchange="renderReframeScript()">
+              <option value="all">Integral (Autonomía + Competencia + Pertenencia)</option>
+              <option value="autonomy">Autonomía ("Yo elijo y tengo el control")</option>
+              <option value="competence">Competencia ("Sé cómo hacerlo y domino mis porciones")</option>
+              <option value="belonging">Pertenencia ("Soy parte de una comunidad que se cuida")</option>
+            </select>
+          </div>
         </div>
 
         <div id="reframeOutput" class="reframe-box"></div>
 
         <div class="grid-3" style="margin-top:1.15rem;">
+          <div style="background:#f0fdfa; padding:0.95rem; border-radius:11px; border:1px solid #99f6e4;">
+            <strong style="color:#0f766e;">🧭 Pilar 1: Autonomía</strong>
+            <p style="font-size:0.83rem; color:#334155; margin-top:0.25rem;">
+              No estás "a dieta por castigo". Tú decides tus horarios, tus alimentos reales y tus ajustes con tus propias manos.
+            </p>
+          </div>
+          <div style="background:#fffbeb; padding:0.95rem; border-radius:11px; border:1px solid #fde68a;">
+            <strong style="color:#92400e;">🎯 Pilar 2: Competencia</strong>
+            <p style="font-size:0.83rem; color:#334155; margin-top:0.25rem;">
+              Cada comida bien armada y cada vaso de agua previo demuestran que dominas una habilidad práctica para toda la vida.
+            </p>
+          </div>
+          <div style="background:#eff6ff; padding:0.95rem; border-radius:11px; border:1px solid #bfdbfe;">
+            <strong style="color:#1e40af;">🤝 Pilar 3: Pertenencia</strong>
+            <p style="font-size:0.83rem; color:#334155; margin-top:0.25rem;">
+              Formas parte de la comunidad ALTUS LAB: personas activas que entrenan con criterio, se respetan y construyen salud real.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:1rem;">
           <div style="background:#f8fafc; padding:0.95rem; border-radius:11px; border:1px solid #e2e8f0;">
             <strong>Tip 1: Regla de los 10 Minutos de Agua</strong>
             <p style="font-size:0.83rem; color:#334155; margin-top:0.25rem;">
@@ -793,55 +829,116 @@
     <!-- PANEL 6 -->
     <div id="pScience" class="tab-panel hidden">
       <div id="blockScienceEvidence" class="card">
-        <h3>Sustento Científico Auditado y Alcance Real</h3>
+        <span class="pill">Ciencia vs. Mitos de Gimnasio</span>
+        <h3>Evidencia Científica Auditada Comparada con los Mitos Más Comunes</h3>
         <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
-          Evidencia revisada por pares con contexto honesto, evitando exageraciones o promesas absolutas.
+          Cada principio de esta guía está contrastado con literatura científica revisada por pares, explicando en lenguaje claro qué dice realmente la fisiología y qué es falso.
         </p>
 
-        <div class="grid-2" style="margin-bottom:1.15rem;">
-          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:1rem;">
-            <strong>Apalancamiento Proteico y Resistencia Anabólica</strong>
-            <p style="font-size:0.84rem; color:#334155; margin-top:0.3rem;">
-              Priorizar proteína por comida potencia la saciedad y supera el umbral de leucina necesario para estimular síntesis proteica, especialmente a partir de los 40 años.
+        <div class="grid-2" style="margin-bottom:1.25rem;">
+          <!-- 1 -->
+          <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
+            <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 1</span>
+            <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"Comer carbohidratos de noche se convierte directo en grasa."</p>
+            <span class="pill">✅ Lo que dice la ciencia</span>
+            <p style="font-size:0.84rem; color:#334155;">
+              La ganancia o pérdida de grasa depende del <strong>balance energético total del día y la semana</strong>, no de la hora del reloj. Cenar carbohidratos tras entrenar por la tarde-noche ayuda a reponer el glucógeno muscular gracias al aumento de captación de glucosa por contracción muscular.
             </p>
-            <span class="cite-tag">Simpson & Raubenheimer, 2005 · Phillips, 2014</span>
+            <span class="cite-tag">Aragon & Schoenfeld, 2013 (JISSN)</span>
           </div>
 
-          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:1rem;">
-            <strong>Flexibilidad Metabólica y Demanda Energética</strong>
-            <p style="font-size:0.84rem; color:#334155; margin-top:0.3rem;">
-              Modular carbohidratos según carga de entrenamiento entrena la transición de sustratos sin requerir eliminación absoluta ni cetosis forzada.
+          <!-- 2 -->
+          <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
+            <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 2</span>
+            <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"Si no pesas cada gramo en báscula digital, es imposible mejorar tu cuerpo."</p>
+            <span class="pill">✅ Lo que dice la ciencia</span>
+            <p style="font-size:0.84rem; color:#334155;">
+              El monitoreo rígido y obsesivo aumenta la fatiga de decisión y la tasa de abandono. Usar porciones visuales estandarizadas (palmas, puños, manos) permite regular la ingesta energética de forma sostenible y mantener adherencia a largo plazo.
             </p>
-            <span class="cite-tag">Goodpaster & Sparks, 2017 · Aragon & Schoenfeld, 2013</span>
+            <span class="cite-tag">Helms et al., 2014 · Stewart et al., 2002</span>
           </div>
 
-          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:1rem;">
-            <strong>Ultraprocesados, Saciedad y Adherencia</strong>
-            <p style="font-size:0.84rem; color:#334155; margin-top:0.3rem;">
-              Las dietas ultraprocesadas inducen sobreingesta espontánea en estudios controlados; simplificar porciones reduce fatiga de decisión y sostiene resultados.
+          <!-- 3 -->
+          <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
+            <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 3</span>
+            <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"Para tener flexibilidad metabólica hay que eliminar los carbohidratos a cero."</p>
+            <span class="pill">✅ Lo que dice la ciencia</span>
+            <p style="font-size:0.84rem; color:#334155;">
+              La flexibilidad metabólica es la capacidad de alternar eficientemente entre oxidar grasas y glucosa según la demanda física. Modular carbohidratos según tu sesión (más en días de fuerza/alta intensidad, menos en reposo) entrena esta capacidad sin provocar fatiga crónica.
             </p>
-            <span class="cite-tag">Hall et al., 2019 · Helms et al., 2014</span>
+            <span class="cite-tag">Goodpaster & Sparks, 2017 (Cell Metabolism)</span>
           </div>
 
-          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:1rem;">
-            <strong>Ventanas de Alimentación y Efecto Térmico</strong>
-            <p style="font-size:0.84rem; color:#334155; margin-top:0.3rem;">
-              Acotar horarios ayuda principalmente al evitar ingesta nocturna innecesaria y sostener el balance energético; la proteína presenta el mayor efecto térmico (~20–30% de su energía).
+          <!-- 4 -->
+          <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
+            <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 4</span>
+            <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"Después de los 40 años hay que bajar la proteína o se daña el metabolismo."</p>
+            <span class="pill">✅ Lo que dice la ciencia</span>
+            <p style="font-size:0.84rem; color:#334155;">
+              Al contrario: a partir de la cuarta década ocurre la <em>resistencia anabólica</em>, por lo que el músculo necesita un estímulo mayor de aminoácidos esenciales (leucina) por comida para sintetizar proteína. Además, la proteína impulsa la saciedad y tiene el mayor efecto térmico (~20–30% de su energía).
+            </p>
+            <span class="cite-tag">Phillips, 2014 · Simpson & Raubenheimer, 2005</span>
+          </div>
+
+          <!-- 5 -->
+          <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
+            <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 5</span>
+            <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"100 calorías de ultraprocesado llenan exactamente igual que 100 calorías de comida real."</p>
+            <span class="pill">✅ Lo que dice la ciencia</span>
+            <p style="font-size:0.84rem; color:#334155;">
+              En ensayos metabólicos controlados <em>ad libitum</em>, las dietas basadas en ultraprocesados provocaron una sobreingesta inconsciente de ~500 kcal/día frente a alimentos íntegros debido a su textura blanda, alta densidad energética y menor activación de señales de saciedad.
+            </p>
+            <span class="cite-tag">Hall et al., 2019 (Cell Metabolism)</span>
+          </div>
+
+          <!-- 6 -->
+          <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
+            <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 6</span>
+            <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"El ayuno intermitente quema grasa por magia aunque comas en exceso en tu ventana."</p>
+            <span class="pill">✅ Lo que dice la ciencia</span>
+            <p style="font-size:0.84rem; color:#334155;">
+              Acotar las horas de ingesta funciona porque reduce oportunidades de picoteo nocturno y facilita sostener un déficit energético sin contar calorías, no porque viole la termodinámica. Si en la ventana se excede el gasto diario, no habrá pérdida de grasa.
             </p>
             <span class="cite-tag">Templeman et al., 2020 · Aragon et al., 2017</span>
           </div>
+
+          <!-- 7 -->
+          <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
+            <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 7</span>
+            <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"Tomar agua antes de comer 'diluye' la digestión y no sirve para controlar el apetito."</p>
+            <span class="pill">✅ Lo que dice la ciencia</span>
+            <p style="font-size:0.84rem; color:#334155;">
+              La pre-carga hídrica (~400–500 ml antes de las comidas principales) contribuye a la distensión gástrica temprana, evita confundir sed leve con hambre y ha mostrado apoyar una menor ingesta calórica espontánea en adultos dentro de planes de control de peso.
+            </p>
+            <span class="cite-tag">Dennis et al., 2010 (Obesity) · Parretti et al., 2015</span>
+          </div>
+
+          <!-- 8 -->
+          <div style="border:1.5px solid #e2e8f0; border-radius:14px; padding:1.05rem; background:#fff;">
+            <span class="pill" style="background:#fee2e2; color:#991b1b;">❌ Mito 8</span>
+            <p style="font-weight:800; color:#7f1d1d; margin-bottom:0.45rem;">"El orden en que comes los alimentos de tu plato no cambia nada."</p>
+            <span class="pill">✅ Lo que dice la ciencia</span>
+            <p style="font-size:0.84rem; color:#334155;">
+              Ingerir primero vegetales fibrosos y proteína antes de los carbohidratos densos enlentece el vaciamiento gástrico, estimula incretinas de saciedad (como GLP-1 endógeno) y atenúa los picos posprandiales de glucosa e insulina.
+            </p>
+            <span class="cite-tag">Shukla et al., 2015 (Diabetes Care)</span>
+          </div>
         </div>
 
-        <h4 style="margin-bottom:0.4rem;">Referencias Bibliográficas</h4>
+        <h4 style="margin-bottom:0.45rem;">Referencias Bibliográficas Completas</h4>
         <ol style="padding-left:1.2rem; font-size:0.82rem; color:#334155; display:grid; gap:0.35rem;">
-          <li>Aragon, A. A., & Schoenfeld, B. J. (2013). Nutrient timing revisited. <em>JISSN</em>, 10(1), 5.</li>
-          <li>Aragon, A. A., et al. (2017). ISSN position stand: diets and body composition. <em>JISSN</em>, 14(1), 16.</li>
-          <li>Goodpaster, B. H., & Sparks, L. M. (2017). Metabolic flexibility in health and disease. <em>Cell Metabolism</em>, 25(5), 1027–1036.</li>
-          <li>Hall, K. D., et al. (2019). Ultra-processed diets cause excess calorie intake and weight gain. <em>Cell Metabolism</em>, 30(1), 67–77.</li>
-          <li>Helms, E. R., Aragon, A. A., & Fitschen, P. J. (2014). Evidence-based recommendations for natural bodybuilding. <em>JISSN</em>, 11(1), 20.</li>
-          <li>Phillips, S. M. (2014). Critical processes in exercise-induced muscular hypertrophy. <em>Sports Medicine</em>, 44(Suppl 1), 71–77.</li>
-          <li>Simpson, S. J., & Raubenheimer, D. (2005). Obesity: the protein leverage hypothesis. <em>Obesity Reviews</em>, 6(2), 133–142.</li>
-          <li>Templeman, I., et al. (2020). Role of intermittent fasting and meal timing in weight management. <em>Proc. Nutr. Soc.</em>, 79(1), 76–87.</li>
+          <li><strong>Aragon, A. A., & Schoenfeld, B. J. (2013).</strong> Nutrient timing revisited: is there a post-exercise anabolic window? <em>Journal of the International Society of Sports Nutrition</em>, 10(1), 5.</li>
+          <li><strong>Aragon, A. A., et al. (2017).</strong> International society of sports nutrition position stand: diets and body composition. <em>Journal of the International Society of Sports Nutrition</em>, 14(1), 16.</li>
+          <li><strong>Dennis, E. A., et al. (2010).</strong> Water consumption increases weight loss during a hypocaloric diet intervention in middle-aged and older adults. <em>Obesity</em>, 18(2), 300–307.</li>
+          <li><strong>Goodpaster, B. H., & Sparks, L. M. (2017).</strong> Metabolic flexibility in health and disease. <em>Cell Metabolism</em>, 25(5), 1027–1036.</li>
+          <li><strong>Hall, K. D., et al. (2019).</strong> Ultra-processed diets cause excess calorie intake and weight gain: an inpatient randomized controlled trial of ad libitum food intake. <em>Cell Metabolism</em>, 30(1), 67–77.</li>
+          <li><strong>Helms, E. R., Aragon, A. A., & Fitschen, P. J. (2014).</strong> Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation. <em>JISSN</em>, 11(1), 20.</li>
+          <li><strong>Parretti, H. M., et al. (2015).</strong> Efficacy of water preloading before main meals as a strategy for weight loss in primary care patients with obesity. <em>Obesity</em>, 23(9), 1785–1791.</li>
+          <li><strong>Phillips, S. M. (2014).</strong> A brief review of critical processes in exercise-induced muscular hypertrophy. <em>Sports Medicine</em>, 44(Suppl 1), 71–77.</li>
+          <li><strong>Shukla, A. P., et al. (2015).</strong> Food order has a significant impact on postprandial glucose and insulin levels. <em>Diabetes Care</em>, 38(7), e98–e99.</li>
+          <li><strong>Simpson, S. J., & Raubenheimer, D. (2005).</strong> Obesity: the protein leverage hypothesis. <em>Obesity Reviews</em>, 6(2), 133–142.</li>
+          <li><strong>Stewart, T. M., Williamson, D. A., & White, M. A. (2002).</strong> Rigid vs. flexible dieting: association with eating disorder symptoms in nonobese women. <em>Appetite</em>, 38(1), 39–44.</li>
+          <li><strong>Templeman, I., et al. (2020).</strong> The role of intermittent fasting and meal timing in weight management and metabolic health. <em>Proceedings of the Nutrition Society</em>, 79(1), 76–87.</li>
         </ol>
       </div>
     </div>
@@ -942,21 +1039,42 @@
         </div>
       </div>
 
-      <!-- Social Share Card Generator -->
+      <!-- Social Share Card Generator with User Photo Upload -->
       <div class="card no-print">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
           <div>
             <span class="pill" style="margin-bottom:0.2rem;">Comparte tu Logro</span>
-            <h3>Tu Tarjeta de Avance para Redes Sociales</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Descarga tu resumen visual listo para subir a tus historias de Instagram o WhatsApp (sin mostrar tu peso).</p>
+            <h3>Tu Tarjeta Fitness para Redes Sociales (Con tu Foto)</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Sube una foto tuya entrenando, de tu plato saludable o de tu progreso, elige tu frase de mentalidad y descarga tu tarjeta lista para Instagram o WhatsApp.</p>
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
             <button type="button" class="btn btn-amber" onclick="downloadShareCard()">📲 Descargar Imagen para Historias (.PNG)</button>
           </div>
         </div>
 
-        <div style="display:flex; justify-content:center; background:#0f172a; padding:1.25rem; border-radius:16px;">
-          <canvas id="socialCardCanvas" width="540" height="680" style="max-width:340px; width:100%; height:auto; border-radius:14px; box-shadow:0 12px 30px rgba(0,0,0,0.45);"></canvas>
+        <div class="grid-3" style="margin-bottom:1rem;">
+          <div class="form-group">
+            <label for="userSharePhotoInput">1. Sube tu foto (Entreno, comida o progreso)</label>
+            <input type="file" id="userSharePhotoInput" accept="image/*" onchange="handleSharePhotoUpload(event)" />
+          </div>
+
+          <div class="form-group">
+            <label for="cardPnlPhraseSelect">2. Frase de Autonomía, Competencia y Pertenencia</label>
+            <select id="cardPnlPhraseSelect" onchange="renderSocialShareCard()">
+              <option value="0">“Yo elijo mis hábitos, domino mi cuerpo y avanzo con mi equipo ALTUS LAB.”</option>
+              <option value="1">“Sin básculas ni extremos: tengo el control y la capacidad de construir mi mejor versión.”</option>
+              <option value="2">“Cada comida real y cada entrenamiento suman: sé cómo hacerlo y pertenezco a una comunidad fuerte.”</option>
+              <option value="3">“Disciplina con libertad: decido cuidarme, respeto mi proceso y entreno con propósito.”</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="display:flex; align-items:flex-end;">
+            <button type="button" class="btn btn-light btn-sm" style="width:100%; justify-content:center;" onclick="clearSharePhoto()">Quitar foto y usar diseño limpio</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; background:#090d16; padding:1.35rem; border-radius:16px;">
+          <canvas id="socialCardCanvas" width="540" height="760" style="max-width:350px; width:100%; height:auto; border-radius:16px; box-shadow:0 14px 34px rgba(0,0,0,0.55);"></canvas>
         </div>
       </div>
     </div>
@@ -1706,30 +1824,64 @@
     }
   }
 
-  // REFRAMING SCRIPTS
+  // REFRAMING SCRIPTS (AUTONOMY, COMPETENCE & BELONGING)
   function renderReframeScript() {
     const key = document.getElementById("reframeSituation").value;
-    const scripts = {
+    const pillarEl = document.getElementById("reframePillar");
+    const pillar = pillarEl ? pillarEl.value : "all";
+
+    const data = {
       craving: {
-        title: "Pausa antes del impulso",
-        text: "“Esto es una señal momentánea; primero tomo mi vaso de agua y respiro 3 veces. Si tras 10 minutos sigue el hambre real, elijo una opción con proteína y fibra.”"
+        title: "Pausa consciente ante el antojo",
+        autonomy: "Yo mando sobre mis decisiones, no un impulso pasajero. Elijo tomar mi vaso de agua y esperar 10 minutos antes de decidir.",
+        competence: "Ya sé distinguir entre sed, cansancio y hambre real; si persiste el apetito, sé armar una opción saciante con proteína y fibra.",
+        belonging: "Como parte de una comunidad que entrena y se respeta, cuido mi cuerpo con inteligencia en cada elección."
       },
       allornothing: {
-        title: "Romper el todo o nada",
-        text: "“Una comida fuera de plan no borra mi trabajo. En la siguiente comida vuelvo con calma a mis porciones de mano.”"
+        title: "Romper la trampa del 'todo o nada'",
+        autonomy: "Una comida distinta fue solo una elección puntual; retomo el timón ahora mismo sin culpa ni castigos.",
+        competence: "Domino mi sistema de manos y sé volver a mi equilibrio en la siguiente comida sin necesidad de extremos.",
+        belonging: "Nadie en este camino es perfecto; los atletas y personas reales sostenemos el proceso volviendo al plan."
       },
       scale: {
-        title: "Más allá de la báscula",
-        text: "“El peso diario fluctúa por agua, glucógeno y digestión. Evalúo mi progreso por mi energía, control del apetito, ropa y rendimiento.”"
+        title: "Mirar más allá del número diario",
+        autonomy: "Decido liberar mi mente de la obsesión por la báscula y enfocarme en acciones que sí controlo hoy.",
+        competence: "Mido mi progreso real por mi fuerza, energía estable, saciedad y cómo me queda la ropa semana tras semana.",
+        belonging: "Comparto la filosofía ALTUS LAB: construimos salud, rendimiento y composición corporal real, no números vacíos."
       },
       eatingout: {
-        title: "Flexibilidad social sin culpa",
-        text: "“Priorizo proteína y vegetales en el plato, disfruto la compañía y retomo mi estructura habitual en la siguiente comida.”"
+        title: "Libertad y criterio fuera de casa",
+        autonomy: "Tengo la libertad de disfrutar una reunión o comida fuera eligiendo conscientemente lo que mejor me nutre.",
+        competence: "Sé identificar proteína y vegetales en cualquier menú y moderar los extras con naturalidad.",
+        belonging: "Cuidarme no me aísla; convivo, disfruto y sigo siendo fiel a mi estilo de vida saludable."
+      },
+      tired: {
+        title: "Vencer la inercia en días pesados",
+        autonomy: "Hoy elijo cumplir aunque sea al 80%: hacer lo posible hoy es una decisión mía de respeto propio.",
+        competence: "Tengo herramientas simples (agua, proteína lista, comidas prácticas) que funcionan incluso cuando tengo poco tiempo.",
+        belonging: "Sigo sumando junto a una comunidad que avanza con constancia incluso en los días ocupados."
+      },
+      social: {
+        title: "Firmeza ante comentarios externos",
+        autonomy: "Mis hábitos responden a mis metas y bienestar, no a la presión del entorno.",
+        competence: "Entiendo por qué como como como y cómo potencia mi energía y rendimiento físico.",
+        belonging: "Me rodeo y me respaldo en una comunidad que comparte valores de salud, fuerza y superación."
       }
     };
-    const item = scripts[key];
-    document.getElementById("reframeOutput").innerHTML =
-      `<strong>${item.title}:</strong><p style="font-size:0.88rem; color:#1e293b; margin-top:0.3rem;">${item.text}</p>`;
+
+    const item = data[key] || data.craving;
+    let html = `<strong>${item.title}</strong><div style="margin-top:0.5rem; display:grid; gap:0.4rem; font-size:0.87rem; color:#1e293b;">`;
+    if (pillar === "all" || pillar === "autonomy") {
+      html += `<p>🧭 <strong>Autonomía:</strong> “${item.autonomy}”</p>`;
+    }
+    if (pillar === "all" || pillar === "competence") {
+      html += `<p>🎯 <strong>Competencia:</strong> “${item.competence}”</p>`;
+    }
+    if (pillar === "all" || pillar === "belonging") {
+      html += `<p>🤝 <strong>Pertenencia:</strong> “${item.belonging}”</p>`;
+    }
+    html += `</div>`;
+    document.getElementById("reframeOutput").innerHTML = html;
   }
 
   // HABITS & CHECKINS
@@ -2107,17 +2259,50 @@
     ];
   }
 
+  let uploadedShareImg = null;
+
+  function handleSharePhotoUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const img = new Image();
+      img.onload = function() {
+        uploadedShareImg = img;
+        renderSocialShareCard();
+      };
+      img.src = evt.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearSharePhoto() {
+    uploadedShareImg = null;
+    const inp = document.getElementById("userSharePhotoInput");
+    if (inp) inp.value = "";
+    renderSocialShareCard();
+  }
+
   function renderProgressCharts() {
     const history = getAuditHistory();
     document.getElementById("streakBadge").textContent = `Registros activos: ${history.length} ${history.length === 1 ? "día" : "días"}`;
 
-    // 1. Habits Bar Chart
+    // 1. Fitness Dark Sporty Bar Chart
     const barCanvas = document.getElementById("habitsBarCanvas");
     if (barCanvas) {
       const ctx = barCanvas.getContext("2d");
       const w = barCanvas.width;
       const h = barCanvas.height;
       ctx.clearRect(0, 0, w, h);
+
+      // Sporty dark card background
+      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, "#0b1120");
+      bgGrad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = bgGrad;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, w, h, 14);
+      ctx.fill();
 
       const total = history.length;
       const pctProtein = Math.round((history.filter(x => x.proteinOk).length / total) * 100);
@@ -2126,47 +2311,60 @@
       const pctClean = Math.round((history.filter(x => x.cleanOk).length / total) * 100);
 
       const items = [
-        { label: "Proteína", val: pctProtein, color: "#0d9488" },
-        { label: "Hidratación", val: pctWater, color: "#0284c7" },
-        { label: "Porciones", val: pctCarbs, color: "#f59e0b" },
-        { label: "Comida Real", val: pctClean, color: "#16a34a" }
+        { label: "PROTEÍNA", val: pctProtein, c1: "#14b8a6", c2: "#0f766e" },
+        { label: "AGUA", val: pctWater, c1: "#38bdf8", c2: "#0284c7" },
+        { label: "PORCIONES", val: pctCarbs, c1: "#fbbf24", c2: "#d97706" },
+        { label: "COMIDA REAL", val: pctClean, c1: "#4ade80", c2: "#16a34a" }
       ];
 
-      const barW = 68;
-      const gap = 34;
-      const startX = 42;
+      const barW = 66;
+      const gap = 36;
+      const startX = 44;
       const baseLine = h - 36;
-      const maxH = h - 72;
+      const maxH = h - 76;
 
-      ctx.strokeStyle = "#cbd5e1";
+      // Grid lines
+      ctx.strokeStyle = "rgba(255,255,255,0.08)";
       ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(24, baseLine);
-      ctx.lineTo(w - 20, baseLine);
-      ctx.stroke();
+      [0.25, 0.5, 0.75, 1].forEach(ratio => {
+        const gy = baseLine - maxH * ratio;
+        ctx.beginPath();
+        ctx.moveTo(28, gy);
+        ctx.lineTo(w - 28, gy);
+        ctx.stroke();
+      });
 
       items.forEach((it, i) => {
         const x = startX + i * (barW + gap);
-        const bh = Math.max(8, (it.val / 100) * maxH);
-        const y = baseLine - bh;
-
-        ctx.fillStyle = it.color;
+        // Track background
+        ctx.fillStyle = "rgba(255,255,255,0.06)";
         ctx.beginPath();
-        ctx.roundRect(x, y, barW, bh, 8);
+        ctx.roundRect(x, baseLine - maxH, barW, maxH, 10);
         ctx.fill();
 
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "bold 13px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(it.val + "%", x + barW / 2, y - 7);
+        const bh = Math.max(10, (it.val / 100) * maxH);
+        const y = baseLine - bh;
 
-        ctx.fillStyle = "#475569";
-        ctx.font = "600 12px sans-serif";
-        ctx.fillText(it.label, x + barW / 2, baseLine + 18);
+        const barGrad = ctx.createLinearGradient(0, y, 0, baseLine);
+        barGrad.addColorStop(0, it.c1);
+        barGrad.addColorStop(1, it.c2);
+        ctx.fillStyle = barGrad;
+        ctx.beginPath();
+        ctx.roundRect(x, y, barW, bh, 10);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 13px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(it.val + "%", x + barW / 2, y - 8);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "bold 10px sans-serif";
+        ctx.fillText(it.label, x + barW / 2, baseLine + 19);
       });
     }
 
-    // 2. Score Line Chart (Last 7 entries)
+    // 2. Fitness Performance Area/Line Chart (Last 7 entries)
     const lineCanvas = document.getElementById("scoreLineCanvas");
     if (lineCanvas) {
       const ctx = lineCanvas.getContext("2d");
@@ -2174,12 +2372,20 @@
       const h = lineCanvas.height;
       ctx.clearRect(0, 0, w, h);
 
+      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, "#0b1120");
+      bgGrad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = bgGrad;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, w, h, 14);
+      ctx.fill();
+
       const recent = history.slice(0, 7).reverse();
-      const padL = 38, padR = 26, padT = 28, padB = 36;
+      const padL = 42, padR = 28, padT = 32, padB = 36;
       const plotW = w - padL - padR;
       const plotH = h - padT - padB;
 
-      ctx.strokeStyle = "#e2e8f0";
+      ctx.strokeStyle = "rgba(255,255,255,0.09)";
       ctx.lineWidth = 1;
       [0, 50, 100].forEach(v => {
         const y = padT + plotH - (v / 100) * plotH;
@@ -2187,10 +2393,10 @@
         ctx.moveTo(padL, y);
         ctx.lineTo(w - padR, y);
         ctx.stroke();
-        ctx.fillStyle = "#64748b";
-        ctx.font = "11px sans-serif";
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "bold 10px sans-serif";
         ctx.textAlign = "right";
-        ctx.fillText(v, padL - 6, y + 4);
+        ctx.fillText(v, padL - 8, y + 4);
       });
 
       const pts = recent.map((item, idx) => {
@@ -2202,7 +2408,20 @@
       });
 
       if (pts.length > 1) {
-        ctx.strokeStyle = "#0d9488";
+        // Area gradient under curve
+        const areaGrad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+        areaGrad.addColorStop(0, "rgba(20, 184, 166, 0.42)");
+        areaGrad.addColorStop(1, "rgba(20, 184, 166, 0.0)");
+        ctx.fillStyle = areaGrad;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, padT + plotH);
+        pts.forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.lineTo(pts[pts.length - 1].x, padT + plotH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Neon fitness line
+        ctx.strokeStyle = "#2dd4bf";
         ctx.lineWidth = 3.5;
         ctx.beginPath();
         pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
@@ -2210,21 +2429,43 @@
       }
 
       pts.forEach(p => {
-        ctx.fillStyle = "#0f766e";
+        ctx.fillStyle = "#f59e0b";
         ctx.beginPath();
         ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = "#0b1120";
+        ctx.lineWidth = 2;
+        ctx.stroke();
 
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "bold 12px sans-serif";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 12px sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(p.score, p.x, p.y - 11);
 
-        ctx.fillStyle = "#475569";
-        ctx.font = "11px sans-serif";
-        ctx.fillText(p.label, p.x, h - 14);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "bold 10px sans-serif";
+        ctx.fillText(p.label, p.x, h - 13);
       });
     }
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(" ");
+    let line = "";
+    let currY = y;
+    for (let n = 0; n < words.length; n++) {
+      const testLine = line + words[n] + " ";
+      const metrics = ctx.measureText(testLine);
+      if (metrics.width > maxWidth && n > 0) {
+        ctx.fillText(line.trim(), x, currY);
+        line = words[n] + " ";
+        currY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    ctx.fillText(line.trim(), x, currY);
+    return currY;
   }
 
   function renderSocialShareCard() {
@@ -2240,105 +2481,152 @@
     const goalText = document.getElementById("cfgGoal").selectedOptions[0].text;
     const trainText = document.getElementById("cfgTraining").selectedOptions[0].text;
 
-    // Background gradient
+    const pnlOptions = [
+      "“Yo elijo mis hábitos, domino mi cuerpo y avanzo con mi equipo ALTUS LAB.”",
+      "“Sin básculas ni extremos: tengo el control y la capacidad de construir mi mejor versión.”",
+      "“Cada comida real y cada entrenamiento suman: sé cómo hacerlo y pertenezco a una comunidad fuerte.”",
+      "“Disciplina con libertad: decido cuidarme, respeto mi proceso y entreno con propósito.”"
+    ];
+    const phraseIdx = document.getElementById("cardPnlPhraseSelect")
+      ? parseInt(document.getElementById("cardPnlPhraseSelect").value, 10)
+      : 0;
+    const selectedPhrase = pnlOptions[phraseIdx] || pnlOptions[0];
+
+    // Base dark sporty background
     const grad = ctx.createLinearGradient(0, 0, w, h);
     grad.addColorStop(0, "#090d16");
-    grad.addColorStop(0.55, "#0f3d3e");
-    grad.addColorStop(1, "#0d9488");
+    grad.addColorStop(0.5, "#0f3d3e");
+    grad.addColorStop(1, "#0b1120");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle decorative circles
-    ctx.fillStyle = "rgba(255,255,255,0.05)";
-    ctx.beginPath();
-    ctx.arc(w - 60, 90, 140, 0, Math.PI * 2);
-    ctx.fill();
+    // If user uploaded a photo, draw it cleanly in the upper-middle hero frame
+    if (uploadedShareImg) {
+      const imgBoxX = 32;
+      const imgBoxY = 112;
+      const imgBoxW = w - 64;
+      const imgBoxH = 260;
 
-    // Brand Header
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(imgBoxX, imgBoxY, imgBoxW, imgBoxH, 20);
+      ctx.clip();
+
+      // Cover crop calculation
+      const scale = Math.max(imgBoxW / uploadedShareImg.width, imgBoxH / uploadedShareImg.height);
+      const drawW = uploadedShareImg.width * scale;
+      const drawH = uploadedShareImg.height * scale;
+      const drawX = imgBoxX + (imgBoxW - drawW) / 2;
+      const drawY = imgBoxY + (imgBoxH - drawH) / 2;
+      ctx.drawImage(uploadedShareImg, drawX, drawY, drawW, drawH);
+
+      // Dark bottom vignette over photo for crisp text contrast
+      const vig = ctx.createLinearGradient(0, imgBoxY + 90, 0, imgBoxY + imgBoxH);
+      vig.addColorStop(0, "rgba(9,13,22,0.0)");
+      vig.addColorStop(1, "rgba(9,13,22,0.88)");
+      ctx.fillStyle = vig;
+      ctx.fillRect(imgBoxX, imgBoxY, imgBoxW, imgBoxH);
+      ctx.restore();
+
+      // Border frame around photo
+      ctx.strokeStyle = "rgba(45, 212, 191, 0.55)";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(imgBoxX, imgBoxY, imgBoxW, imgBoxH, 20);
+      ctx.stroke();
+    } else {
+      // Decorative sporty glow if no photo uploaded
+      ctx.fillStyle = "rgba(20, 184, 166, 0.12)";
+      ctx.beginPath();
+      ctx.arc(w - 70, 180, 150, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Top Header
     ctx.fillStyle = "#5eead4";
-    ctx.font = "bold 16px sans-serif";
+    ctx.font = "bold 14px sans-serif";
     ctx.textAlign = "left";
-    ctx.fillText("ALTUS LAB · INGENIERÍA METABÓLICA", 38, 56);
+    ctx.fillText("ALTUS LAB · INGENIERÍA METABÓLICA PRO", 34, 48);
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "900 32px sans-serif";
-    ctx.fillText("REPORTE DE AVANCE", 38, 98);
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText("MI PROGRESO REAL", 34, 86);
 
-    // Client Card Box
-    ctx.fillStyle = "rgba(255,255,255,0.1)";
-    ctx.beginPath();
-    ctx.roundRect(36, 125, w - 72, 110, 18);
-    ctx.fill();
-
-    ctx.fillStyle = "#cbd5e1";
-    ctx.font = "600 14px sans-serif";
-    ctx.fillText("PERFIL ACTIVO", 58, 156);
-
+    // Client Info Strip
+    const infoY = uploadedShareImg ? 322 : 124;
+    if (!uploadedShareImg) {
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.beginPath();
+      ctx.roundRect(32, infoY - 12, w - 64, 92, 16);
+      ctx.fill();
+    }
     ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 24px sans-serif";
-    ctx.fillText(clientName, 58, 188);
+    ctx.font = "900 23px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(clientName, 48, infoY + 18);
 
     ctx.fillStyle = "#99f6e4";
-    ctx.font = "600 14px sans-serif";
-    ctx.fillText(`${goalText} · ${trainText}`, 58, 215);
-
-    // Score Circle
-    const cx = w / 2;
-    const cy = 355;
-    ctx.strokeStyle = "rgba(255,255,255,0.18)";
-    ctx.lineWidth = 16;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 86, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.strokeStyle = "#f59e0b";
-    ctx.lineWidth = 16;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 86, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * (latest.score / 100)));
-    ctx.stroke();
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "900 44px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(`${latest.score}%`, cx, cy + 12);
-
-    ctx.fillStyle = "#cbd5e1";
     ctx.font = "bold 13px sans-serif";
-    ctx.fillText("BALANCE METABÓLICO", cx, cy + 36);
+    ctx.fillText(`${goalText} · ${trainText}`, 48, infoY + 42);
 
-    // Pillars summary
+    // Performance Metrics Row
+    const statsY = uploadedShareImg ? 396 : 240;
     const boxes = [
-      { title: "SISTEMA", val: "Sin Básculas" },
-      { title: "CONSTANCIA", val: `${history.length} ${history.length === 1 ? "Día" : "Días"}` },
-      { title: "ENERGÍA", val: latest.proteinOk && latest.waterOk ? "Óptima" : "En Ajuste" }
+      { title: "BALANCE HOY", val: `${latest.score}/100`, accent: "#f59e0b" },
+      { title: "CONSTANCIA", val: `${history.length} ${history.length === 1 ? "Día" : "Días"}`, accent: "#2dd4bf" },
+      { title: "ENERGÍA", val: latest.proteinOk && latest.waterOk ? "ÓPTIMA" : "EN MARCHA", accent: "#4ade80" }
     ];
 
     boxes.forEach((b, i) => {
-      const bx = 36 + i * 160;
-      ctx.fillStyle = "rgba(15, 23, 42, 0.55)";
+      const bx = 32 + i * 162;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
       ctx.beginPath();
-      ctx.roundRect(bx, 478, 148, 86, 14);
+      ctx.roundRect(bx, statsY, 152, 92, 15);
       ctx.fill();
+
+      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
 
       ctx.fillStyle = "#94a3b8";
       ctx.font = "bold 11px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(b.title, bx + 74, 506);
+      ctx.fillText(b.title, bx + 76, statsY + 28);
 
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 17px sans-serif";
-      ctx.fillText(b.val, bx + 74, 538);
+      ctx.fillStyle = b.accent;
+      ctx.font = "900 22px sans-serif";
+      ctx.fillText(b.val, bx + 76, statsY + 64);
     });
 
-    // Footer
-    ctx.fillStyle = "#e2e8f0";
-    ctx.font = "600 14px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("“Comida real, hidratación inteligente y entrenamiento constante.”", w / 2, 615);
+    // PNL Phrase Box (Autonomy, Competence, Belonging)
+    const phraseY = statsY + 114;
+    ctx.fillStyle = "rgba(13, 148, 136, 0.22)";
+    ctx.beginPath();
+    ctx.roundRect(32, phraseY, w - 64, 132, 16);
+    ctx.fill();
+
+    ctx.strokeStyle = "rgba(94, 234, 212, 0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
 
     ctx.fillStyle = "#5eead4";
-    ctx.font = "bold 13px sans-serif";
-    ctx.fillText("altus-lab110.github.io/NUTRI", w / 2, 645);
+    ctx.font = "bold 11px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("AUTONOMÍA · COMPETENCIA · PERTENENCIA", w / 2, phraseY + 26);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 16px sans-serif";
+    wrapCanvasText(ctx, selectedPhrase, w / 2, phraseY + 56, w - 104, 23);
+
+    // Footer
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "bold 12px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("COMUNIDAD ALTUS LAB · NUTRICIÓN SIN BÁSCULAS", w / 2, h - 42);
+
+    ctx.fillStyle = "#2dd4bf";
+    ctx.font = "bold 12px sans-serif";
+    ctx.fillText("altus-lab110.github.io/NUTRI", w / 2, h - 20);
   }
 
   function downloadShareCard() {
